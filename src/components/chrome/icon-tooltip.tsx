@@ -30,7 +30,11 @@ export function IconTooltip({ label, children }: { label: string; children: Reac
       <span
         id={tooltipId}
         role="tooltip"
-        className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[8px] border border-line bg-panel px-2.5 py-1 font-mono text-[11px] text-ink transition-opacity duration-150 [backdrop-filter:blur(12px)] [box-shadow:var(--shadow)]"
+        // A flat, fully-opaque fill (--bg, not --panel) — --panel is a
+        // gradient in some themes, which combined with backdrop blur
+        // read as a murky "glass" patch rather than a solid label,
+        // worst in dark. No blur here: nothing behind it to blur.
+        className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[8px] border border-line px-2.5 py-1 font-mono text-[11px] text-ink transition-opacity duration-150 [background:var(--bg)] [box-shadow:var(--shadow)]"
         style={{ opacity: show ? 1 : 0 }}
       >
         {label}

@@ -107,6 +107,14 @@ export type Dictionary = {
     prevProjectLabel: string;
     nextProjectLabel: string;
     nextProjectCta: string;
+    // Case-study nav (src/components/case-nav) — the rail/tab/sidebar
+    // that replaced the old portalled chrome-bar nav on /work/<slug>.
+    onPageLabel: string;
+    projectsLabel: string;
+    showSidebarLabel: string;
+    hideSidebarLabel: string;
+    // "{n}" is replaced with the live project count.
+    allProjectsCount: string;
   };
   gallery: {
     eyebrow: string;
@@ -130,6 +138,22 @@ export type Dictionary = {
     disclaimer: string;
     workCta: string;
     note: string;
+    receipt: {
+      tagline: string;
+      cashier: string;
+      orderPrefix: string;
+      itemCol: string;
+      datesCol: string;
+      workLabel: string;
+      workValue: string;
+      degreesLabel: string;
+      degreesValue: string;
+      pubsLabel: string;
+      pubsValue: string;
+      totalLabel: string;
+      totalValue: string;
+      tearOff: string;
+    };
   };
   contact: {
     eyebrow: string;

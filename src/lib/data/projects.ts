@@ -150,20 +150,24 @@ const ALL_PROJECTS: Project[] = [
     startYear: 2024,
     heroImage: "/work/web-portfolio.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
-    pitch: { en: "An interactive web-portfolio and personal hub made with Next.js", es: "" },
+    pitch: {
+      en: "An interactive web-portfolio and personal hub made with Next.js",
+      es: "Un portafolio web interactivo y hub personal hecho con Next.js",
+    },
     role: { en: "designer, developer", es: "diseñador + desarrollador" },
-    timeline: { en: "2020 - now", es: "" },
+    timeline: { en: "2020 - now", es: "2020 - presente" },
     team: { en: "solo", es: "solo" },
-    status: { en: "shipped, iterating", es: "" },
+    status: { en: "shipped, iterating", es: "lanzado, en iteración" },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "" },
-        headline: { en: "Building a Personal Hub" },
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Building a Personal Hub", es: "Construyendo un Hub Personal" },
         blocks: [
           {
             type: "text",
             text: {
               en: "I first built my web portfolio in 2020 as an academic project during my undergrad in Mexico City. \nFor a while I've been looking for a way to express myself as a software engineer and digital artist. While my career is in tech, visual art has always been a core part of how I think and create things.\nRedesigning it gave me a hands-on way to sharpen my frontend and UI/UX skills while giving recruiters and engineering teams a clearer sense of my background, craft, and personality beyond a standard CV.",
+              es: "Construí mi portafolio web por primera vez en 2020, como proyecto académico durante mi licenciatura en la Ciudad de México. \nDesde hace tiempo he buscado una forma de expresarme tanto como ingeniero de software como artista digital. Aunque mi carrera está en tecnología, el arte visual siempre ha sido parte central de cómo pienso y creo cosas.\nRediseñarlo me dio una forma práctica de afinar mis habilidades de frontend y UI/UX, además de darle a reclutadores y equipos de ingeniería una idea más clara de mi trayectoria, oficio y personalidad más allá de un CV estándar.",
             },
           },
           {
@@ -175,71 +179,123 @@ const ALL_PROJECTS: Project[] = [
                 "Provide meaningful content for recruiters",
                 "Have fun!",
               ],
+              es: [
+                "Traducir mi personalidad en diseño/contenido",
+                "Practicar habilidades modernas de desarrollo web",
+                "Dar contenido útil para reclutadores",
+                "¡Divertirme!",
+              ],
             },
           },
           {
             type: "figure",
             src: "/work/web-portfolio-why.jpg",
-            caption: { en: "The 2020 version: one static page, basically a résumé with a photo." },
+            caption: {
+              en: "The 2020 version: one static page, basically a résumé with a photo.",
+              es: "La versión de 2020: una sola página estática, básicamente un currículum con foto.",
+            },
           },
         ],
       },
       {
-        label: { en: "Idea" },
-        headline: { en: "Early Concepts & Inspiration" },
+        label: { en: "Idea", es: "Idea" },
+        headline: { en: "Early Concepts & Inspiration", es: "Primeros Conceptos e Inspiración" },
         blocks: [
           {
             type: "text",
             text: {
               en: "It started off as a basic static HTML/CSS site which content was a direct copy of my resume at the time. This project stayed in the back of my mind for a few years with ideas to iterate on. Between 2020-2024, I explored various visual references any layout ideas for a modern overhaul. \nThe biggest inspiration for picking it back up was watching a video breakdown user [@Shar](https://www.youtube.com/watch?v=_tWh4cYCTv0) on her designing her own portfolio. It went into detail about her end-to-end process of planning, building & deploying it. The explanation felt closely aligned with product and UX workflows I had seen on engineering teams (with less documentation). I especially liked her presentation-card layout, as it had a professional look while still reflecting her personality/vibe.",
+              es: "Empezó como un sitio estático básico en HTML/CSS cuyo contenido era una copia directa de mi currículum de ese momento. Este proyecto se quedó en el fondo de mi mente por varios años con ideas para iterar. Entre 2020 y 2024 exploré varias referencias visuales e ideas de layout para una renovación moderna. \nLa mayor inspiración para retomarlo fue ver un video de [@Shar](https://www.youtube.com/watch?v=_tWh4cYCTv0) donde explica cómo diseñó su propio portafolio. Entraba en detalle sobre todo su proceso, de principio a fin, de planear, construir y desplegarlo. La explicación se sentía muy alineada con los flujos de producto y UX que había visto en equipos de ingeniería (con menos documentación). Me gustó especialmente su diseño de tarjeta de presentación, porque se veía profesional sin dejar de reflejar su personalidad.",
             },
           },
           {
-            type: "figure",
-            src: "/work/web-portfolio-did.png",
-            caption: { en: "Design exploration: every section went through several explorations before any code." },
+            type: "callout",
+            tone: "note",
+            title: { en: "Why no scrolling?", es: "¿Por qué sin scroll?" },
+            text: {
+              en: "Fun fact: the fixed, single-viewport layout wasn't purely a design choice — my mouse's scroll wheel was acting up around the time I started this redesign, so a layout that didn't depend on scrolling also solved a very real, very annoying problem. It stuck as a deliberate constraint even after I got a new mouse.",
+              es: "Dato curioso: el diseño de una sola pantalla fija no fue solo una decisión estética — en esa época la rueda de mi mouse estaba fallando, así que un diseño que no dependiera de hacer scroll también resolvió un problema muy real (y muy molesto). Se quedó como una restricción deliberada incluso después de comprar un mouse nuevo.",
+            },
           },
         ],
       },
       {
-        label: { en: "Process (How)" },
-        headline: { en: "Execution & Timeline" },
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Execution & Timeline", es: "Ejecución y Cronología" },
         blocks: [
           {
             type: "text",
             text: {
-              en: "I picked the project back up after wrapping up my role at Capgemini (mid-2025) when I had time available. This time, I treated documentation and mock-ups to track the journey of the visual direction."
+              en: "I picked the project back up after wrapping up my role at Capgemini (mid-2025) when I had time available. This time, I treated documentation and mock-ups to track the journey of the visual direction.",
+              es: "Retomé el proyecto después de terminar mi rol en Capgemini (mediados de 2025), cuando tuve tiempo disponible. Esta vez traté la documentación y los mock-ups como una forma de dar seguimiento al rumbo de la dirección visual.",
             }
           },
            {
             type: "text",
             text: {
-              en: "**1. Mood Board & Feature Scope**\n - Started by building a mood board of visual references to define a concrete look. Also built a list of ideas that the portfolio must include (5 sections, theme/color modes, draggable windows, custom sound effects, bilingual copy, a glass-card look, etc)."
+              en: "**1. Mood Board & Feature Scope**\n - Started by building a mood board of visual references to define a concrete look. Also built a list of ideas that the portfolio must include (5 sections, theme/color modes, draggable windows, custom sound effects, bilingual copy, a glass-card look, etc).",
+              es: "**1. Mood Board y Alcance de Funciones**\n - Empecé armando un mood board de referencias visuales para definir un look concreto. También hice una lista de ideas que el portafolio debía incluir (5 secciones, modos de tema/color, ventanas arrastrables, efectos de sonido personalizados, contenido bilingüe, un look de tarjeta de cristal, etc).",
             }
           },
           {
             type: "figure",
-            src: "/work/web-portfolio-how.png",
+            src: "/work/pic5.png",
             caption: {
-              en: "Where it landed: the current hub, with the presentation card, Pingu chat, and featured work.",
+              en: "The mood board: color swatches, a feature checklist, and early visual references I pulled together before designing anything.",
+              es: "El mood board: paletas de color, una lista de funciones, y referencias visuales que junté antes de diseñar nada.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/pic1.png",
+            caption: {
+              en: "Testing the hub mockup against 15 different color palettes before settling on the dark terminal-green look.",
+              es: "Probando el mockup del hub con 15 paletas de color distintas antes de quedarme con el look oscuro estilo terminal verde.",
             },
           },
           {
             type: "text",
             text: {
-              en: "**2. Wireframes, Mock-ups & Task Tracking**\n - Because the visual identity leaned heavily into my background as a hobbyist digital artist, I managed the core aesthetic myself. I went for a modern, terminal-like, glass panel look with dark-green colors. I used Claude Design to brainstore component/button variations, spacing, and sizing. \n - Once I picked the correct palette and layout, I listed the tasks on a JIRA board (ToDo, InProgress, Done) to keep scope moving."
+              en: "**2. Wireframes, Mock-ups & Task Tracking**\n - Because the visual identity leaned heavily into my background as a hobbyist digital artist, I managed the core aesthetic myself. I went for a modern, terminal-like, glass panel look with dark-green colors. I used Claude Design to brainstore component/button variations, spacing, and sizing. \n - Once I picked the correct palette and layout, I listed the tasks on a JIRA board (ToDo, InProgress, Done) to keep scope moving.",
+              es: "**2. Wireframes, Mock-ups y Seguimiento de Tareas**\n - Como la identidad visual se apoyaba mucho en mi trayectoria como artista digital aficionado, yo mismo manejé la estética central. Opté por un look moderno, tipo terminal, con paneles de cristal y tonos verde oscuro. Usé Claude Design para explorar variaciones de componentes/botones, espaciado y tamaños. \n - Una vez que elegí la paleta y el layout correctos, anoté las tareas en un tablero de JIRA (Por Hacer, En Progreso, Hecho) para mantener el alcance avanzando.",
             }
+          },
+          {
+            type: "figure",
+            src: "/work/pic3.png",
+            caption: {
+              en: "Figma explorations for every section — home, hub layouts, the QR presentation card, the eyes easter egg, about, and contact — before any of it was final.",
+              es: "Exploraciones en Figma de cada sección — home, layouts del hub, la tarjeta de presentación QR, el easter egg de los ojos, about y contacto — antes de que nada fuera definitivo.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/pic2.png",
+            caption: {
+              en: "The very first implementation: the hub laid out as a grid of cards, before it grew into what's live today.",
+              es: "La primera implementación: el hub organizado en una cuadrícula de tarjetas, antes de convertirse en lo que está en línea hoy.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/pic4.png",
+            caption: {
+              en: "Keeping scope honest with a Kanban board: known issues, a backlog of \"what do I want from the site\" ideas, and a To Do / Doing / Done split.",
+              es: "Manteniendo el alcance bajo control con un tablero Kanban: problemas conocidos, un backlog de ideas de \"qué quiero del sitio\", y una división de Por Hacer / En Progreso / Hecho.",
+            },
           },
           {
             type: "text",
             text: {
-              en: "**3. Programming & Implementation**\n - I chose **React** and **Next.js** for the tech stack.\n - I already had prior experience with React which made getting started feel smooth. It also gave me a great excuse to practice modern React patterns & App Router logic.\n - Mid-building UI tweaks and new design ideas made iteration demanding at times, so I used Claude Code to handle repetitive tasks and track sizing bugs. or sizing errors appeared during development. \n - As an artist I'm very aware of the reputation around Generative AI in art, and as a programmer I know the bad practices that come with vibe coding. \nSo, every piece of artwork and visual design was crafted by me and AI codding assistance was used as a learning tool. If I use AI, I must use it with a brain and not be lazy."
+              en: "**3. Programming & Implementation**\n - I chose **React** and **Next.js** for the tech stack.\n - I already had prior experience with React which made getting started feel smooth. It also gave me a great excuse to practice modern React patterns & App Router logic.\n - Mid-building UI tweaks and new design ideas made iteration demanding at times, so I used Claude Code to handle repetitive tasks and track sizing bugs. or sizing errors appeared during development. \n - As an artist I'm very aware of the reputation around Generative AI in art, and as a programmer I know the bad practices that come with vibe coding. \nSo, every piece of artwork and visual design was crafted by me and AI codding assistance was used as a learning tool. If I use AI, I must use it with a brain and not be lazy.",
+              es: "**3. Programación e Implementación**\n - Elegí **React** y **Next.js** como stack tecnológico.\n - Ya tenía experiencia previa con React, lo que hizo que arrancar se sintiera fluido. También fue una buena excusa para practicar patrones modernos de React y la lógica del App Router.\n - A mitad de la construcción, los ajustes de UI y las nuevas ideas de diseño hicieron que iterar fuera demandante a veces, así que usé Claude Code para manejar tareas repetitivas y rastrear errores de tamaño que aparecían durante el desarrollo. \n - Como artista, soy muy consciente de la reputación alrededor de la IA generativa en el arte, y como programador conozco las malas prácticas que vienen con el \"vibe coding\". \nPor eso, cada pieza de arte y diseño visual fue hecha por mí, y la asistencia de IA para programar se usó como herramienta de aprendizaje. Si uso IA, tengo que usarla con cabeza y no ser flojo.",
             }
           },
            {
             type: "text",
             text: {
-              en: "**4. CI/CD & Deployment**\n - Deployed on **Vercel** connected directly into my GitHub repository, as it allows me automatic preview/production deployments. It is easy runtime monitoring and fast hosting."
+              en: "**4. CI/CD & Deployment**\n - Deployed on **Vercel** connected directly into my GitHub repository, as it allows me automatic preview/production deployments. It is easy runtime monitoring and fast hosting.",
+              es: "**4. CI/CD y Despliegue**\n - Desplegado en **Vercel**, conectado directamente a mi repositorio de GitHub, lo que me permite despliegues automáticos de preview/producción. Ofrece monitoreo sencillo en tiempo de ejecución y hosting rápido.",
             }
           },
           {
@@ -250,6 +306,11 @@ const ALL_PROJECTS: Project[] = [
                 "Programming",
                 "Deploying"
               ],
+              es: [
+                "Mood board",
+                "Programación",
+                "Despliegue"
+              ],
             },
           },
         ],
@@ -258,6 +319,7 @@ const ALL_PROJECTS: Project[] = [
         label: { en: "outcome", es: "resultado" },
         headline: {
           en: "A multifunctional personal hub!",
+          es: "¡Un hub personal multifuncional!",
         },
         panel: true,
         blocks: [
@@ -265,14 +327,14 @@ const ALL_PROJECTS: Project[] = [
             type: "text",
             text: {
               en: "I will continue adding more content and fun ideas as I keep iterating on it!",
-              es: "",
+              es: "¡Voy a seguir agregando más contenido e ideas divertidas conforme lo siga iterando!",
             },
           },
           {
             type: "stats",
             items: [
-              { value: "2", label: { en: "Languages (EN / ES)", es: "" } },
-              { value: "100%", label: { en: "Solo Design & Development", es: "" } },
+              { value: "2", label: { en: "Languages (EN / ES)", es: "Idiomas (EN / ES)" } },
+              { value: "100%", label: { en: "Solo Design & Development", es: "Diseño y Desarrollo en Solitario" } },
             ],
           },
         ],
@@ -285,15 +347,15 @@ const ALL_PROJECTS: Project[] = [
     category: "professional",
     heroImage: "/work/spotify-banner.webp",
     tags: ["HTML", "CSS", "JavaScript", "GitHub"],
-    title: { en: "Spotify Banner for ONErpm", es: "" },
-    kindLabel: { en: "Banner Design", es: "" },
+    title: { en: "Spotify Banner for ONErpm", es: "Banner de Spotify para ONErpm" },
+    kindLabel: { en: "Banner Design", es: "Diseño de Banner" },
     url: "https://github.com/MarcoBosglez/banner-interactivo",
     demoUrl: "https://marcobosglez.github.io/banner-interactivo/",
     years: "2025",
     startYear: 2025,
     pitch: {
       en: "High-visibility Spotify promotional banners for music distribution campaigns, with repeatable release assets.",
-      es: "",
+      es: "Banners promocionales de alta visibilidad en Spotify para campañas de distribución musical, con assets reutilizables por lanzamiento.",
     },
     tldr: {
       problem: {
@@ -318,14 +380,14 @@ const ALL_PROJECTS: Project[] = [
         label: { en: "why it existed", es: "por qué existió" },
         headline: {
           en: "Client Contact",
-          es: "",
+          es: "Contacto con el Cliente",
         },
         blocks: [
           {
             type: "text",
             text: {
               en: "Music Distribution company [OneRPM](https://onerpm.com/) approached me to work to design and implement an HTML/CSS/JS banner for one of their recent Spotify campagins. The purpose was to allow Spotify users to interact with the banner in a way they could select an optiom from the custom banner and redirect them to a Spotify custom playlist made by OneRPM.",
-              es: ".",
+              es: "La distribuidora musical [OneRPM](https://onerpm.com/) me contactó para diseñar e implementar un banner en HTML/CSS/JS para una de sus campañas recientes en Spotify. El objetivo era que los usuarios de Spotify pudieran interactuar con el banner, eligiendo una opción desde el banner personalizado, para ser redirigidos a una playlist personalizada de Spotify hecha por OneRPM.",
             },
           },
           {
@@ -345,7 +407,7 @@ const ALL_PROJECTS: Project[] = [
         label: { en: "what i did", es: "qué hice" },
         headline: {
           en: "Design & Implementation",
-          es: "",
+          es: "Diseño e Implementación",
         },
         blocks: [
           {
@@ -369,7 +431,7 @@ const ALL_PROJECTS: Project[] = [
         label: { en: "how", es: "cómo" },
         headline: {
           en: "Shipped Product",
-          es: "",
+          es: "Producto Entregado",
         },
         blocks: [
           {
@@ -380,8 +442,8 @@ const ALL_PROJECTS: Project[] = [
                 "Final banner tweaks and iterations",
               ],
               es: [
-                "",
-                "",
+                "Conversaciones de maquetación con el cliente",
+                "Ajustes e iteraciones finales del banner",
               ],
             },
           },
@@ -420,35 +482,36 @@ const ALL_PROJECTS: Project[] = [
     startYear: 2022,
     pitch: {
       en: "A full-stack Amazon Connect extension my whole class built for Amazon Mexico, so call centers could keep track of every call.",
-      es: "",
+      es: "Una extensión full-stack de Amazon Connect que construyó toda mi clase para Amazon México, para que los call centers pudieran llevar registro de cada llamada.",
     },
     tldr: {
       problem: {
         en: "Amazon Mexico brought a real brief to our class: find new ideas for Amazon Connect, the platform call centers use to handle their calls.",
-        es: "",
+        es: "Amazon México le trajo un brief real a nuestra clase: encontrar nuevas ideas para Amazon Connect, la plataforma que usan los call centers para manejar sus llamadas.",
       },
       built: {
         en: "A full-stack extension to make, record and review calls, plus an FAQ that agents could check mid-call. I led the 5-person front-end team.",
-        es: "",
+        es: "Una extensión full-stack para hacer, grabar y revisar llamadas, más una sección de preguntas frecuentes que los agentes podían consultar a media llamada. Lideré el equipo de front-end de 5 personas.",
       },
       result: {
         en: "We delivered it, Amazon Mexico really liked it, and we filmed a commercial-style demo of the product.",
-        es: "",
+        es: "Lo entregamos, a Amazon México le encantó, y grabamos una demo estilo comercial del producto.",
       },
     },
     role: { en: "front-end team lead", es: "líder de equipo front-end" },
     timeline: { en: "2022", es: "2022" },
-    team: { en: "~25-person class (5 on front-end)", es: "" },
-    status: { en: "delivered", es: "" },
+    team: { en: "~25-person class (5 on front-end)", es: "clase de ~25 personas (5 en front-end)" },
+    status: { en: "delivered", es: "entregado" },
     sections: [
       {
-        label: { en: "Needs (Why)" },
-        headline: { en: "A Real Client in a Classroom" },
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "A Real Client in a Classroom", es: "Un Cliente Real en un Salón de Clases" },
         blocks: [
           {
             type: "text",
             text: {
               en: "In 2022, during one of my last semesters of undergrad at **Tec de Monterrey (ITESM)** in Mexico City, people from Amazon Mexico came to one of my classes to assign us a project. They were looking for fresh ideas for **Amazon Connect**, the platform call centers use to handle all of their calls, recordings, etc.\nThe twist was that the whole class was the team. We simulated a real company: every group owned its own part of the product and we had to communicate constantly to deliver it. Looking back, it was pretty close to the project pipelines I later worked in on real teams.",
+              es: "En 2022, durante uno de mis últimos semestres de licenciatura en el **Tec de Monterrey (ITESM)** en la Ciudad de México, gente de Amazon México vino a una de mis clases a asignarnos un proyecto. Buscaban ideas frescas para **Amazon Connect**, la plataforma que usan los call centers para manejar todas sus llamadas, grabaciones, etc.\nLa particularidad fue que todo el salón era el equipo. Simulamos una empresa real: cada grupo era dueño de su parte del producto y teníamos que comunicarnos constantemente para entregarlo. Visto en retrospectiva, se parecía bastante a los flujos de proyecto en los que luego trabajé en equipos reales.",
             },
           },
           {
@@ -459,23 +522,29 @@ const ALL_PROJECTS: Project[] = [
                 "Build a full-stack product as one class-sized company",
                 "Practice working across teams like on a real project",
               ],
+              es: [
+                "Darle a Amazon México nuevas ideas para Amazon Connect",
+                "Construir un producto full-stack como una sola empresa del tamaño de la clase",
+                "Practicar el trabajo entre equipos como en un proyecto real",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "Idea" },
-        headline: { en: "Keeping Track of Every Call" },
+        label: { en: "Idea", es: "Idea" },
+        headline: { en: "Keeping Track of Every Call", es: "Llevando Registro de Cada Llamada" },
         blocks: [
           {
             type: "text",
             text: {
               en: "As a class, we decided to build a full-stack extension that captures call-center interactions, so a call center can actually keep track of its calls and use them for audits, coaching and performance reviews.\nWe looked at other products in the space for reference and pitched our own ideas on top. Basically: what features would a product like this need to feel complete?",
+              es: "Como clase, decidimos construir una extensión full-stack que capturara las interacciones del call center, para que de verdad pudiera llevar registro de sus llamadas y usarlas para auditorías, coaching y evaluaciones de desempeño.\nVimos otros productos del rubro como referencia y propusimos nuestras propias ideas encima. En resumen: ¿qué funciones necesitaría un producto así para sentirse completo?",
             },
           },
           {
             type: "bullets",
-            title: { en: "What it could do" },
+            title: { en: "What it could do", es: "Qué podía hacer" },
             style: "check",
             items: {
               en: [
@@ -483,56 +552,67 @@ const ALL_PROJECTS: Project[] = [
                 "Keep a history of calls for audits, coaching and performance reviews",
                 "An FAQ section backed by a database, so agents could quickly answer the questions callers asked",
               ],
+              es: [
+                "Hacer y grabar llamadas a través de una API",
+                "Mantener un historial de llamadas para auditorías, coaching y evaluaciones de desempeño",
+                "Una sección de preguntas frecuentes respaldada por una base de datos, para que los agentes pudieran responder rápido a lo que preguntaban quienes llamaban",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "Team" },
-        headline: { en: "A Whole Class as One Company" },
+        label: { en: "Team", es: "Equipo" },
+        headline: { en: "A Whole Class as One Company", es: "Un Salón Entero como una Sola Empresa" },
         blocks: [
           {
             type: "text",
             text: {
               en: "The class, about 25 of us, was split into a **database** team, a **backend** team and a **front-end** team. I was assigned to the front-end group, five of us, though in practice we worked as a front-end/back-end mix to get things connected.\nAlong the way my teammates agreed to make me the leader of the group. Being responsible came naturally to me and I had the skills to keep the team moving, so I took it on.",
+              es: "La clase, unos 25 de nosotros, se dividió en un equipo de **base de datos**, uno de **backend** y uno de **front-end**. A mí me tocó el grupo de front-end, cinco personas, aunque en la práctica trabajamos como una mezcla de front-end/backend para conectar todo.\nEn el camino, mis compañeros decidieron hacerme líder del grupo. Ser responsable me salía natural y tenía las habilidades para mantener al equipo avanzando, así que acepté.",
             },
           },
           {
             type: "callout",
             tone: "note",
-            title: { en: "My role" },
+            title: { en: "My role", es: "Mi rol" },
             text: {
               en: "Front-end team lead: assigning tasks and keeping our group in sync with the database and backend teams. On the code side, I personally built the app's layout and navigation, the main page and the FAQ page.",
+              es: "Líder del equipo de front-end: asignaba tareas y mantenía a nuestro grupo sincronizado con los equipos de base de datos y backend. Del lado del código, yo mismo construí el layout y la navegación de la app, la página principal y la página de preguntas frecuentes.",
             },
           },
         ],
       },
       {
-        label: { en: "Process (How)" },
-        headline: { en: "Execution & Teamwork" },
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Execution & Teamwork", es: "Ejecución y Trabajo en Equipo" },
         blocks: [
           {
             type: "text",
             text: {
               en: "**1. Aligning With the Other Teams**\n - Worked with people from the database and backend groups to agree on what the project needed and to put together its architecture before building.",
+              es: "**1. Alineándonos con los Otros Equipos**\n - Trabajé con gente de los grupos de base de datos y backend para acordar qué necesitaba el proyecto y armar su arquitectura antes de construir.",
             },
           },
           {
             type: "text",
             text: {
               en: "**2. Picking the Layout**\n - We had a lot of ideas for how the app should be laid out. In the end I made the call to go forward with my design: the style that was popular at the time, a big navigation menu on the left, where clicking a section swaps the main panel on the right to that section.",
+              es: "**2. Eligiendo el Layout**\n - Teníamos muchas ideas de cómo debía verse la app. Al final tomé la decisión de avanzar con mi diseño: el estilo popular en ese momento, un menú de navegación grande a la izquierda, donde al hacer clic en una sección cambiaba el panel principal de la derecha a esa sección.",
             },
           },
           {
             type: "text",
             text: {
               en: "**3. Building the UI**\n - Used **Material UI** for **React** as our base of components, so we started from pieces that already worked and followed modern UI patterns.\n - I personally built that layout and its navigation, plus the **main page** and the **FAQ page**. The rest of the team built their sections on top of it.",
+              es: "**3. Construyendo la UI**\n - Usamos **Material UI** para **React** como base de componentes, así que partimos de piezas que ya funcionaban y seguían patrones modernos de UI.\n - Yo mismo construí ese layout y su navegación, más la **página principal** y la **página de preguntas frecuentes**. El resto del equipo construyó sus secciones encima.",
             },
           },
           {
             type: "text",
             text: {
               en: "**4. Leading the Front-end Team**\n - Split the work into tasks and assigned them across the five of us, then kept checking in until everything was connected to the backend and database.",
+              es: "**4. Liderando el Equipo de Front-end**\n - Dividí el trabajo en tareas y las repartí entre los cinco, y seguí dando seguimiento hasta que todo quedó conectado con el backend y la base de datos.",
             },
           },
           {
@@ -541,9 +621,11 @@ const ALL_PROJECTS: Project[] = [
               {
                 problem: {
                   en: "The hardest part wasn't the code. It was keeping a whole class aligned, and coming up with ideas that would actually give users a better experience.",
+                  es: "La parte más difícil no fue el código. Fue mantener a todo un salón alineado, y llegar a ideas que de verdad le dieran a los usuarios una mejor experiencia.",
                 },
                 fix: {
                   en: "We kept talking with the other teams constantly and looked at how other products solved the same problems before deciding on our own approach.",
+                  es: "Hablamos constantemente con los otros equipos y vimos cómo otros productos resolvían los mismos problemas antes de decidir nuestro propio enfoque.",
                 },
               },
             ],
@@ -552,27 +634,29 @@ const ALL_PROJECTS: Project[] = [
             type: "steps",
             items: {
               en: ["Brief from Amazon Mexico", "Architecture across teams", "Layout & UI", "Demo"],
+              es: ["Brief de Amazon México", "Arquitectura entre equipos", "Layout y UI", "Demo"],
             },
           },
         ],
       },
       {
         label: { en: "outcome", es: "resultado" },
-        headline: { en: "Amazon Mexico Liked It!" },
+        headline: { en: "Amazon Mexico Liked It!", es: "¡A Amazon México le gustó!" },
         panel: true,
         blocks: [
           {
             type: "text",
             text: {
               en: "We finished it! The end product looked like a real, simple platform where users could make and record calls, with an FAQ for agents to lean on during calls. Amazon Mexico really liked it, and we filmed a demo that works like a commercial for the product. It's on my LinkedIn.",
+              es: "¡Lo terminamos! El producto final se veía como una plataforma real y sencilla donde los usuarios podían hacer y grabar llamadas, con una sección de preguntas frecuentes para que los agentes se apoyaran durante las llamadas. A Amazon México le encantó, y grabamos una demo que funciona como comercial del producto. Está en mi LinkedIn.",
             },
           },
           {
             type: "stats",
             items: [
-              { value: "~25", label: { en: "Classmates working as one company" } },
-              { value: "3", label: { en: "Teams (database, backend, front-end)" } },
-              { value: "5", label: { en: "Person front-end team I led" } },
+              { value: "~25", label: { en: "Classmates working as one company", es: "Compañeros trabajando como una sola empresa" } },
+              { value: "3", label: { en: "Teams (database, backend, front-end)", es: "Equipos (base de datos, backend, front-end)" } },
+              { value: "5", label: { en: "Person front-end team I led", es: "Personas en el equipo de front-end que lideré" } },
             ],
           },
         ],
@@ -592,20 +676,20 @@ const ALL_PROJECTS: Project[] = [
     startYear: 2023,
     pitch: {
       en: "A university NLP study on mental-health tweets: 625 hand-labeled tweets and a model trained to tell positive from negative.",
-      es: "",
+      es: "Un estudio universitario de PLN sobre tweets de salud mental: 625 tweets etiquetados a mano y un modelo entrenado para distinguir lo positivo de lo negativo.",
     },
     tldr: {
       problem: {
         en: "How many people talk about mental health on social media, and is that conversation more positive or negative?",
-        es: "",
+        es: "¿Cuánta gente habla de salud mental en redes sociales, y esa conversación es más positiva o negativa?",
       },
       built: {
         en: "A hand-labeled set of 625 mental-health tweets and a bag-of-words model (Python/NLTK) trained to classify them, benchmarked against another model.",
-        es: "",
+        es: "Un conjunto de 625 tweets de salud mental etiquetados a mano y un modelo bag-of-words (Python/NLTK) entrenado para clasificarlos, comparado contra otro modelo.",
       },
       result: {
         en: "Roughly 70–80% accuracy for such a small dataset, and a clear lesson: more and better data would have made it better.",
-        es: "",
+        es: "Una precisión de más o menos 70–80% para un dataset tan pequeño, y una lección clara: más y mejores datos lo habrían mejorado.",
       },
     },
     role: { en: "developer + data collection", es: "desarrollador + recolección de datos" },
@@ -614,13 +698,14 @@ const ALL_PROJECTS: Project[] = [
     status: { en: "completed", es: "completado" },
     sections: [
       {
-        label: { en: "Needs (Why)" },
-        headline: { en: "Why Mental Health Tweets?" },
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Why Mental Health Tweets?", es: "¿Por Qué Tweets de Salud Mental?" },
         blocks: [
           {
             type: "text",
             text: {
               en: "This was one of the main projects from my time at university, and honestly a fun one. For our class we had to find a big dataset (or scrape one ourselves) and run an NLP study on it.\nWe landed on a dataset with a huge list of tweets from **2018–2019** about pretty much everything: football, news, whatever people were talking about. Out of all those topics, we decided to focus on mental health.",
+              es: "Este fue uno de los proyectos principales de mi época universitaria, y la verdad uno divertido. Para la clase teníamos que encontrar un dataset grande (o hacer scraping de uno nosotros mismos) y correr un estudio de PLN sobre él.\nTerminamos con un dataset con una lista enorme de tweets de **2018–2019** sobre prácticamente de todo: fútbol, noticias, lo que fuera que la gente estuviera comentando. De todos esos temas, decidimos enfocarnos en salud mental.",
             },
           },
           {
@@ -632,77 +717,90 @@ const ALL_PROJECTS: Project[] = [
                 "Is the sentiment around mental health more positive or negative?",
                 "Can a model detect these tweets and classify them as positive or negative?",
               ],
+              es: [
+                "¿Cuánta gente realmente habla de salud mental?",
+                "¿El sentimiento alrededor de la salud mental es más positivo o negativo?",
+                "¿Puede un modelo detectar estos tweets y clasificarlos como positivos o negativos?",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "Data" },
-        headline: { en: "From Thousands of Tweets to 625" },
+        label: { en: "Data", es: "Datos" },
+        headline: { en: "From Thousands of Tweets to 625", es: "De Miles de Tweets a 625" },
         blocks: [
           {
             type: "text",
             text: {
               en: "First we filtered the dataset for words we could tie to mental health, like **\"health\"**, **\"depression\"**, **\"happiness\"**, **\"meds\"** and others.\nThen came the slow part: we went through the results by hand and ended up with **625 tweets**, each one read and labeled by a person. I personally did a lot of this labeling.",
+              es: "Primero filtramos el dataset por palabras que pudiéramos asociar a salud mental, como **\"health\"**, **\"depression\"**, **\"happiness\"**, **\"meds\"** y otras.\nLuego vino la parte lenta: revisamos los resultados a mano y terminamos con **625 tweets**, cada uno leído y etiquetado por una persona. Yo hice personalmente gran parte de ese etiquetado.",
             },
           },
           {
             type: "bullets",
-            title: { en: "Labels we used" },
+            title: { en: "Labels we used", es: "Etiquetas que usamos" },
             style: "dot",
             items: {
               en: ["Positive", "Negative", "Depressed", "Happy", "…plus a few other classification labels"],
+              es: ["Positivo", "Negativo", "Deprimido", "Feliz", "…más algunas otras etiquetas de clasificación"],
             },
           },
         ],
       },
       {
-        label: { en: "Process (How)" },
-        headline: { en: "Building & Training the Model" },
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Building & Training the Model", es: "Construyendo y Entrenando el Modelo" },
         blocks: [
           {
             type: "text",
             text: {
               en: "**1. Filtering**\n - Narrowed the full tweet dataset down to tweets with mental-health keywords.",
+              es: "**1. Filtrado**\n - Redujimos el dataset completo de tweets a solo los que tenían palabras clave de salud mental.",
             },
           },
           {
             type: "text",
             text: {
               en: "**2. Hand-Labeling**\n - Read and labeled each of the 625 tweets, so the model had real human judgment to learn from.",
+              es: "**2. Etiquetado a Mano**\n - Leímos y etiquetamos cada uno de los 625 tweets, para que el modelo tuviera juicio humano real del cual aprender.",
             },
           },
           {
             type: "text",
             text: {
               en: "**3. Training the Model**\n - Used **Python** and **NLTK** with a **bag-of-words** approach: each tweet becomes a count of the words in it, and those words get identified as positive or negative.\n - On top of that, we built and trained a model to classify the tweets.",
+              es: "**3. Entrenando el Modelo**\n - Usamos **Python** y **NLTK** con un enfoque de **bag-of-words**: cada tweet se convierte en un conteo de las palabras que contiene, y esas palabras se identifican como positivas o negativas.\n - Sobre eso, construimos y entrenamos un modelo para clasificar los tweets.",
             },
           },
           {
             type: "text",
             text: {
               en: "**4. Benchmarking**\n - Compared our model against another model to see how it held up.",
+              es: "**4. Comparación**\n - Comparamos nuestro modelo contra otro modelo para ver cómo se sostenía.",
             },
           },
           {
             type: "callout",
             tone: "note",
-            title: { en: "My role" },
+            title: { en: "My role", es: "Mi rol" },
             text: {
               en: "One of the main developers and data collection people: I did a big part of the labeling and also worked on building and training the model.",
+              es: "Uno de los principales desarrolladores y encargados de recolección de datos: hice gran parte del etiquetado y también trabajé en construir y entrenar el modelo.",
             },
           },
           {
             type: "steps",
             items: {
               en: ["Find a dataset", "Filter", "Hand-label", "Train", "Benchmark"],
+              es: ["Encontrar un dataset", "Filtrar", "Etiquetar a mano", "Entrenar", "Comparar"],
             },
           },
         ],
       },
       {
-        label: { en: "Lessons" },
-        headline: { en: "What Held the Model Back" },
+        label: { en: "Lessons", es: "Lecciones" },
+        headline: { en: "What Held the Model Back", es: "Qué Limitó al Modelo" },
         blocks: [
           {
             type: "challenges",
@@ -710,17 +808,21 @@ const ALL_PROJECTS: Project[] = [
               {
                 problem: {
                   en: "625 tweets was too little. With that few examples, further training didn't push the accuracy very far.",
+                  es: "625 tweets era muy poco. Con tan pocos ejemplos, seguir entrenando no mejoraba mucho la precisión.",
                 },
                 fix: {
                   en: "Next time: a much larger set of tweets to train on.",
+                  es: "La próxima vez: un conjunto mucho más grande de tweets para entrenar.",
                 },
               },
               {
                 problem: {
                   en: "Our data could have been better. Keyword filtering pulls in a lot of noise, and mental-health language is subtle.",
+                  es: "Nuestros datos pudieron ser mejores. Filtrar por palabras clave trae mucho ruido, y el lenguaje de salud mental es sutil.",
                 },
                 fix: {
                   en: "Cleaner, more carefully selected data would likely matter as much as the model itself.",
+                  es: "Datos más limpios y mejor seleccionados probablemente importarían tanto como el modelo mismo.",
                 },
               },
             ],
@@ -729,21 +831,22 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         label: { en: "outcome", es: "resultado" },
-        headline: { en: "A Nice Accuracy, With Room to Grow" },
+        headline: { en: "A Nice Accuracy, With Room to Grow", es: "Una Buena Precisión, Con Espacio para Crecer" },
         panel: true,
         blocks: [
           {
             type: "text",
             text: {
               en: "Even with a small dataset, we got a nice accuracy, somewhere around 70–80%. When we benchmarked it against another model, ours could have been better, but that comparison is exactly what showed us where the data was holding it back.",
+              es: "Incluso con un dataset pequeño, logramos una buena precisión, alrededor de 70–80%. Cuando lo comparamos contra otro modelo, el nuestro pudo haber sido mejor, pero esa comparación fue justo lo que nos mostró dónde nos estaban limitando los datos.",
             },
           },
           {
             type: "stats",
             items: [
-              { value: "625", label: { en: "Tweets labeled by hand" } },
-              { value: "~70–80%", label: { en: "Model accuracy" } },
-              { value: "5", label: { en: "Person team" } },
+              { value: "625", label: { en: "Tweets labeled by hand", es: "Tweets etiquetados a mano" } },
+              { value: "~70–80%", label: { en: "Model accuracy", es: "Precisión del modelo" } },
+              { value: "5", label: { en: "Person team", es: "Personas en el equipo" } },
             ],
           },
         ],
@@ -763,20 +866,20 @@ const ALL_PROJECTS: Project[] = [
     startYear: 2026,
     pitch: {
       en: "A boxing match fought entirely by AI: two behavior-tree boxers, a crowd of 96 fans, moving spotlights and cartoon KO birds. Nothing is scripted.",
-      es: "",
+      es: "Una pelea de box peleada enteramente por IA: dos boxeadores con árboles de comportamiento, una multitud de 96 fans, reflectores en movimiento y pájaros de KO estilo caricatura. Nada está guionado.",
     },
     tldr: {
       problem: {
         en: "Build a 3D simulation for DigiPen's AI for Games course that puts game AI techniques into practice.",
-        es: "",
+        es: "Construir una simulación 3D para el curso de IA para Videojuegos de DigiPen que pusiera en práctica técnicas de IA de videojuegos.",
       },
       built: {
         en: "A Rock 'Em Sock 'Em-inspired boxing match in C++ where 5 behavior trees drive the boxers, the crowd, the lights and the KO birds.",
-        es: "",
+        es: "Una pelea de box inspirada en Rock 'Em Sock 'Em hecha en C++, donde 5 árboles de comportamiento manejan a los boxeadores, la multitud, las luces y los pájaros de KO.",
       },
       result: {
         en: "Voted one of the top 4 most fun projects in the class, winning the extra credit contest.",
-        es: "",
+        es: "Votado como uno de los 4 proyectos más divertidos de la clase, ganando el concurso de puntos extra.",
       },
     },
     role: { en: "developer", es: "desarrollador" },
@@ -785,13 +888,14 @@ const ALL_PROJECTS: Project[] = [
     status: { en: "completed", es: "completado" },
     sections: [
       {
-        label: { en: "Needs (Why)" },
-        headline: { en: "Boxing Robots, Run by AI" },
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Boxing Robots, Run by AI", es: "Robots Boxeadores, Manejados por IA" },
         blocks: [
           {
             type: "text",
             text: {
               en: "This was a project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. The assignment: build a 3D simulation that shows off game AI techniques.\nI went with a boxing match inspired by the classic **Rock 'Em Sock 'Em Robots** toy. The catch I gave myself was that nothing is scripted. Every punch, block, retreat and victory dance had to come from the agents' own decisions.",
+              es: "Este fue un proyecto para el curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. La tarea: construir una simulación 3D que mostrara técnicas de IA de videojuegos.\nElegí una pelea de box inspirada en el clásico juguete **Rock 'Em Sock 'Em Robots**. La restricción que me puse fue que nada estuviera guionado. Cada golpe, bloqueo, retirada y baile de victoria tenía que venir de las decisiones propias de los agentes.",
             },
           },
           {
@@ -802,18 +906,24 @@ const ALL_PROJECTS: Project[] = [
                 "Make fights that play out differently every time",
                 "Have the whole arena react to the match, not just the boxers",
               ],
+              es: [
+                "Poner en práctica árboles de comportamiento y blackboards",
+                "Lograr peleas que se desarrollen distinto cada vez",
+                "Que toda la arena reaccione a la pelea, no solo los boxeadores",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "The Match" },
-        headline: { en: "Two Boxers, One Ring, ~100 Fans" },
+        label: { en: "The Match", es: "La Pelea" },
+        headline: { en: "Two Boxers, One Ring, ~100 Fans", es: "Dos Boxeadores, Un Ring, ~100 Fans" },
         blocks: [
           {
             type: "text",
             text: {
               en: "Two NPC boxers, Red and Blue, fight each other while the rest of the arena reacts to how the match is going.",
+              es: "Dos boxeadores NPC, Rojo y Azul, pelean entre sí mientras el resto de la arena reacciona a cómo va la pelea.",
             },
           },
           {
@@ -826,49 +936,60 @@ const ALL_PROJECTS: Project[] = [
                 "**115 ring lights** that follow a leader around a square path, then switch to the winner's color",
                 "**KO birds**: a V formation of birds that circles the knocked-out boxer, cartoon-style",
               ],
+              es: [
+                "**Dos boxeadores con IA** que golpean, bloquean, avanzan y retroceden, y bailan de victoria cuando ganan",
+                "**96 espectadores** en gradas escalonadas rojas y azules. Agitan los brazos durante la pelea, y al final el lado ganador celebra mientras el lado perdedor se queda quieto",
+                "**115 luces del ring** que siguen a un líder por un camino cuadrado, y luego cambian al color del ganador",
+                "**Pájaros de KO**: una formación en V de pájaros que da vueltas alrededor del boxeador noqueado, estilo caricatura",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "Process (How)" },
-        headline: { en: "Building the Behavior Trees" },
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Building the Behavior Trees", es: "Construyendo los Árboles de Comportamiento" },
         blocks: [
           {
             type: "text",
             text: {
               en: "**1. Behavior Trees**\n - Built **5 trees** (Red Boxer, Blue Boxer, Boxing Crowd, Lights, KO Birds) out of about **25 custom nodes**.\n - **Control flow:** Selector, Sequencer, Parallel Sequencer, and a Random Selector that lets the boxers pick a different punch combo each time, so fights don't feel repetitive.\n - **Decorators:** health checks, enemy-health checks, win/lose/match-over checks, delays and repeaters.\n - **Leaf actions:** left/right punch, block, step forward/back, die, victory dance, cheer, wave and the light patterns.",
+              es: "**1. Árboles de Comportamiento**\n - Construí **5 árboles** (Boxeador Rojo, Boxeador Azul, Multitud, Luces, Pájaros de KO) con cerca de **25 nodos personalizados**.\n - **Flujo de control:** Selector, Secuenciador, Secuenciador Paralelo, y un Selector Aleatorio que deja a los boxeadores elegir una combinación de golpes distinta cada vez, para que las peleas no se sientan repetitivas.\n - **Decoradores:** chequeos de vida, chequeos de vida del rival, chequeos de victoria/derrota/fin de pelea, delays y repetidores.\n - **Acciones hoja:** golpe izquierdo/derecho, bloqueo, avanzar/retroceder, morir, baile de victoria, celebrar, saludar y los patrones de luces.",
             },
           },
           {
             type: "text",
             text: {
               en: "**2. Blackboard Data**\n - Each agent stores its own health, stamina, blocking state and formation slot.\n - Other agents can read that data, which is how a boxer knows its opponent is down.",
+              es: "**2. Datos en el Blackboard**\n - Cada agente guarda su propia vida, resistencia, estado de bloqueo y lugar en la formación.\n - Otros agentes pueden leer esos datos, que es como un boxeador sabe que su rival está noqueado.",
             },
           },
           {
             type: "text",
             text: {
               en: "**3. Combat Logic**\n - Punches check range against the closest opponent and cost stamina.\n - A blocked hit does a third of the damage, and hits and blocks play different sounds.\n - The boxer's model switches between idle, punch and block poses.",
+              es: "**3. Lógica de Combate**\n - Los golpes verifican el rango contra el rival más cercano y cuestan resistencia.\n - Un golpe bloqueado hace un tercio del daño, y los golpes y bloqueos reproducen sonidos distintos.\n - El modelo del boxeador cambia entre poses de reposo, golpe y bloqueo.",
             },
           },
           {
             type: "text",
             text: {
               en: "**4. Formation Movement (extra credit)**\n - The ring lights follow a leader around the ring, and the KO birds fly in a wedge formation around the fallen boxer.",
+              es: "**4. Movimiento en Formación (puntos extra)**\n - Las luces del ring siguen a un líder alrededor del ring, y los pájaros de KO vuelan en formación de cuña alrededor del boxeador caído.",
             },
           },
           {
             type: "steps",
             items: {
               en: ["Behavior trees", "Blackboard", "Combat", "Crowd & lights", "KO birds"],
+              es: ["Árboles de comportamiento", "Blackboard", "Combate", "Multitud y luces", "Pájaros de KO"],
             },
           },
         ],
       },
       {
-        label: { en: "Lessons" },
-        headline: { en: "My First Custom Engine" },
+        label: { en: "Lessons", es: "Lecciones" },
+        headline: { en: "My First Custom Engine", es: "Mi Primer Engine Personalizado" },
         blocks: [
           {
             type: "challenges",
@@ -876,9 +997,11 @@ const ALL_PROJECTS: Project[] = [
               {
                 problem: {
                   en: "This was my first time working in a custom C++ engine (the course's Rabin Engine, built on DirectX) instead of Unity. No visual editor and no live debugging.",
+                  es: "Era la primera vez que trabajaba en un engine personalizado de C++ (el Rabin Engine del curso, construido sobre DirectX) en lugar de Unity. Sin editor visual y sin debugging en vivo.",
                 },
                 fix: {
                   en: "I positioned models, tuned movement and converted assets by hand. I modeled the boxers myself in **Blender**, exported them to FBX and converted them into the engine's DirectX format, plus WAV audio for punches, blocks, swooshes and crowd ambience.",
+                  es: "Posicioné modelos, ajusté el movimiento y convertí assets a mano. Modelé los boxeadores yo mismo en **Blender**, los exporté a FBX y los convertí al formato DirectX del engine, además de audio WAV para golpes, bloqueos, swooshes y ambiente de multitud.",
                 },
               },
             ],
@@ -886,31 +1009,33 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "callout",
             tone: "win",
-            title: { en: "What I learned" },
+            title: { en: "What I learned", es: "Lo que aprendí" },
             text: {
               en: "Doing everything by hand taught me a lot about how AI decision structures actually run under the hood.",
+              es: "Hacer todo a mano me enseñó mucho sobre cómo funcionan en realidad las estructuras de decisión de IA por dentro.",
             },
           },
         ],
       },
       {
         label: { en: "outcome", es: "resultado" },
-        headline: { en: "Top 4 Most Fun in Class!" },
+        headline: { en: "Top 4 Most Fun in Class!", es: "¡Top 4 Más Divertido de la Clase!" },
         panel: true,
         blocks: [
           {
             type: "text",
             text: {
               en: "The final match runs entirely on its own: the boxers fight, the crowd reacts, the lights crown the winner and the birds circle whoever got knocked out.\nThe class voted it one of the **top 4 most fun projects**, which won the extra credit contest.",
+              es: "La pelea final corre completamente sola: los boxeadores pelean, la multitud reacciona, las luces coronan al ganador y los pájaros rodean a quien haya sido noqueado.\nLa clase lo votó como uno de los **4 proyectos más divertidos**, lo que ganó el concurso de puntos extra.",
             },
           },
           {
             type: "stats",
             items: [
-              { value: "Top 4", label: { en: "Most fun, by class vote" } },
-              { value: "5", label: { en: "Behavior trees" } },
-              { value: "~25", label: { en: "Custom nodes" } },
-              { value: "96", label: { en: "Spectators reacting" } },
+              { value: "Top 4", label: { en: "Most fun, by class vote", es: "Más divertido, según votación de la clase" } },
+              { value: "5", label: { en: "Behavior trees", es: "Árboles de comportamiento" } },
+              { value: "~25", label: { en: "Custom nodes", es: "Nodos personalizados" } },
+              { value: "96", label: { en: "Spectators reacting", es: "Espectadores reaccionando" } },
             ],
           },
         ],
@@ -1197,20 +1322,20 @@ const ALL_PROJECTS: Project[] = [
     startYear: 2026,
     pitch: {
       en: "A high-performance A* pathfinder on 2D grid maps, tuned until it ran about 3x faster than the instructor's reference solution.",
-      es: "",
+      es: "Un pathfinder A* de alto rendimiento sobre mapas de cuadrícula 2D, ajustado hasta correr unas 3 veces más rápido que la solución de referencia del instructor.",
     },
     tldr: {
       problem: {
         en: "Build a fast A* pathfinder for DigiPen's AI for Games course.",
-        es: "",
+        es: "Construir un pathfinder A* rápido para el curso de IA para Videojuegos de DigiPen.",
       },
       built: {
         en: "A C++ grid pathfinder with selectable heuristics, path straightening and curve smoothing, plus a stack of speed optimizations.",
-        es: "",
+        es: "Un pathfinder de cuadrícula en C++ con heurísticas intercambiables, enderezado de rutas y suavizado de curvas, además de una serie de optimizaciones de velocidad.",
       },
       result: {
         en: "About 0.74 ms per search on average, versus about 2.2 ms for the reference solution: roughly 3x faster.",
-        es: "",
+        es: "Unos 0.74 ms por búsqueda en promedio, frente a unos 2.2 ms de la solución de referencia: aproximadamente 3 veces más rápido.",
       },
     },
     role: { en: "developer", es: "desarrollador" },
@@ -1219,13 +1344,14 @@ const ALL_PROJECTS: Project[] = [
     status: { en: "completed", es: "completado" },
     sections: [
       {
-        label: { en: "Needs (Why)" },
-        headline: { en: "Finding the Fastest Path" },
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Finding the Fastest Path", es: "Encontrar la ruta más rápida" },
         blocks: [
           {
             type: "text",
             text: {
               en: "Another project for the **AI for Games** course at DigiPen, taught by Steve Rabin. We had to build an A* pathfinder using the techniques from class, and speed was part of the challenge.\nSo the goal wasn't just a path that works. It was a path that works, looks natural, and gets found as fast as possible.",
+              es: "Otro proyecto para el curso de **IA para Videojuegos** en DigiPen, impartido por Steve Rabin. Teníamos que construir un pathfinder A* usando las técnicas de clase, y la velocidad era parte del reto.\nAsí que el objetivo no era solo una ruta que funcione. Era una ruta que funcione, se vea natural y se encuentre lo más rápido posible.",
             },
           },
           {
@@ -1236,23 +1362,29 @@ const ALL_PROJECTS: Project[] = [
                 "Make it as fast as possible",
                 "Beat the instructor's reference solution",
               ],
+              es: [
+                "Encontrar rutas correctas y de apariencia natural en mapas de cuadrícula 2D",
+                "Hacerlo lo más rápido posible",
+                "Superar la solución de referencia del instructor",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "Pathfinder" },
-        headline: { en: "What It Does" },
+        label: { en: "Pathfinder", es: "Pathfinder" },
+        headline: { en: "What It Does", es: "Qué hace" },
         blocks: [
           {
             type: "text",
             text: {
               en: "It runs **A* search** with 8-directional movement and no cutting corners past walls. I tested it on the course's map suites, including large game-style maps.",
+              es: "Ejecuta **búsqueda A*** con movimiento en 8 direcciones y sin cortar esquinas a través de paredes. Lo probé con los conjuntos de mapas del curso, incluyendo mapas grandes al estilo de un videojuego.",
             },
           },
           {
             type: "bullets",
-            title: { en: "Heuristics you can switch between" },
+            title: { en: "Heuristics you can switch between", es: "Heurísticas intercambiables" },
             style: "dot",
             items: {
               en: [
@@ -1260,11 +1392,16 @@ const ALL_PROJECTS: Project[] = [
                 "An intentionally inconsistent heuristic, for testing",
                 "A heuristic weight that trades path quality for speed",
               ],
+              es: [
+                "Octile, Manhattan, Chebyshev y Euclidiana",
+                "Una heurística deliberadamente inconsistente, para pruebas",
+                "Un peso heurístico que cambia calidad de ruta por velocidad",
+              ],
             },
           },
           {
             type: "bullets",
-            title: { en: "Making paths look natural" },
+            title: { en: "Making paths look natural", es: "Hacer que las rutas se vean naturales" },
             style: "arrow",
             items: {
               en: [
@@ -1272,92 +1409,106 @@ const ALL_PROJECTS: Project[] = [
                 "**Catmull-Rom spline smoothing** turns jagged grid paths into natural curves",
                 "Extra points are added back between waypoints that end up too far apart, so smoothing stays accurate after rubberbanding",
               ],
+              es: [
+                "**Rubberbanding** elimina waypoints innecesarios donde una línea recta está libre de paredes",
+                "El **suavizado con splines Catmull-Rom** convierte las rutas angulosas de la cuadrícula en curvas naturales",
+                "Se reinsertan puntos extra entre waypoints que quedan demasiado separados, para que el suavizado siga siendo preciso después del rubberbanding",
+              ],
             },
           },
           {
             type: "callout",
             tone: "note",
-            title: { en: "Debugging" },
+            title: { en: "Debugging", es: "Depuración" },
             text: {
               en: "A visual debug mode in the Rabin Engine colors the open and closed lists on the grid, and a single-step mode lets you watch the search one step at a time.",
+              es: "Un modo de depuración visual en el Rabin Engine colorea las listas abierta y cerrada sobre la cuadrícula, y un modo paso a paso permite ver la búsqueda un paso a la vez.",
             },
           },
         ],
       },
       {
-        label: { en: "Process (How)" },
-        headline: { en: "Making It ~3x Faster" },
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Making It ~3x Faster", es: "Hacerlo ~3 veces más rápido" },
         blocks: [
           {
             type: "text",
             text: {
               en: "Once it worked, the rest was speed. None of these change what A* does. They change how the data is stored and accessed.",
+              es: "Una vez que funcionó, lo demás fue velocidad. Ninguno de estos cambios altera lo que hace A*. Cambian cómo se almacenan y acceden los datos.",
             },
           },
           {
             type: "text",
             text: {
               en: "**1. Bucket Priority Queue**\n - Used buckets instead of a binary heap, so pushing a node takes constant time.",
+              es: "**1. Cola de prioridad por buckets**\n - Usé buckets en lugar de un heap binario, así que insertar un nodo toma tiempo constante.",
             },
           },
           {
             type: "text",
             text: {
               en: "**2. Search IDs**\n - Instead of resetting the whole grid between searches, each search gets an ID, so starting a new one costs almost nothing.",
+              es: "**2. IDs de búsqueda**\n - En lugar de reiniciar toda la cuadrícula entre búsquedas, cada búsqueda recibe un ID, así que empezar una nueva casi no cuesta nada.",
             },
           },
           {
             type: "text",
             text: {
               en: "**3. Precomputed Neighbor Bitmasks**\n - Each cell stores which of its 8 moves are legal, calculated once when the map loads (using C++20's <bit> header and std::countr_zero).",
+              es: "**3. Bitmasks de vecinos precalculados**\n - Cada celda guarda cuáles de sus 8 movimientos son válidos, calculado una sola vez al cargar el mapa (usando el header <bit> de C++20 y std::countr_zero).",
             },
           },
           {
             type: "text",
             text: {
               en: "**4. Direction-Based Pruning**\n - Skips neighbors that can't be part of a shorter path, based on the direction the search arrived from.",
+              es: "**4. Poda basada en dirección**\n - Omite vecinos que no pueden formar parte de una ruta más corta, según la dirección desde la que llegó la búsqueda.",
             },
           },
           {
             type: "text",
             text: {
               en: "**5. Compact, Cache-Friendly Nodes**\n - 16-byte nodes in one flat, pre-allocated array, with memory reused between searches.\n - Plus a fast path for the Octile heuristic that skips the function-pointer call.",
+              es: "**5. Nodos compactos, amigables con la caché**\n - Nodos de 16 bytes en un arreglo plano preasignado, con memoria reutilizada entre búsquedas.\n - Más una ruta rápida para la heurística Octile que evita la llamada por puntero a función.",
             },
           },
         ],
       },
       {
-        label: { en: "Lessons" },
-        headline: { en: "Data Layout Matters" },
+        label: { en: "Lessons", es: "Lecciones" },
+        headline: { en: "Data Layout Matters", es: "La disposición de los datos importa" },
         blocks: [
           {
             type: "callout",
             tone: "win",
-            title: { en: "What I learned" },
+            title: { en: "What I learned", es: "Lo que aprendí" },
             text: {
               en: "How much data layout and memory access matter for speed. The same algorithm got about 3x faster through data-structure choices alone.",
+              es: "Cuánto importan la disposición de los datos y el acceso a memoria para la velocidad. El mismo algoritmo se volvió unas 3 veces más rápido solo por decisiones de estructuras de datos.",
             },
           },
         ],
       },
       {
         label: { en: "outcome", es: "resultado" },
-        headline: { en: "About 3x Faster Than the Reference" },
+        headline: { en: "About 3x Faster Than the Reference", es: "Unas 3 veces más rápido que la referencia" },
         panel: true,
         blocks: [
           {
             type: "text",
             text: {
               en: "On the course benchmark, my pathfinder averaged about **0.74 ms** per search, against about **2.2 ms** for the instructor's reference solution.",
+              es: "En el benchmark del curso, mi pathfinder promedió unos **0.74 ms** por búsqueda, contra unos **2.2 ms** de la solución de referencia del instructor.",
             },
           },
           {
             type: "stats",
             items: [
-              { value: "~0.74 ms", label: { en: "Average per search" } },
-              { value: "~2.2 ms", label: { en: "Reference solution" } },
-              { value: "~3x", label: { en: "Faster" } },
-              { value: "~30h", label: { en: "Of work" } },
+              { value: "~0.74 ms", label: { en: "Average per search", es: "Promedio por búsqueda" } },
+              { value: "~2.2 ms", label: { en: "Reference solution", es: "Solución de referencia" } },
+              { value: "~3x", label: { en: "Faster", es: "Más rápido" } },
+              { value: "~30h", label: { en: "Of work", es: "De trabajo" } },
             ],
           },
         ],
@@ -1377,20 +1528,20 @@ const ALL_PROJECTS: Project[] = [
     startYear: 2021,
     pitch: {
       en: "A Unity-based multi-agent simulation of an intersection, with smart traffic lights and autonomous cars looking for parking.",
-      es: "",
+      es: "Una simulación multiagente en Unity de una intersección, con semáforos inteligentes y autos autónomos buscando dónde estacionarse.",
     },
     tldr: {
       problem: {
         en: "Too many cars in Mexico's cities, and a lot of them just circling around looking for a place to park.",
-        es: "",
+        es: "Demasiados autos en las ciudades de México, y muchos de ellos solo dando vueltas buscando un lugar para estacionarse.",
       },
       built: {
         en: "A multi-agent model in Python (Mesa) streamed through an IBM Cloud server into a 3D Unity simulation. I took ownership of the project and built most of it.",
-        es: "",
+        es: "Un modelo multiagente en Python (Mesa) transmitido a través de un servidor en IBM Cloud hacia una simulación 3D en Unity. Tomé la responsabilidad del proyecto y construí la mayor parte.",
       },
       result: {
         en: "Cars and traffic lights that act on their own, and parking lots that only let cars in when there's space.",
-        es: "",
+        es: "Autos y semáforos que actúan por sí solos, y estacionamientos que solo dejan entrar autos cuando hay espacio.",
       },
     },
     role: { en: "lead developer", es: "desarrollador líder" },
@@ -1399,12 +1550,15 @@ const ALL_PROJECTS: Project[] = [
     status: { en: "completed", es: "completado" },
     sections: [
       {
-        label: { en: "Needs (Why)" },
-        headline: { en: "Too Many Cars, Not Enough Parking" },
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Too Many Cars, Not Enough Parking", es: "Demasiados autos, poco estacionamiento" },
         aside: {
           src: "/work/urban-mobility-unity-city.webp",
           side: "right",
-          caption: { en: "The city we built: a top-down view of the intersection, and the 3D scene with its two parking garages." },
+          caption: {
+            en: "The city we built: a top-down view of the intersection, and the 3D scene with its two parking garages.",
+            es: "La ciudad que construimos: una vista aérea de la intersección, y la escena 3D con sus dos estacionamientos.",
+          },
           alt: { en: "Top-down and 3D views of the Unity city intersection with parks, trees and parking garages" },
         },
         blocks: [
@@ -1412,6 +1566,7 @@ const ALL_PROJECTS: Project[] = [
             type: "text",
             text: {
               en: "A fun, smaller project from my undergrad at **Tec de Monterrey**: a 5-week block where we got our first real look at AI, agents and simulations.\nThe challenge was **urban mobility**: the ability to get from one place to another, which is key to a city's economy, social development and its people's quality of life. For a long time, owning a car was seen as a sign of progress. That isn't true anymore. The growth and overuse of cars has huge economic, environmental and social costs in Mexico: more traffic, more accidents, more smog. In Mexico City alone, the kilometers driven by cars tripled from 103 million in 1990 to 339 million in 2010.",
+              es: "Un proyecto divertido y más pequeño de mi licenciatura en el **Tec de Monterrey**: un bloque de 5 semanas donde tuvimos nuestro primer vistazo real a la IA, los agentes y las simulaciones.\nEl reto era la **movilidad urbana**: la capacidad de ir de un lugar a otro, algo clave para la economía de una ciudad, su desarrollo social y la calidad de vida de su gente. Durante mucho tiempo, tener auto se vio como una señal de progreso. Eso ya no es cierto. El crecimiento y el abuso del automóvil tiene costos económicos, ambientales y sociales enormes en México: más tráfico, más accidentes, más smog. Solo en la Ciudad de México, los kilómetros recorridos en auto se triplicaron de 103 millones en 1990 a 339 millones en 2010.",
             },
           },
           {
@@ -1422,34 +1577,44 @@ const ALL_PROJECTS: Project[] = [
                 "Stop cars from driving in circles looking for a place to park",
                 "Show it as a graphic simulation of a multi-agent system",
               ],
+              es: [
+                "Reducir el tráfico controlando y asignando los lugares de estacionamiento disponibles en una zona de la ciudad",
+                "Evitar que los autos circulen en círculos buscando dónde estacionarse",
+                "Mostrarlo como una simulación gráfica de un sistema multiagente",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "Idea" },
-        headline: { en: "Agents vs. Environment" },
+        label: { en: "Idea", es: "Idea" },
+        headline: { en: "Agents vs. Environment", es: "Agentes vs. entorno" },
         blocks: [
           {
             type: "text",
             text: {
               en: "We modeled the city with **5 elements**. Two of them are **agents**: they're autonomous and make their own decisions. The other three are part of the **environment** that the agents move through.\nCars and traffic lights don't depend on each other, but the traffic lights' signals change how the cars behave.",
+              es: "Modelamos la ciudad con **5 elementos**. Dos de ellos son **agentes**: son autónomos y toman sus propias decisiones. Los otros tres forman parte del **entorno** por el que se mueven los agentes.\nLos autos y los semáforos no dependen uno del otro, pero las señales de los semáforos cambian cómo se comportan los autos.",
             },
           },
           {
             type: "bullets",
-            title: { en: "Agents" },
+            title: { en: "Agents", es: "Agentes" },
             style: "check",
             items: {
               en: [
                 "**Cars** check their surroundings to decide where to go, and look for a nearby parking lot with space",
                 "**Traffic lights** watch the movement and activity at the intersection and cycle on their own",
               ],
+              es: [
+                "Los **autos** revisan su entorno para decidir hacia dónde ir, y buscan un estacionamiento cercano con espacio",
+                "Los **semáforos** observan el movimiento y la actividad en la intersección y cambian de ciclo por sí solos",
+              ],
             },
           },
           {
             type: "bullets",
-            title: { en: "Environment" },
+            title: { en: "Environment", es: "Entorno" },
             style: "dot",
             items: {
               en: [
@@ -1457,83 +1622,106 @@ const ALL_PROJECTS: Project[] = [
                 "**Walls** that block the way",
                 "**Parking lots** that check their capacity before letting a car in",
               ],
+              es: [
+                "**Calles**, cada una con las direcciones en las que se puede circular",
+                "**Paredes** que bloquean el paso",
+                "**Estacionamientos** que revisan su capacidad antes de dejar entrar a un auto",
+              ],
             },
           },
         ],
         aside: {
           src: "/work/urban-mobility-code.webp",
           side: "right",
-          caption: { en: "The environment in code: roads with their directions, walls, and parking lots that track their own capacity." },
+          caption: {
+            en: "The environment in code: roads with their directions, walls, and parking lots that track their own capacity.",
+            es: "El entorno en código: calles con sus direcciones, paredes, y estacionamientos que llevan el registro de su propia capacidad.",
+          },
           alt: { en: "Python code defining Road, Wall and ParkingLot agent classes with Mesa" },
         },
       },
       {
-        label: { en: "Process (How)" },
-        headline: { en: "From a 2D Grid to a 3D City" },
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "From a 2D Grid to a 3D City", es: "De una cuadrícula 2D a una ciudad 3D" },
         blocks: [
           {
             type: "text",
             text: {
               en: "**1. Planning**\n - Started with a class diagram and an interaction-protocol diagram to map out how cars, traffic lights, roads, walls and parking lots talk to each other.\n - Managed the project's tasks with **Jira** boards and a **Gantt** chart to keep the 5 weeks on track.",
+              es: "**1. Planeación**\n - Empezamos con un diagrama de clases y un diagrama de protocolo de interacción para mapear cómo se comunican autos, semáforos, calles, paredes y estacionamientos.\n - Gestionamos las tareas del proyecto con tableros de **Jira** y un diagrama de **Gantt** para mantener en orden las 5 semanas.",
             },
           },
           {
             type: "figure",
             src: "/work/urban-mobility-plan.webp",
-            caption: { en: "The plan: 13 tasks across November 2021, from the first diagrams to the final presentation." },
+            caption: {
+              en: "The plan: 13 tasks across November 2021, from the first diagrams to the final presentation.",
+              es: "El plan: 13 tareas a lo largo de noviembre de 2021, desde los primeros diagramas hasta la presentación final.",
+            },
             alt: { en: "Gantt chart of the project's tasks and their status across November 2021" },
           },
           {
             type: "text",
             text: {
               en: "**2. The Model in Python + Mesa**\n - We imported the **Mesa** package to build the agent simulation. It gives you a grid to place and move every agent and environment element on. We picked it because it's simple to use and it's what we were used to from class.\n - My teammates wrote the Python side. Before going 3D, we ran everything as a 2D grid: blue circles for cars, red/green for traffic lights, black walls, white roads, and orange or purple parking lots depending on whether they had space left.",
+              es: "**2. El modelo en Python + Mesa**\n - Importamos el paquete **Mesa** para construir la simulación de agentes. Te da una cuadrícula donde colocar y mover cada agente y elemento del entorno. Lo elegimos porque es sencillo de usar y era lo que ya conocíamos de clase.\n - Mis compañeros escribieron la parte en Python. Antes de pasar a 3D, corrimos todo como una cuadrícula 2D: círculos azules para los autos, rojo/verde para los semáforos, paredes negras, calles blancas, y estacionamientos naranjas o morados según tuvieran espacio disponible o no.",
             },
           },
           {
             type: "figure",
             src: "/work/urban-mobility-mesa-grid.webp",
             size: "small",
-            caption: { en: "The 2D Mesa version: cars (blue) waiting at a traffic light, with two parking lots (orange) that still have space." },
+            caption: {
+              en: "The 2D Mesa version: cars (blue) waiting at a traffic light, with two parking lots (orange) that still have space.",
+              es: "La versión 2D en Mesa: autos (azul) esperando en un semáforo, con dos estacionamientos (naranja) que todavía tienen espacio.",
+            },
             alt: { en: "Mesa grid simulation with black walls, a white crossroads, blue car agents, traffic lights and orange parking lots" },
           },
           {
             type: "text",
             text: {
               en: "**3. A Server on IBM Cloud**\n - Deployed the Python model as a **Cloud Foundry** app on **IBM Cloud**. Every step, it sends the cars' new positions as JSON.\n - I worked on the API calls that connect Unity to that server.",
+              es: "**3. Un servidor en IBM Cloud**\n - Desplegamos el modelo de Python como una app de **Cloud Foundry** en **IBM Cloud**. En cada paso, envía las nuevas posiciones de los autos como JSON.\n - Yo trabajé en las llamadas a la API que conectan Unity con ese servidor.",
             },
           },
           {
             type: "text",
             text: {
               en: "**4. The 3D City in Unity**\n - **Unity** receives those coordinates and moves the cars through a 3D intersection. We chose it because, with animations, it takes the simulation to another level of realism and shows the cars parking much better.\n - I designed the environment, mixing downloaded assets with models made in ProBuilder, plus lighting and textures for realism.\n - I also wrote the function that creates all the agents in the scene, and set up the whole Unity project.",
+              es: "**4. La ciudad 3D en Unity**\n - **Unity** recibe esas coordenadas y mueve los autos por una intersección 3D. Lo elegimos porque, con animaciones, lleva la simulación a otro nivel de realismo y muestra mucho mejor a los autos estacionándose.\n - Yo diseñé el entorno, combinando assets descargados con modelos hechos en ProBuilder, además de iluminación y texturas para darle realismo.\n - También escribí la función que crea a todos los agentes en la escena, y configuré todo el proyecto de Unity.",
             },
           },
           {
             type: "figure",
             src: "/work/urban-mobility-unity-editor.webp",
             size: "medium",
-            caption: { en: "The scene in the Unity editor: the intersection, two parking garages, and the cars waiting to spawn." },
+            caption: {
+              en: "The scene in the Unity editor: the intersection, two parking garages, and the cars waiting to spawn.",
+              es: "La escena en el editor de Unity: la intersección, dos estacionamientos, y los autos esperando a aparecer.",
+            },
             alt: { en: "Unity editor showing the 3D intersection scene and its hierarchy of roads, parking garages and cars" },
           },
           {
             type: "callout",
             tone: "note",
-            title: { en: "My role" },
+            title: { en: "My role", es: "Mi rol" },
             text: {
               en: "Lead developer. I took ownership of the whole project and honestly did most of it: the environment design, the function that creates all the agents, the whole Unity project, and the API calls with IBM Cloud. The only part I didn't touch was the Python model, which my teammates handled.",
+              es: "Desarrollador líder. Tomé la responsabilidad de todo el proyecto y honestamente hice la mayor parte: el diseño del entorno, la función que crea a todos los agentes, todo el proyecto de Unity, y las llamadas a la API con IBM Cloud. La única parte que no toqué fue el modelo en Python, que llevaron mis compañeros.",
             },
           },
           {
             type: "steps",
             items: {
               en: ["Diagrams & plan", "Mesa model", "IBM Cloud server", "Unity simulation"],
+              es: ["Diagramas y plan", "Modelo en Mesa", "Servidor en IBM Cloud", "Simulación en Unity"],
             },
           },
         ],
       },
       {
-        label: { en: "Lessons" },
-        headline: { en: "What I'd Do Differently" },
+        label: { en: "Lessons", es: "Lecciones" },
+        headline: { en: "What I'd Do Differently", es: "Qué haría diferente" },
         blocks: [
           {
             type: "challenges",
@@ -1541,9 +1729,11 @@ const ALL_PROJECTS: Project[] = [
               {
                 problem: {
                   en: "Cars pick a random direction at intersections, and the whole simulation is controlled only from Mesa.",
+                  es: "Los autos eligen una dirección al azar en las intersecciones, y toda la simulación se controla solo desde Mesa.",
                 },
                 fix: {
                   en: "A node/graph-based version would give much better movement and make room for real route optimization, and it would be more efficient in both memory and run time.",
+                  es: "Una versión basada en nodos/grafos daría un movimiento mucho mejor y dejaría espacio para una optimización de rutas real, además de ser más eficiente tanto en memoria como en tiempo de ejecución.",
                 },
               },
             ],
@@ -1551,37 +1741,42 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "callout",
             tone: "win",
-            title: { en: "What I learned" },
+            title: { en: "What I learned", es: "Lo que aprendí" },
             text: {
               en: "How agents interact with their environment, how to deploy a simulation's logic to a server and show it in a graphic environment, and the basics of optimization algorithms. I was hoping to go deeper, but 5 weeks only covers the fundamentals, and it got me interested in the area.",
+              es: "Cómo interactúan los agentes con su entorno, cómo desplegar la lógica de una simulación en un servidor y mostrarla en un entorno gráfico, y lo básico de los algoritmos de optimización. Esperaba profundizar más, pero 5 semanas solo alcanzan para lo fundamental, y me dejó con ganas de seguir explorando el área.",
             },
           },
         ],
       },
       {
         label: { en: "outcome", es: "resultado" },
-        headline: { en: "A Little City That Runs Itself" },
+        headline: { en: "A Little City That Runs Itself", es: "Una pequeña ciudad que funciona sola" },
         panel: true,
         blocks: [
           {
             type: "text",
             text: {
               en: "The simulation turned out the way we wanted: cars drive and look for parking on their own, traffic lights manage the intersection, and parking lots only let cars in when there's space. You can also change the streets and add more elements, and it keeps working. A small project, but a fun mix of my gaming and AI interests.",
+              es: "La simulación quedó como queríamos: los autos circulan y buscan estacionamiento por su cuenta, los semáforos gestionan la intersección, y los estacionamientos solo dejan entrar autos cuando hay espacio. También se pueden cambiar las calles y agregar más elementos, y sigue funcionando. Un proyecto pequeño, pero una mezcla divertida de mi interés por los videojuegos y la IA.",
             },
           },
           {
             type: "figure",
             src: "/work/urban-mobility-cars.webp",
-            caption: { en: "The final simulation: cars driving through the intersection toward the parking garages." },
+            caption: {
+              en: "The final simulation: cars driving through the intersection toward the parking garages.",
+              es: "La simulación final: autos circulando por la intersección hacia los estacionamientos.",
+            },
             alt: { en: "3D Unity simulation with blue and yellow cars driving through a city intersection" },
           },
           {
             type: "stats",
             items: [
-              { value: "2", label: { en: "Types of agents" } },
-              { value: "5", label: { en: "Elements in the city" } },
-              { value: "5", label: { en: "Weeks" } },
-              { value: "3", label: { en: "Person team" } },
+              { value: "2", label: { en: "Types of agents", es: "Tipos de agentes" } },
+              { value: "5", label: { en: "Elements in the city", es: "Elementos en la ciudad" } },
+              { value: "5", label: { en: "Weeks", es: "Semanas" } },
+              { value: "3", label: { en: "Person team", es: "Personas en el equipo" } },
             ],
           },
         ],
@@ -1602,20 +1797,20 @@ const ALL_PROJECTS: Project[] = [
     startYear: 2022,
     pitch: {
       en: "A React front-end with dynamic search for retraining an IBM Watson chatbot, built during my internship at NDS Cognitive Labs and published in a journal.",
-      es: "",
+      es: "Un front-end en React con búsqueda dinámica para reentrenar un chatbot de IBM Watson, construido durante mi pasantía en NDS Cognitive Labs y publicado en una revista.",
     },
     tldr: {
       problem: {
         en: "Retraining a chatbot means managing hundreds of intents and entities, and finding the right one quickly.",
-        es: "",
+        es: "Reentrenar un chatbot implica gestionar cientos de intents y entities, y encontrar el correcto rápidamente.",
       },
       built: {
         en: "A ReactJS web app with dynamic search for intents, entities and suggestions, connected to MongoDB and IBM Watson.",
-        es: "",
+        es: "Una aplicación web en ReactJS con búsqueda dinámica de intents, entities y sugerencias, conectada a MongoDB e IBM Watson.",
       },
       result: {
         en: "Co-authored a journal publication about it in Research in Computing Science (2023).",
-        es: "",
+        es: "Coautor de una publicación sobre esto en Research in Computing Science (2023).",
       },
     },
     role: { en: "front-end developer + co-author", es: "desarrollador front-end + coautor" },
@@ -1624,13 +1819,14 @@ const ALL_PROJECTS: Project[] = [
     status: { en: "published", es: "publicado" },
     sections: [
       {
-        label: { en: "Needs (Why)" },
-        headline: { en: "A Real Internship, a Real Chatbot" },
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "A Real Internship, a Real Chatbot", es: "Una pasantía real, un chatbot real" },
         blocks: [
           {
             type: "text",
             text: {
               en: "In August 2022, Tec de Monterrey and **NDS Cognitive Labs** (a cognitive computing company in Mexico and the US) opened professional internships to give students real work experience. Each student was matched to an \"experience\" based on their profile, and I landed on **Experience 3: Virtual Assistant Management Platform**, a Natural Language Processing platform.\nThe idea: a chatbot built with **IBM Watson** answers customers' questions. To answer well, it needs to be trained on **intents** (the verbs and actions a user wants to do) and **entities** (the nouns: objects, places, things related to the business). Our job was the platform to manage all of that.",
+              es: "En agosto de 2022, el Tec de Monterrey y **NDS Cognitive Labs** (una empresa de cómputo cognitivo en México y EE.UU.) abrieron pasantías profesionales para darle a los estudiantes experiencia laboral real. A cada estudiante se le asignó una \"experiencia\" según su perfil, y a mí me tocó la **Experiencia 3: Plataforma de Gestión de Asistente Virtual**, una plataforma de Procesamiento de Lenguaje Natural.\nLa idea: un chatbot construido con **IBM Watson** responde las preguntas de los clientes. Para responder bien, necesita entrenarse con **intents** (los verbos y acciones que un usuario quiere realizar) y **entities** (los sustantivos: objetos, lugares, cosas relacionadas con el negocio). Nuestro trabajo era la plataforma para gestionar todo eso.",
             },
           },
           {
@@ -1641,92 +1837,105 @@ const ALL_PROJECTS: Project[] = [
                 "Use that data to retrain the IBM Watson chatbot",
                 "Make it work from a computer or a phone",
               ],
+              es: [
+                "Crear, editar, ver, eliminar y buscar intents y entities en un solo lugar",
+                "Usar esos datos para reentrenar el chatbot de IBM Watson",
+                "Hacer que funcione tanto en computadora como en celular",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "Team" },
-        headline: { en: "7 Students, 2 on Front-End" },
+        label: { en: "Team", es: "Equipo" },
+        headline: { en: "7 Students, 2 on Front-End", es: "7 estudiantes, 2 en front-end" },
         blocks: [
           {
             type: "text",
             text: {
               en: "Seven students from Tec took part. The work was split into a **back-end team** of 5 (Python, Flask and MongoDB) and a **front-end team** of 2 (ReactJS).\nI was on the front-end team with one teammate. We were picked because of our previous experience with **React**, and since we also knew Python and MongoDB, we got to collaborate with the back-end team too. Before building, the leaders had us take MongoDB's official courses to understand the database behind the platform.",
+              es: "Siete estudiantes del Tec participaron. El trabajo se dividió en un **equipo de back-end** de 5 (Python, Flask y MongoDB) y un **equipo de front-end** de 2 (ReactJS).\nYo estuve en el equipo de front-end con un compañero. Nos eligieron por nuestra experiencia previa con **React**, y como también sabíamos Python y MongoDB, también pudimos colaborar con el equipo de back-end. Antes de empezar a construir, los líderes nos hicieron tomar los cursos oficiales de MongoDB para entender la base de datos detrás de la plataforma.",
             },
           },
           {
             type: "callout",
             tone: "note",
-            title: { en: "My role" },
+            title: { en: "My role", es: "Mi rol" },
             text: {
               en: "Front-end developer: building the views for intents, entities and suggestions in React, and connecting them to the back-end's endpoints. Then co-author of the journal article about it.",
+              es: "Desarrollador front-end: construyendo las vistas de intents, entities y sugerencias en React, y conectándolas con los endpoints del back-end. Después, coautor del artículo de revista sobre esto.",
             },
           },
         ],
       },
       {
-        label: { en: "Process (How)" },
-        headline: { en: "Building the Front-End" },
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Building the Front-End", es: "Construyendo el front-end" },
         blocks: [
           {
             type: "text",
             text: {
               en: "**1. Starting From a Base Platform**\n - We got a base platform with the components already defined, ready to be made functional. We tested it first, simulating how end users would move through it.\n - Our work: the creation, editing, viewing and deletion screens, in ReactJS, using the endpoints the back-end team built to bring in the data.",
+              es: "**1. Partiendo de una plataforma base**\n - Nos dieron una plataforma base con los componentes ya definidos, lista para hacerse funcional. Primero la probamos, simulando cómo se moverían por ella los usuarios finales.\n - Nuestro trabajo: las pantallas de creación, edición, visualización y eliminación, en ReactJS, usando los endpoints que construyó el equipo de back-end para traer los datos.",
             },
           },
           {
             type: "text",
             text: {
               en: "**2. Working Like a Real Team**\n - Weekly meetings on Google Meet to show progress and plan the next features, plus weekly logs to keep a record of everything.\n - Our project leader reviewed our work, and we jumped on video calls whenever we needed help.\n - The front-end lived in a **GitLab** repo, and we worked on our own branch for the intents, entities and suggestions views.\n - To move fast, we each took different components so they'd get up and running quickly, and teamed up whenever a problem needed both of us.",
+              es: "**2. Trabajando como un equipo real**\n - Reuniones semanales en Google Meet para mostrar avances y planear las siguientes funciones, además de bitácoras semanales para llevar un registro de todo.\n - Nuestro líder de proyecto revisaba nuestro trabajo, y nos conectábamos por videollamada cuando necesitábamos ayuda.\n - El front-end vivía en un repositorio de **GitLab**, y trabajamos en nuestra propia rama para las vistas de intents, entities y sugerencias.\n - Para avanzar rápido, cada uno tomó distintos componentes para tenerlos funcionando pronto, y nos juntábamos cuando un problema necesitaba a los dos.",
             },
           },
           {
             type: "text",
             text: {
               en: "**3. The Dynamic Search Bar**\n - Built a search bar component that ended up in most of the platform's views: intents, entities, suggestions and requests.\n - It calls a **GET** endpoint in **Flask** with **Axios**, stores the list of intents or entities from **MongoDB** in **useState**, and filters it as you type with **useEffect**, using components from **Material UI**.\n - Pagination updates with every search, so only a limited number of results render at a time.\n - In the suggestions view, a dropdown lets you show only intents, only entities, or both.",
+              es: "**3. La barra de búsqueda dinámica**\n - Construí un componente de barra de búsqueda que terminó usándose en la mayoría de las vistas de la plataforma: intents, entities, sugerencias y solicitudes.\n - Llama a un endpoint **GET** en **Flask** con **Axios**, guarda la lista de intents o entities de **MongoDB** en **useState**, y la filtra mientras escribes con **useEffect**, usando componentes de **Material UI**.\n - La paginación se actualiza con cada búsqueda, así que solo se renderiza un número limitado de resultados a la vez.\n - En la vista de sugerencias, un menú desplegable permite mostrar solo intents, solo entities, o ambos.",
             },
           },
           {
             type: "steps",
             items: {
               en: ["MongoDB courses", "Base platform", "CRUD screens", "Dynamic search", "Journal article"],
+              es: ["Cursos de MongoDB", "Plataforma base", "Pantallas CRUD", "Búsqueda dinámica", "Artículo de revista"],
             },
           },
         ],
       },
       {
-        label: { en: "Lessons" },
-        headline: { en: "From Data to a Better Chatbot" },
+        label: { en: "Lessons", es: "Lecciones" },
+        headline: { en: "From Data to a Better Chatbot", es: "De los datos a un mejor chatbot" },
         blocks: [
           {
             type: "callout",
             tone: "win",
-            title: { en: "Why the search mattered" },
+            title: { en: "Why the search mattered", es: "Por qué importaba la búsqueda" },
             text: {
               en: "Searching intents and entities by name means you get to the one you need fast, and from there you can do anything with it: edit it, view its details, create new ones or delete it from the database. Less time looking for information, more time actually improving the chatbot.",
+              es: "Buscar intents y entities por nombre significa llegar rápido al que necesitas, y desde ahí puedes hacer lo que sea con él: editarlo, ver sus detalles, crear nuevos o eliminarlo de la base de datos. Menos tiempo buscando información, más tiempo mejorando de verdad el chatbot.",
             },
           },
         ],
       },
       {
         label: { en: "outcome", es: "resultado" },
-        headline: { en: "Published in a Journal!" },
+        headline: { en: "Published in a Journal!", es: "¡Publicado en una revista!" },
         panel: true,
         blocks: [
           {
             type: "text",
             text: {
               en: "We built a platform (still in progress when the internship ended) for creating, editing, viewing, linking and deleting intents, entities and suggestions, the data used to retrain the chatbot.\nI co-authored an article about it, **\"Development of a Front-End with Dynamic Searches for Chatbot Retraining Using ReactJS\"**, published in **Research in Computing Science** (vol. 152, no. 12, 2023). [Read the paper](https://rcs.cic.ipn.mx/2023_152_12/Development%20of%20a%20Front-End%20with%20Dynamic%20Searches%20for%20Chatbot%20Retraining%20Using%20ReactJS.pdf).",
+              es: "Construimos una plataforma (todavía en progreso cuando terminó la pasantía) para crear, editar, ver, vincular y eliminar intents, entities y sugerencias, los datos usados para reentrenar el chatbot.\nFui coautor de un artículo sobre esto, **\"Development of a Front-End with Dynamic Searches for Chatbot Retraining Using ReactJS\"**, publicado en **Research in Computing Science** (vol. 152, no. 12, 2023). [Lee el artículo](https://rcs.cic.ipn.mx/2023_152_12/Development%20of%20a%20Front-End%20with%20Dynamic%20Searches%20for%20Chatbot%20Retraining%20Using%20ReactJS.pdf).",
             },
           },
           {
             type: "stats",
             items: [
-              { value: "336", label: { en: "Intents in the workspace" } },
-              { value: "124", label: { en: "Entities in the workspace" } },
-              { value: "5", label: { en: "Co-authors" } },
-              { value: "2023", label: { en: "Published" } },
+              { value: "336", label: { en: "Intents in the workspace", es: "Intents en el workspace" } },
+              { value: "124", label: { en: "Entities in the workspace", es: "Entities en el workspace" } },
+              { value: "5", label: { en: "Co-authors", es: "Coautores" } },
+              { value: "2023", label: { en: "Published", es: "Publicado" } },
             ],
           },
         ],

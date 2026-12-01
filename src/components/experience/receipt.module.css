@@ -115,25 +115,11 @@
   letter-spacing: 0.08em;
 }
 
-/* Fixed height, regardless of which item (if any) is open — so
-   expanding a row's notes scrolls inside this window instead of
-   growing the paper and shifting everything around it. Taller than
-   the font bump alone needs, so roughly the same number of rows still
-   show before scrolling kicks in. */
-.itemsScroll {
-  height: 320px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #8a9a90 transparent;
-}
-
-.itemsScroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.itemsScroll::-webkit-scrollbar-thumb {
-  background: #8a9a90;
-  border-radius: 999px;
+/* No fixed height/scroll here on purpose — the whole receipt (and the
+   page under it) grows instead, so every item and the one open by
+   default are always fully visible without an inner scrollbar. */
+.itemsList {
+  height: auto;
 }
 
 .items {

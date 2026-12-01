@@ -9,8 +9,8 @@
 //
 // Layout: hero → facts row → TL;DR → the project's own `sections`
 // (rendered by project-sections.tsx) → next-project footer. The nav
-// (switcher, current section, prev/next, progress) isn't on this page:
-// it's portalled into the site chrome bar so there's one bar on top.
+// (rail/tab/sidebar, prev/next, section progress) isn't on this page's
+// own content — it's CaseNav, wrapping everything below.
 
 import { useMemo } from "react";
 import Image from "next/image";
@@ -20,7 +20,8 @@ import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { isGithubUrl } from "@/components/work/work-view";
 import { GhIcon } from "@/components/chrome/link-icons";
-import { ProjectNavBar } from "@/components/work/progress-nav";
+import { CaseNav } from "@/components/case-nav/CaseNav";
+import caseNavStyles from "@/components/case-nav/case-nav.module.css";
 import { Enlargeable } from "@/components/work/project-figure";
 import { ProjectSections, pick, resolveSections } from "@/components/work/project-sections";
 import type { Project } from "@/lib/data/projects";
@@ -142,16 +143,20 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
   const hasFacts = project.role || project.timeline || project.team || project.status || project.tags.length > 0;
 
   return (
-    <article className="flex h-full min-h-0 w-full justify-center overflow-y-auto" style={{ color: INK }}>
-      {/* Renders into the site chrome bar, not here — see ProjectNavBar. */}
-      <ProjectNavBar projects={projects} index={index} sections={navSections} locale={locale} t={t} onNav={onNav} />
-
+    <article className="relative flex h-full min-h-0 w-full justify-center overflow-hidden" style={{ color: INK }}>
+      <CaseNav project={project} projects={projects} index={index} sections={navSections} locale={locale} t={t} onNav={onNav}>
       <div
         data-project-scroll
-        className="flex h-full min-h-0 w-full flex-col overflow-y-auto px-4 md:px-10"
+        className={`flex h-full min-h-0 w-full flex-col overflow-y-auto ${caseNavStyles.scrollArea}`}
         style={{ fontFamily: MONO }}
       >
-        <div className="flex w-full max-w-[1100px] flex-1 flex-col gap-7 self-center py-6">
+        {/* This is the thing meant to visibly change on every project
+            switch — Next.js remounts the whole page on a slug change,
+            which replays this fade automatically. The nav around it
+            stays static on purpose (see CaseNav/ProjectSidebar's
+            `animateIn` — it skips the sidebar's own entrance animation
+            on that same remount). */}
+        <div className="animate-fade flex w-full max-w-[1100px] flex-1 flex-col gap-7 self-center py-6">
           {/* ---------- hero ---------- */}
           <section aria-label={L(project.title)} className="grid gap-6 md:grid-cols-2 md:items-center">
             <div className="flex min-w-0 flex-col gap-3.5">
@@ -170,7 +175,6 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
                 }}
               >
                 {L(project.title)}
-                <span style={{ color: ACCENT }}>.</span>
               </h1>
               {project.pitch ? (
                 <p className="max-w-[520px] text-[18px] leading-relaxed" style={{ fontFamily: INTER, color: DIM }}>
@@ -266,10 +270,7 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
 
           {/* ---------- the story in 30 seconds ---------- */}
           {project.tldr ? (
-            <section aria-labelledby="tldr-heading" className="flex flex-col gap-3">
-              <h2 id="tldr-heading" className="font-mono text-[11px] tracking-[0.12em] uppercase" style={{ color: MUTED }}>
-                {t.work.tldrSectionLabel}
-              </h2>
+            <section aria-label={t.work.tldrSectionLabel} className="flex flex-col gap-3">
               <div className="grid gap-3 sm:grid-cols-3">
                 <TldrCard n="1" color={RED} bg={RED_BG} label={t.work.tldrProblemLabel} text={L(project.tldr.problem)} />
                 <TldrCard n="2" color={BLUE} bg={BLUE_BG} label={t.work.tldrBuiltLabel} text={L(project.tldr.built)} />
@@ -305,6 +306,7 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
           </section>
         </div>
       </div>
+      </CaseNav>
     </article>
   );
 }

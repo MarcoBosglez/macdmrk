@@ -19,10 +19,10 @@
    the name's per-theme size) read the new tokens directly instead. */
 
 :root[data-theme="dark"] {
-  --bg: #0a1a12;
+  --bg: #0d2217;
   --bgimg: radial-gradient(circle at 12% 0%, rgba(60, 140, 90, 0.28), transparent 38%),
-    linear-gradient(rgba(125, 255, 168, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(125, 255, 168, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(125, 255, 168, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 255, 168, 0.08) 1px, transparent 1px);
   --bgsize: auto, 56px 56px, 56px 56px;
   --card: linear-gradient(160deg, #183a29, #10261b);
   --line: #2b5a3f;

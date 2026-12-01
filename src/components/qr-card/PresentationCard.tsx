@@ -12,10 +12,8 @@ import s from "./presentation-card.module.css";
 // Content ported 1:1 from the reference's "L" flip card — see
 // card-reference/qr-presentation-cards.html. This is the hub's main
 // "who am I" card (not a modal/popup) — it replaced the old plain
-// about-card + a separate QR-button overlay.
-const CHIPS = ["4+ Years Back-End", "M.S.C.S", "AI", "LLM"];
-const ROLE_TEXT = "Software Engineer · Seattle, WA";
-const INTRO_TEXT = "Hi! I'm Marco, Software Engineer in Washington. Currently doing an M.S.CS program @ Digipen My hometown is Mexico City!! I also draw :)";
+// about-card + a separate QR-button overlay. Chips/role/bio come from
+// the dictionary (t.hub.*) so the card is fully localized.
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -126,11 +124,11 @@ export function PresentationCard() {
               <div className={s.nameWrap}>
                 <SwitchEyeName id={nameId} />
               </div>
-              <span className={s.role}>{ROLE_TEXT}</span>
+              <span className={s.role}>{t.hub.role}</span>
             </div>
             {qrGraphic}
             <span className={s.chipsRow}>
-              {CHIPS.map((chip, i) => (
+              {t.hub.chips.map((chip, i) => (
                 <span key={chip} className={`${s.chip} ${i === 0 ? s.chipSolid : ""}`}>
                   {chip}
                 </span>
@@ -140,7 +138,7 @@ export function PresentationCard() {
 
           <div ref={backRef} className={`${s.card} ${s.back} ${s.face}`}>
             <span className={s.sm}>(02) in one breath</span>
-            <span className={s.intro}>{INTRO_TEXT}</span>
+            <span className={s.intro}>{t.hub.bio}</span>
           </div>
         </div>
       </div>

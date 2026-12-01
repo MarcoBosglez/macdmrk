@@ -1,0 +1,498 @@
+/* Case-study nav (/work/<slug>) — ported 1:1 from the design reference
+   at case-study-nav.html (colors/sizes/radii/spacing/transitions).
+   Theme tokens (--bg/--ink/--ink2/--line/--panel/--acc/--accink/--amber)
+   are this site's own live 4-theme tokens (src/styles/themes.css) — the
+   reference's hardcoded dark/light values matched them closely enough
+   that no new tokens were needed. */
+
+/* Both flex so the height constraint article used to put directly on
+   [data-project-scroll] still reaches it through this wrapper — without
+   `min-height: 0` a flex child defaults to its content's natural height,
+   which let data-project-scroll grow to fit everything instead of
+   scrolling. */
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Content padding reserves room for the rail (open mode) or the
+   sidebar (sidebar mode). The --case-pad-* custom properties themselves
+   are defined globally in case-nav-vars.css (CSS Modules refuses a rule
+   that's nothing but a bare :global(:root) selector — "not pure") and
+   driven by an attribute on <html> (data-case-nav="sidebar"), written
+   by a blocking inline script before paint — so the very first paint
+   already has the right padding, with no post-hydration jump, even
+   though the mode *state* itself (which DOM — rail/tab vs sidebar —
+   actually renders) still only settles in after mount. See CaseNav.tsx. */
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  transition: padding 0.3s;
+  padding-left: var(--case-pad-left);
+  padding-right: var(--case-pad-right);
+}
+
+/* A slim themed scrollbar for the project page's own scroll container
+   ([data-project-scroll], applied there directly) — the browser's
+   default scrollbar looked out of place against the themed panel, and
+   sat close enough to the text to feel cramped. */
+.scrollArea {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.scrollArea::-webkit-scrollbar {
+  width: 8px;
+}
+.scrollArea::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollArea::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+.scrollArea::-webkit-scrollbar-thumb:hover {
+  background: var(--acc);
+}
+
+.header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 28px 16px var(--case-head-pad);
+}
+
+@media (max-width: 899px) {
+  .header {
+    padding: 10px 12px;
+  }
+}
+
+.ib {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: 700 12px var(--font-jetbrains-mono, "JetBrains Mono", monospace);
+  transition: border-color 0.15s, background 0.15s;
+}
+.ib:hover {
+  border-color: var(--acc);
+}
+.ib:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.allWork {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  transition: border-color 0.15s;
+}
+.allWork:hover {
+  border-color: var(--acc);
+}
+.allWork:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.k {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+
+.pill {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.pill .ib {
+  border: 0;
+}
+
+/* ── open mode: section rail ──────────────────────────────────────── */
+
+.rail {
+  position: fixed;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-40%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 3;
+}
+
+.railLabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin: 0 0 8px 8px;
+}
+
+.dot {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+}
+.dot:focus-visible .d {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.dot .d {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  color: var(--ink2);
+  background: var(--bg);
+  transition: all 0.2s;
+}
+.dot .lbl {
+  font-size: 12px;
+  color: var(--ink2);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.2s;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.rail:hover .lbl,
+.dot:focus-visible .lbl {
+  opacity: 1;
+  transform: none;
+}
+.dotOn .d {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--accink);
+  font-weight: 700;
+}
+.dotOn .lbl {
+  opacity: 1;
+  transform: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ── open mode: next-project tab ──────────────────────────────────── */
+
+.tab {
+  all: unset;
+  cursor: pointer;
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  border-radius: 16px 0 0 16px;
+  border: 1px solid var(--line);
+  border-right: 0;
+  background: var(--bg);
+  box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.25);
+  transition: padding 0.25s;
+}
+.tab:hover {
+  padding-right: 10px;
+}
+.tab:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.tabNext {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 18px 12px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  border-right: 1px solid var(--line);
+}
+
+.tabBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  width: 150px;
+}
+
+.tabThumb {
+  display: block;
+  position: relative;
+  height: 84px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: radial-gradient(circle at 30% 30%, #3a5bff, #0d1030 70%);
+}
+
+.tabTitle {
+  font: 700 14px var(--font-inter-tight, "Inter Tight", sans-serif);
+  color: var(--ink);
+}
+
+/* ── sidebar mode ──────────────────────────────────────────────────── */
+
+@keyframes case-slidein {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+.side {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 290px;
+  z-index: 5;
+  box-sizing: border-box;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Only applied for a genuine open click (CaseNav's `justOpened`) — not
+   on every mount, since navigating to another project while the
+   sidebar is already open remounts this component on each click. */
+.sideEnter {
+  animation: case-slidein 0.28s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+@media (max-width: 899px) {
+  .side {
+    width: min(290px, 86vw);
+    box-shadow: 10px 0 40px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.sideTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sideBack {
+  font-size: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+.sideBack:hover {
+  border-color: var(--acc);
+}
+.sideBack:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.sideNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.pj {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--ink2);
+  width: 100%;
+  min-height: 44px;
+}
+.pj:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--acc) 6%, transparent);
+}
+.pj:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.pjOn {
+  color: var(--ink);
+  font-weight: 700;
+}
+.pjNum {
+  color: var(--amber);
+  opacity: 0.85;
+}
+.pjSlug {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.pjWip {
+  font-size: 9.5px;
+  color: var(--amber);
+}
+
+.secList {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0 8px;
+}
+
+.sec {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px 6px 14px;
+  margin-left: 22px;
+  font-size: 12px;
+  color: var(--ink2);
+  border-left: 1px solid var(--line);
+  position: relative;
+  min-height: 34px;
+  align-items: center;
+}
+.sec:hover {
+  color: var(--ink);
+}
+.sec:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.secOn {
+  color: var(--acc);
+  font-weight: 700;
+}
+.secOn::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--acc);
+}
+.secNum {
+  opacity: 0.6;
+}
+
+.sideBottom {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.sideBottom .ib {
+  width: auto;
+  height: 40px;
+}
+.sideNextBtn {
+  background: var(--acc);
+  color: var(--accink);
+  border-color: var(--acc);
+}
+
+/* ── mobile (<900px): slim top bar + drawer ───────────────────────── */
+
+.mobileBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.mobileSection {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sideEnter {
+    animation: none !important;
+  }
+  .content,
+  .tab,
+  .ib,
+  .dot .d,
+  .dot .lbl {
+    transition: none !important;
+  }
+}

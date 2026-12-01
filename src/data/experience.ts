@@ -4,60 +4,84 @@
 export type Role = {
   id: string;
   type: "work" | "edu";
-  role: string;
+  role: { en: string; es: string };
   org: string;
   dates: string;
-  notes: string[];
+  notes: { en: string[]; es: string[] };
 };
 
 export const EXPERIENCE: Role[] = [
   {
     id: "digipen",
     type: "edu",
-    role: "M.S. Computer Science, AI",
+    role: { en: "M.S. Computer Science, AI", es: "Maestría en Ciencias de la Computación, IA" },
     org: "DigiPen Institute of Technology",
     dates: "2026–2027",
-    notes: ["AI specialization", "[focus / key courses]"],
+    notes: {
+      en: ["AI specialization", "[focus / key courses]"],
+      es: ["Especialización en IA", "[enfoque / materias clave]"],
+    },
   },
   {
     id: "capgemini",
     type: "work",
-    role: "Back-End Developer",
+    role: { en: "Back-End Developer", es: "Desarrollador Back-End" },
     org: "Capgemini",
     dates: "Apr 2024–May 2026",
-    notes: [
-      "Built backend services connecting Blue (BBVA's AI assistant) to prod",
-      "Partnered cross-functionally via code review + Agile ceremonies",
-    ],
+    notes: {
+      en: [
+        "Built backend services connecting Blue (BBVA's AI assistant) to prod",
+        "Partnered cross-functionally via code review + Agile ceremonies",
+      ],
+      es: [
+        "Construí servicios backend que conectan a Blue (el asistente de IA de BBVA) con producción",
+        "Colaboré entre equipos mediante code review y ceremonias Agile",
+      ],
+    },
   },
   {
     id: "scale-ai",
     type: "work",
-    role: "Back-End Intern",
+    role: { en: "Back-End Intern", es: "Pasante Back-End" },
     org: "Scale AI",
     dates: "2022–2024",
-    notes: [
-      "Built TS + Node.js services for large-scale web data collection",
-      "Redesigned workflows, cutting processing errors + turnaround time",
-    ],
+    notes: {
+      en: [
+        "Built TS + Node.js services for large-scale web data collection",
+        "Redesigned workflows, cutting processing errors + turnaround time",
+      ],
+      es: [
+        "Construí servicios en TS + Node.js para recolección de datos web a gran escala",
+        "Rediseñé flujos de trabajo, reduciendo errores de procesamiento y tiempos de entrega",
+      ],
+    },
   },
   {
     id: "nds-cognitive-labs",
     type: "work",
-    role: "Full-Stack Intern, First Author",
+    role: { en: "Full-Stack Intern, First Author", es: "Pasante Full-Stack, Primer Autor" },
     org: "NDS Cognitive Labs",
     dates: "Aug 2022",
-    notes: [
-      "First author on a journal paper",
-      "Built a ReactJS app integrating MongoDB + IBM Watson APIs",
-    ],
+    notes: {
+      en: [
+        "First author on a journal paper",
+        "Built a ReactJS app integrating MongoDB + IBM Watson APIs",
+      ],
+      es: [
+        "Primer autor de un artículo de revista",
+        "Construí una app en ReactJS integrando las APIs de MongoDB e IBM Watson",
+      ],
+    },
   },
   {
     id: "tec-de-monterrey",
     type: "edu",
-    role: "B.S. Computer Engineering",
+    role: { en: "B.S. Computer Engineering", es: "Ingeniería en Sistemas Computacionales" },
     org: "Tecnológico de Monterrey, CCM",
     dates: "2018–2023",
-    notes: ["[project, award or focus area]"],
+    notes: {
+      en: ["[project, award or focus area]"],
+      es: ["[proyecto, premio o área de enfoque]"],
+    },
   },
 ];

@@ -21,19 +21,12 @@ const HONK_POSE_MS = 480;
 const CAPSULE =
   "flex items-center gap-1.5 rounded-[14px] border border-line bg-glass px-2.5 py-1.5 [backdrop-filter:blur(16px)_saturate(1.3)] sm:gap-2.5 sm:px-3.5 sm:py-2";
 
-// The combined bar on a project page reads the same live theme tokens
-// as everywhere else now (project pages used to pin a fixed dark-green
-// palette regardless of the site's theme — that's gone now that every
-// theme needs to reach this page too).
-const PROJECT_BOX = {
-  borderColor: "var(--line)",
-  background: "color-mix(in srgb, var(--bg) 92%, transparent)",
-  backdropFilter: "blur(16px)",
-} as React.CSSProperties;
-
 // The one bar on top of every view: identity capsule (left), the nav
 // pill group (centre, desktop only), and a status/controls capsule
-// (right — clock, theme, mute, language).
+// (right — clock, theme, mute, language). A project's own page
+// (/work/<slug>) has no bar at all here — src/components/case-nav owns
+// its whole nav (rail/tab/sidebar + its own prefs pill) directly on
+// that page instead, replacing what used to be portalled in here.
 export function ChromeBar() {
   const pathname = usePathname();
   const reduced = isMinimalChromePage(pathname);
@@ -41,14 +34,7 @@ export function ChromeBar() {
   // capsule just eat room there and have nowhere useful to go, so the
   // whole bar is dropped below md; desktop keeps it as-is.
   const hiddenOnMobile = pathname === "/lift";
-  // A project's own page (/work/<slug>) folds everything into one box:
-  // logo, the project's nav (portalled in by ProjectNavBar) and the
-  // clock/sound/language controls, with section progress along the
-  // bottom edge, instead of separate capsules plus a second bar.
   const projectPage = /^\/work\/[^/]+$/.test(pathname);
-  // Small pills normally; full-size buttons inside the project box so
-  // they line up with the project nav's 36px buttons.
-  const ctl = projectPage ? "h-9 rounded-[10px] px-2.5" : "h-5 rounded-[20px] px-1.5 sm:h-6 sm:px-2";
   const { muted, toggleMute, playClick } = useSound();
   const { locale, setLocale, t } = useLocale();
   const { resolvedTheme, setTheme } = useTheme();
@@ -100,17 +86,15 @@ export function ChromeBar() {
     setTheme(next);
   }
 
+  if (projectPage) return null;
+
   // Left — identity. Simple squash on press.
   const logo = (
       <Link
         href="/"
         onClick={handleLogoClick}
         aria-label="Home"
-        className={
-          projectPage
-            ? "flex shrink-0 items-center gap-1.5 rounded-[10px] px-2 py-1 active:scale-90"
-            : `${CAPSULE} ${s.logo} active:scale-90`
-        }
+        className={`${CAPSULE} ${s.logo} active:scale-90`}
         style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1)" }}
       >
         <Image
@@ -122,44 +106,31 @@ export function ChromeBar() {
           priority
           className="h-5 w-5 sm:h-[26px] sm:w-[26px]"
         />
-        {/* The project box is tight on room for the project nav itself
-            (switcher, section dropdown, prev/next) — this text is the
-            first thing to go there; the icon alone still reads as
-            "home" and still links there. */}
-        {!projectPage && (
-          <span className={`${s.logoText} font-mono tracking-[0.02em] whitespace-nowrap text-ink`}>
-            ~\marco.
-            <span className="animate-blink text-accent">▌</span>
-          </span>
-        )}
+        <span className={`${s.logoText} font-mono tracking-[0.02em] whitespace-nowrap text-ink`}>
+          ~\marco.
+          <span className="animate-blink text-accent">▌</span>
+        </span>
       </Link>
   );
 
   // Right — status + controls. Font size cascades from the wrapper
   // (not set per-span) so the aurora-only statusPill override below
-  // still reaches it in the normal (non-project) case.
+  // still reaches it.
   const status = (
-      <div className={projectPage ? "flex items-center gap-1.5 px-1 text-[11px] sm:gap-2" : `${CAPSULE} ${s.statusPill}`}>
-        {/* Status dot + "open to work" + clock give up their room on the
-            project box, too — the project nav (switcher, section
-            dropdown, prev/next) needs it more than this does there. */}
-        {!projectPage && (
-          <>
-            <span className="animate-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-            <span className="hidden font-mono whitespace-nowrap text-accent sm:inline">
-              {t.chrome.openToWork}
-            </span>
-            <span className="font-mono whitespace-nowrap text-muted tabular-nums">
-              {mounted ? clock : "--:--"}
-            </span>
-          </>
-        )}
+      <div className={`${CAPSULE} ${s.statusPill}`}>
+        <span className="animate-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+        <span className="hidden font-mono whitespace-nowrap text-accent sm:inline">
+          {t.chrome.openToWork}
+        </span>
+        <span className="font-mono whitespace-nowrap text-muted tabular-nums">
+          {mounted ? clock : "--:--"}
+        </span>
 
         <IconTooltip label={isLight ? "Switch to dark theme" : "Switch to light theme"}>
           <button
             onClick={handleThemeToggle}
             aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
-            className={`flex ${ctl} items-center justify-center border border-line text-muted hover:text-accent active:scale-90`}
+            className="flex h-5 rounded-[20px] px-1.5 sm:h-6 sm:px-2 items-center justify-center border border-line text-muted hover:text-accent active:scale-90"
             style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1), color .2s ease" }}
           >
             <span className="relative flex h-3.5 w-3.5 items-center justify-center">
@@ -182,7 +153,7 @@ export function ChromeBar() {
               toggleMute();
             }}
             aria-label={muted ? "Unmute" : "Mute"}
-            className={`flex ${ctl} items-center justify-center border border-line text-muted hover:text-accent active:scale-90`}
+            className="flex h-5 rounded-[20px] px-1.5 sm:h-6 sm:px-2 items-center justify-center border border-line text-muted hover:text-accent active:scale-90"
             style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1), color .2s ease" }}
           >
             <span className="relative flex h-3.5 w-3.5 items-center justify-center">
@@ -205,11 +176,7 @@ export function ChromeBar() {
             setLangPulse((k) => k + 1);
           }}
           aria-label={`Switch language to ${locale === "en" ? "Español" : "English"}`}
-          className={
-            projectPage
-              ? `relative isolate flex ${ctl} items-center justify-center overflow-hidden border border-line font-mono text-[11px] font-bold text-ink hover:scale-110 hover:text-accent active:scale-90`
-              : `relative isolate flex items-center justify-center overflow-hidden rounded-[20px] border border-line font-mono text-[11px] font-bold text-ink hover:scale-110 hover:text-accent active:scale-90 ${s.lang}`
-          }
+          className={`relative isolate flex items-center justify-center overflow-hidden rounded-[20px] border border-line font-mono text-[11px] font-bold text-ink hover:scale-110 hover:text-accent active:scale-90 ${s.lang}`}
           style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1), color .2s ease" }}
         >
           {langPulse > 0 ? (
@@ -223,29 +190,6 @@ export function ChromeBar() {
         </button>
       </div>
   );
-
-  if (projectPage) {
-    return (
-      <div id="site-chrome-bar" className="relative z-[5] flex shrink-0 px-3 py-2.5 sm:px-4 sm:py-3 md:px-[26px] md:py-4">
-        <div
-          className="mx-auto flex w-full min-w-0 max-w-[1100px] flex-col gap-1 rounded-[16px] border p-1.5"
-          style={PROJECT_BOX}
-        >
-          {/* One line on wide screens; below lg the project nav wraps
-              to a second line inside the same box. */}
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            {logo}
-            <div
-              id="chrome-project-slot"
-              className="flex min-w-0 items-center gap-1.5 max-lg:order-last max-lg:basis-full lg:flex-1"
-            />
-            <div className="ml-auto">{status}</div>
-          </div>
-          <div id="chrome-project-progress" />
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div
