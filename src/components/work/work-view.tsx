@@ -51,30 +51,28 @@ function CategoryPill({ category, label }: { category: ProjectCategory; label: s
 }
 
 // Image with a dashed placeholder fallback — same convention as the
-// project's own page, so a card can exist before its cover does.
-// Aspect-ratio (not a fixed pixel height) so the image stays
-// proportioned to the card's width instead of looking squashed/skinny
-// on wide desktop columns. `grow` swaps that for flex-1: used on the
-// lead card so its image fills whatever height items-stretch gives it
-// to match the two side cards, instead of leaving dead space below.
+// project's own page, so a card can exist before its cover does. The
+// caller sizes it through `className` (an aspect ratio when stacked on
+// phones, a height tied to the window on desktop). `children` sits on
+// top of the image: the cards put their small code link there instead
+// of spending a whole row on it.
 function Cover({
   project,
-  ratio,
-  grow,
+  className = "",
   sizes,
   priority,
+  children,
 }: {
   project: Project;
-  ratio?: string;
-  grow?: boolean;
+  className?: string;
   sizes: string;
   priority?: boolean;
+  children?: React.ReactNode;
 }) {
   return (
     <div
-      className={`relative flex w-full items-center justify-center overflow-hidden rounded-[12px] border bg-bg p-2 text-center font-mono text-[11px] text-muted ${grow ? "min-h-[160px] flex-1" : ""}`}
+      className={`relative flex items-center justify-center overflow-hidden rounded-[14px] border bg-bg p-2 text-center font-mono text-[11px] text-muted ${className}`}
       style={{
-        aspectRatio: grow ? undefined : ratio,
         borderStyle: project.heroImage ? "solid" : "dashed",
         borderColor: "var(--line)",
       }}
@@ -91,6 +89,7 @@ function Cover({
       ) : (
         <span>[ img: {project.slug}/cover.png ]</span>
       )}
+      {children}
     </div>
   );
 }
@@ -104,32 +103,50 @@ function CodeLink({
   project: Project;
   className: string;
   onClick: () => void;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   if (!project.url) return null;
   return (
-    <a href={project.url} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      aria-label={children ? undefined : isGithubUrl(project.url) ? "View code" : "View project"}
+      className={className}
+    >
       {isGithubUrl(project.url) ? <GhIcon className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
       {children}
     </a>
   );
 }
 
+// The round code link that sits in the top-right corner of a cover.
+const COVER_LINK =
+  "pointer-events-auto absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors [background:var(--bg)] hover:border-line-hot";
+
 function LeadCard({ project, locale, t, onNav }: { project: Project; locale: Locale; t: Dictionary; onNav: () => void }) {
   return (
     <article
       data-sound-hover="projectHover"
-      className="group relative flex flex-col gap-3 rounded-[20px] border border-line bg-panel p-2.5 transition-colors md:flex-[2_1_520px] hover:border-line-hot"
+      className="group relative flex min-w-0 flex-col gap-3 rounded-[24px] border border-line bg-panel p-2.5 transition-colors hover:border-line-hot md:flex-[2_1_0] md:flex-row md:gap-4"
     >
       <Link
         href={`/work/${project.slug}`}
         onClick={onNav}
         aria-label={localize(project.title, locale)}
-        className="absolute inset-0 z-0 rounded-[20px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+        className="absolute inset-0 z-0 rounded-[24px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
       />
       <div className="pointer-events-none contents">
-        <Cover project={project} grow sizes="(max-width: 900px) 100vw, 680px" priority />
-        <div className="flex shrink-0 flex-col gap-2 px-2 pb-1">
+        <Cover
+          project={project}
+          className="aspect-[16/9] w-full md:aspect-auto md:w-auto md:flex-[1.25_1_0]"
+          sizes="(max-width: 900px) 100vw, 420px"
+          priority
+        >
+          <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
+        </Cover>
+        <div className="flex min-w-0 flex-col gap-2 px-2 pb-1 md:flex-1 md:justify-center md:overflow-hidden md:px-0 md:py-1.5 md:pr-1.5">
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-muted">
             <CategoryPill category={project.category} label={t.work[CATEGORY_LABEL_KEY[project.category]]} />
             {project.role ? <span className="text-accent">{localize(project.role, locale)}</span> : null}
@@ -137,73 +154,62 @@ function LeadCard({ project, locale, t, onNav }: { project: Project; locale: Loc
           </div>
           <h3
             className="text-accent"
-            style={{ fontSize: "clamp(24px, 3.1vw, 33px)", lineHeight: 1.08, fontWeight: 700, letterSpacing: "-0.03em" }}
+            style={{ fontSize: "clamp(22px, 2.4vw, 30px)", lineHeight: 1.08, fontWeight: 700, letterSpacing: "-0.03em" }}
           >
             {localize(project.title, locale)}
           </h3>
           {project.pitch ? (
-            <p className="text-[14px] leading-relaxed text-dim">{localize(project.pitch, locale)}</p>
+            <p className="line-clamp-2 text-[14px] leading-relaxed text-dim">{localize(project.pitch, locale)}</p>
           ) : null}
-          <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
-            {project.tags.slice(0, 5).map((tag) => (
+          <div className="flex gap-1.5 overflow-hidden font-mono text-[11px] whitespace-nowrap">
+            {project.tags.slice(0, 3).map((tag) => (
               <span key={tag} className="rounded-full bg-wash px-2.5 py-1 text-accent">
                 {tag}
               </span>
             ))}
           </div>
-          {project.url ? (
-            <div className="pointer-events-auto relative z-10 mt-auto flex flex-wrap gap-2.5 pt-1">
-              <CodeLink
-                project={project}
-                onClick={onNav}
-                className="flex h-10 items-center justify-center gap-2 rounded-[14px] border border-line px-4 font-mono text-[13px] text-ink transition-colors hover:border-line-hot"
-              >
-                {isGithubUrl(project.url) ? t.work.viewCode : t.work.viewProject}
-              </CodeLink>
-            </div>
-          ) : null}
         </div>
       </div>
     </article>
   );
 }
 
+// Stacked on phones; on desktop the image sits on the left and the
+// text on the right, so two of these fit beside the lead card in a
+// short row.
 function SideCard({ project, locale, t, onNav }: { project: Project; locale: Locale; t: Dictionary; onNav: () => void }) {
   return (
     <article
       data-sound-hover="projectHover"
-      className="group relative flex flex-1 flex-col gap-2 rounded-[20px] border border-line bg-panel p-2.5 transition-colors hover:border-line-hot"
+      className="group relative flex min-h-0 flex-1 flex-col gap-2 rounded-[24px] border border-line bg-panel p-2.5 transition-colors hover:border-line-hot md:flex-row md:gap-3"
     >
       <Link
         href={`/work/${project.slug}`}
         onClick={onNav}
         aria-label={localize(project.title, locale)}
-        className="absolute inset-0 z-0 rounded-[20px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+        className="absolute inset-0 z-0 rounded-[24px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
       />
       <div className="pointer-events-none contents">
-        <Cover project={project} ratio="3 / 1" sizes="(max-width: 900px) 100vw, 340px" />
-        <div className="flex flex-1 flex-col gap-1 px-1.5">
+        <Cover
+          project={project}
+          className="aspect-[3/1] w-full md:aspect-auto md:w-[40%] md:shrink-0"
+          sizes="(max-width: 900px) 100vw, 160px"
+        >
+          <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
+        </Cover>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-1 overflow-hidden px-1.5 md:px-0 md:pr-1">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
             <CategoryPill category={project.category} label={t.work[CATEGORY_LABEL_KEY[project.category]]} />
             <span>{project.years}</span>
           </div>
-          <h3 className="text-[16px] leading-tight font-bold text-ink" style={{ letterSpacing: "-0.02em" }}>
+          <h3 className="line-clamp-2 text-[16px] leading-tight font-bold text-ink [@media(max-height:820px)]:line-clamp-1" style={{ letterSpacing: "-0.02em" }}>
             {localize(project.title, locale)}
           </h3>
           {project.pitch ? (
-            <p className="line-clamp-2 text-[12.5px] leading-snug text-dim">{localize(project.pitch, locale)}</p>
+            <p className="line-clamp-2 text-[12.5px] leading-snug text-dim [@media(max-height:820px)]:line-clamp-1">{localize(project.pitch, locale)}</p>
           ) : null}
         </div>
       </div>
-      {project.url ? (
-        <CodeLink
-          project={project}
-          onClick={onNav}
-          className="pointer-events-auto relative z-10 flex h-9 w-9 shrink-0 items-center justify-center self-start rounded-[10px] border border-line text-ink transition-colors hover:border-line-hot"
-        >
-          {""}
-        </CodeLink>
-      ) : null}
     </article>
   );
 }
@@ -212,33 +218,36 @@ function GridCard({ project, locale, t, onNav }: { project: Project; locale: Loc
   return (
     <article
       data-sound-hover="projectHover"
-      className="group relative flex flex-col gap-1.5 rounded-[20px] border border-line bg-panel p-2.5 transition-colors hover:border-line-hot"
+      className="group relative flex flex-col gap-1.5 rounded-[24px] border border-line bg-panel p-2.5 transition-colors hover:border-line-hot"
     >
       <Link
         href={`/work/${project.slug}`}
         onClick={onNav}
         aria-label={localize(project.title, locale)}
-        className="absolute inset-0 z-0 rounded-[20px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+        className="absolute inset-0 z-0 rounded-[24px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
       />
       <div className="pointer-events-none contents">
-        <Cover project={project} ratio="16 / 8" sizes="(max-width: 700px) 100vw, 340px" />
-        <div className="flex flex-1 flex-col gap-1 px-1.5">
-          <div className="flex min-h-[46px] flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
+        <Cover
+          project={project}
+          className="aspect-[16/8] w-full md:aspect-auto md:h-[clamp(72px,calc(100dvh-640px),132px)]"
+          sizes="(max-width: 700px) 100vw, 340px"
+        >
+          <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
+        </Cover>
+        <div className="flex flex-1 flex-col gap-1 px-1.5 pt-1">
+          <div className="flex min-w-0 items-center gap-2 overflow-hidden font-mono text-[11px] whitespace-nowrap text-muted">
             <CategoryPill category={project.category} label={t.work[CATEGORY_LABEL_KEY[project.category]]} />
-            <span>{localize(project.kindLabel, locale)}</span>
-            <span>{project.years}</span>
+            <span className="min-w-0 truncate">{localize(project.kindLabel, locale)}</span>
+            <span className="shrink-0">{project.years}</span>
             {project.featured ? (
-              <span style={{ color: AMBER }} aria-label="Featured">★</span>
+              <span className="shrink-0" style={{ color: AMBER }} aria-label="Featured">★</span>
             ) : null}
           </div>
-          <h3
-            className="line-clamp-2 min-h-[38px] text-[15px] leading-tight font-bold text-ink"
-            style={{ letterSpacing: "-0.02em" }}
-          >
+          <h3 className="truncate text-[15px] leading-tight font-bold text-ink" style={{ letterSpacing: "-0.02em" }}>
             {localize(project.title, locale)}
           </h3>
           {project.pitch ? (
-            <p className="line-clamp-2 text-[12.5px] leading-snug text-dim">{localize(project.pitch, locale)}</p>
+            <p className="line-clamp-2 min-h-[2lh] text-[12.5px] leading-snug text-dim">{localize(project.pitch, locale)}</p>
           ) : null}
           {project.tags.length ? (
             <div className="mt-auto truncate font-mono text-[11px] text-muted">
@@ -247,17 +256,6 @@ function GridCard({ project, locale, t, onNav }: { project: Project; locale: Loc
           ) : null}
         </div>
       </div>
-      {project.url ? (
-        <div className="pointer-events-auto relative z-10 flex gap-2 px-0.5">
-          <CodeLink
-            project={project}
-            onClick={onNav}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-line text-ink transition-colors hover:border-line-hot"
-          >
-            {""}
-          </CodeLink>
-        </div>
-      ) : null}
     </article>
   );
 }
@@ -328,10 +326,12 @@ export function WorkView({ projects }: { projects: Project[] }) {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-stretch gap-4">
+            {/* On desktop the row's height follows the window, so the whole
+                page fits on one screen; stacked on phones it just flows. */}
+            <div className="flex flex-col gap-4 md:h-[clamp(190px,calc(100dvh-560px),320px)] md:flex-row">
               <LeadCard project={lead} locale={locale} t={t} onNav={onNav} />
               {side.length > 0 ? (
-                <div className="flex flex-1 basis-[300px] flex-col gap-4">
+                <div className="flex min-w-0 flex-col gap-4 md:flex-[1_1_0]">
                   {side.slice(0, 2).map((p) => (
                     <SideCard key={p.slug} project={p} locale={locale} t={t} onNav={onNav} />
                   ))}
@@ -349,31 +349,38 @@ export function WorkView({ projects }: { projects: Project[] }) {
             <span className="text-muted">{t.work.range}</span>
           </div>
 
-          <div role="group" aria-label="Filter projects" className="mb-4 flex flex-wrap gap-1.5">
-            {(["all", "personal", "academic", "professional"] as const).map((f) => {
-              const active = f === filter;
-              return (
-                <button
-                  key={f}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    onNav();
-                    setDirection(1);
-                    setFilter(f);
-                    setPage(0);
-                  }}
-                  className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                    active
-                      ? "border-accent bg-accent text-bg hover:opacity-90"
-                      : "border-line bg-transparent text-dim hover:border-line-hot hover:bg-wash hover:text-ink"
-                  }`}
-                >
-                  {f === "all" ? t.work.filterAll : t.work[CATEGORY_LABEL_KEY[f]]}
-                  <span style={{ opacity: 0.7 }}>{countFor(f)}</span>
-                </button>
-              );
-            })}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1.5">
+              {(["all", "personal", "academic", "professional"] as const).map((f) => {
+                const active = f === filter;
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      onNav();
+                      setDirection(1);
+                      setFilter(f);
+                      setPage(0);
+                    }}
+                    className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                      active
+                        ? "border-accent bg-accent text-bg hover:opacity-90"
+                        : "border-line bg-transparent text-dim hover:border-line-hot hover:bg-wash hover:text-ink"
+                    }`}
+                  >
+                    {f === "all" ? t.work.filterAll : t.work[CATEGORY_LABEL_KEY[f]]}
+                    <span style={{ opacity: 0.7 }}>{countFor(f)}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="m-0 font-mono text-[11px] text-muted" aria-live="polite">
+              {matching.length === 0
+                ? t.work.noProjectsYet
+                : `${start + 1}–${start + visible.length} ${t.work.rangeOf} ${matching.length} ${t.work.projectsSuffix}`}
+            </p>
           </div>
 
           <div className="relative overflow-hidden">
@@ -450,11 +457,6 @@ export function WorkView({ projects }: { projects: Project[] }) {
               </button>
             </nav>
           ) : null}
-          <p className="mt-2 text-center font-mono text-[11px] text-muted">
-            {matching.length === 0
-              ? t.work.noProjectsYet
-              : `${start + 1}–${start + visible.length} ${t.work.rangeOf} ${matching.length} ${t.work.projectsSuffix}`}
-          </p>
         </section>
       </div>
     </ViewPane>

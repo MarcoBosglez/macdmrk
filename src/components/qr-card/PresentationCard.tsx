@@ -6,7 +6,6 @@ import { SwitchEyeMusicControl, SwitchEyeName } from "@/components/hub/switch-ey
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { LINKS } from "@/lib/data/links";
-import { SocialBar } from "./SocialBar";
 import s from "./presentation-card.module.css";
 
 // Content ported 1:1 from the reference's "L" flip card — see
@@ -149,7 +148,6 @@ export function PresentationCard() {
         </button>
       </div>
 
-      <SocialBar />
     </div>
   );
 }

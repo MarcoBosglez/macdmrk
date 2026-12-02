@@ -16,7 +16,10 @@ import { useSwitchEye } from "@/components/hub/switch-eye";
 import { IconTooltip } from "@/components/chrome/icon-tooltip";
 import s from "./case-nav.module.css";
 
-export function PrefsPill() {
+// `className` / `buttonClassName` let a host restyle the group (the
+// chrome bar folds these buttons into its own status pill); left out,
+// it renders as the case-nav's own bordered pill.
+export function PrefsPill({ className = s.pill, buttonClassName = s.ib }: { className?: string; buttonClassName?: string } = {}) {
   const { muted, toggleMute, playClick } = useSound();
   const { locale, setLocale } = useLocale();
   const { resolvedTheme, setTheme } = useTheme();
@@ -38,11 +41,11 @@ export function PrefsPill() {
   }
 
   return (
-    <div className={s.pill}>
-      <IconTooltip label={isLight ? "Switch to dark theme" : "Switch to light theme"}>
+    <div className={className}>
+      <IconTooltip placement="bottom" label={isLight ? "Switch to dark theme" : "Switch to light theme"}>
         <button
           type="button"
-          className={s.ib}
+          className={buttonClassName}
           onClick={handleThemeToggle}
           aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
         >
@@ -53,10 +56,10 @@ export function PrefsPill() {
         </button>
       </IconTooltip>
 
-      <IconTooltip label={muted ? "Unmute" : "Mute"}>
+      <IconTooltip placement="bottom" label={muted ? "Unmute" : "Mute"}>
         <button
           type="button"
-          className={s.ib}
+          className={buttonClassName}
           onClick={() => {
             playClick(muted ? "unmute" : "mute");
             toggleMute();
@@ -71,26 +74,28 @@ export function PrefsPill() {
         </button>
       </IconTooltip>
 
-      <button
-        type="button"
-        className={`relative isolate overflow-hidden ${s.ib}`}
-        onClick={() => {
-          playClick("toggle");
-          setLocale(locale === "en" ? "es" : "en");
-          setLangPulse((k) => k + 1);
-        }}
-        aria-label={`Switch language to ${locale === "en" ? "Español" : "English"}`}
-        style={{ fontFamily: "var(--font-jetbrains-mono, 'JetBrains Mono', monospace)" }}
-      >
-        {langPulse > 0 ? (
-          <span
-            key={langPulse}
-            aria-hidden="true"
-            className="animate-flash-pulse absolute inset-0 -z-10 rounded-[inherit] bg-accent opacity-0"
-          />
-        ) : null}
-        {locale === "en" ? "ES" : "EN"}
-      </button>
+      <IconTooltip placement="bottom" label={locale === "en" ? "Cambiar a español" : "Switch to English"}>
+        <button
+          type="button"
+          className={`relative isolate overflow-hidden ${buttonClassName}`}
+          onClick={() => {
+            playClick("toggle");
+            setLocale(locale === "en" ? "es" : "en");
+            setLangPulse((k) => k + 1);
+          }}
+          aria-label={`Switch language to ${locale === "en" ? "Español" : "English"}`}
+          style={{ fontFamily: "var(--font-jetbrains-mono, 'JetBrains Mono', monospace)" }}
+        >
+          {langPulse > 0 ? (
+            <span
+              key={langPulse}
+              aria-hidden="true"
+              className="animate-flash-pulse absolute inset-0 -z-10 rounded-[inherit] bg-accent opacity-0"
+            />
+          ) : null}
+          {locale === "en" ? "ES" : "EN"}
+        </button>
+      </IconTooltip>
     </div>
   );
 }

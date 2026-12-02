@@ -13,7 +13,7 @@
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  width: min(500px, 100%);
+  width: 100%;
   /* The reused SwitchEye component's eyelid reads --glass; scoped here
      to the card's own background (its --lid) instead of the site's
      global glass tone. */
@@ -58,7 +58,7 @@
   gap: 18px;
   background: var(--cbg);
   color: var(--cfg);
-  border-radius: var(--cr);
+  border-radius: var(--radius-card);
   box-shadow: var(--csh);
   font: 400 13px "JetBrains Mono", monospace;
   text-align: left;
@@ -104,7 +104,7 @@
   /* Scopes the reused SwitchEyeName component to this card's own
      typography instead of the hub's — the reference's card uses a
      different size/weight/tracking per theme than the hub name does. */
-  --name-font: var(--nf);
+  --name-font: var(--font-title);
   --namew: var(--nw);
   /* Exact fixed size, not responsive — --name-vw: 0vw collapses the
      clamp's preferred term to 0, so it always returns --name-min. */
@@ -137,14 +137,18 @@
 
 .chip {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
   white-space: nowrap;
-  padding: 7px 14px;
-  border-radius: var(--tr);
+  padding: 0 14px;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
   border: 1.5px solid var(--tb);
   color: var(--tc);
   background: var(--tbg);
-  font-size: 13px;
-  letter-spacing: 0.03em;
+  font: 12px var(--font-label);
+  letter-spacing: 0.06em;
 }
 
 .chipSolid {
@@ -165,7 +169,7 @@
   display: block;
   background: #fff;
   padding: 6px;
-  border-radius: var(--qr);
+  border-radius: var(--radius-inner);
   box-shadow: var(--qsh);
 }
 
@@ -199,9 +203,11 @@
 
 .socBar {
   width: 100%;
+  height: 52px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
+  container-type: inline-size;
 }
 
 .soc {
@@ -212,7 +218,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
+  border-radius: var(--radius-inner);
   border: 1.5px solid var(--sb);
   background: var(--sbg);
   color: var(--si);
@@ -240,14 +246,16 @@
 }
 
 .socMore {
-  flex: 1 1 160px;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
   height: 52px;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  border-radius: 14px;
+  border-radius: var(--radius-inner);
   border: 1.5px solid var(--sb);
   background: var(--sbg);
   color: var(--sm);
@@ -282,7 +290,7 @@
 .shareBtn {
   flex: 1;
   min-height: 46px;
-  border-radius: 12px;
+  border-radius: var(--radius-pill);
   border: 0;
   background: var(--shbg);
   color: var(--shi);
@@ -322,10 +330,9 @@
    already uses for its light-green card (dark ink on the bright
    surface, inverted on hover). The back face is untouched — every
    theme's back deliberately contrasts with its own front. */
-:global([data-theme="dark"]) .scope {
+:global([data-theme="dark"]) :is(.scope, .socBar) {
   --cbg: #7dffa8;
   --cfg: #062012;
-  --cr: 22px;
   --csh: 0 0 0 1.5px #062012, 0 26px 60px rgba(0, 0, 0, 0.5);
   --ck: #0d3a22;
   --bk: #8fb7a0;
@@ -334,13 +341,11 @@
   --nls: -0.045em;
   --nc: #062012;
   --rf: "Inter Tight", sans-serif;
-  --tr: 999px;
   --tb: #062012;
   --tc: #062012;
   --tbg: transparent;
   --ts: #062012;
   --tsf: #7dffa8;
-  --qr: 12px;
   --qsh: none;
   --lid: #7dffa8;
   /* The eyes' own structural color (outline + iris) and pupil color —
@@ -363,10 +368,9 @@
   --shi: #7dffa8;
 }
 
-:global([data-theme="mint"]) .scope {
+:global([data-theme="mint"]) :is(.scope, .socBar) {
   --cbg: #acfdaa;
   --cfg: #141414;
-  --cr: 22px;
   --csh: 0 0 0 1.5px #141414, 5px 5px 0 1.5px #141414;
   --ck: #2c4a2d;
   --bk: #9afb98;
@@ -375,13 +379,11 @@
   --nls: -0.045em;
   --nc: #141414;
   --rf: "Inter Tight", sans-serif;
-  --tr: 999px;
   --tb: #141414;
   --tc: #141414;
   --tbg: transparent;
   --ts: #141414;
   --tsf: #9afb98;
-  --qr: 12px;
   --qsh: 0 0 0 1.5px #141414;
   --lid: #acfdaa;
   --bbg: #141414;
@@ -396,29 +398,26 @@
   --shi: #9afb98;
 }
 
-:global([data-theme="aurora"]) .scope {
+:global([data-theme="aurora"]) :is(.scope, .socBar) {
   --cbg:
     radial-gradient(circle at 18% 120%, #ffb36b 0%, #ff7a4c 14%, rgba(176, 92, 255, 0.75) 34%, transparent 58%),
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
     #0d0e2e;
   --cfg: #e8e9ff;
-  --cr: 22px;
   --csh: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 26px 60px rgba(0, 0, 0, 0.55);
   --ck: #c9cbf2;
   --bk: #6b6e99;
   --nf: "Inter Tight", sans-serif;
-  --nw: 600;
+  --nw: 800;
   --nls: -0.05em;
   --nc: #ffffff;
   --rf: "Inter Tight", sans-serif;
-  --tr: 999px;
   --tb: rgba(255, 255, 255, 0.28);
   --tc: #e8e9ff;
   --tbg: rgba(255, 255, 255, 0.06);
   --ts: #ffffff;
   --tsf: #0a0b26;
-  --qr: 14px;
   --qsh: none;
   --lid: #0d0e2e;
   --bbg: #f4f4f8;
@@ -433,10 +432,9 @@
   --shi: #0a0b26;
 }
 
-:global([data-theme="electric"]) .scope {
+:global([data-theme="electric"]) :is(.scope, .socBar) {
   --cbg: #2440ff;
   --cfg: #ffffff;
-  --cr: 6px;
   --csh: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 0 1.5px #2440ff, 0 0 0 6px #f3f2ee;
   --ck: #ffffff;
   --bk: #6b6a64;
@@ -445,13 +443,11 @@
   --nls: -0.055em;
   --nc: #ffffff;
   --rf: "Archivo", sans-serif;
-  --tr: 999px;
   --tb: rgba(255, 255, 255, 0.6);
   --tc: #ffffff;
   --tbg: transparent;
   --ts: #ffffff;
   --tsf: #2440ff;
-  --qr: 4px;
   --qsh: none;
   --lid: #2440ff;
   --bbg: #f3f2ee;
@@ -469,5 +465,19 @@
 @media (prefers-reduced-motion: reduce) {
   .flip {
     transition: none !important;
+  }
+}
+
+/* A narrow two-column hub (~900–1000px wide) leaves the links row too
+   little room for five 52px tiles plus the label: tighten the tiles
+   and the label's tracking instead of wrapping to a second line. */
+@container (max-width: 470px) {
+  .soc {
+    flex-basis: 44px;
+    width: 44px;
+  }
+  .socMore {
+    gap: 8px;
+    letter-spacing: 0.08em;
   }
 }

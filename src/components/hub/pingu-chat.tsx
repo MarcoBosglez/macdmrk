@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowUp } from "lucide-react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import s from "./pingu-chat.module.css";
 
@@ -55,22 +56,23 @@ async function getAnswer(question: string): Promise<string> {
 
 let nextId = 1;
 
-export function PinguChat({ height }: { height?: number }) {
+/** How many suggestion chips show at once; the ↻ chip pages through. */
+const PAGE_SIZE = 4;
+
+/**
+ * The conversation itself — state plus `ask`. Lives in a hook so the
+ * chat window and its suggestion chips can sit in different cells of
+ * the hub's grid while sharing one conversation.
+ */
+export function usePinguChat() {
   const reduced = usePrefersReducedMotion();
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: 0, role: "bot", text: OPENING, status: "done" },
   ]);
   const [busy, setBusy] = useState(false);
   const [activeQ, setActiveQ] = useState<string | null>(null);
-  const listRef = useRef<HTMLDivElement>(null);
   const thinkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const typeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Auto-scroll to the newest message, never let the panel itself resize.
-  useEffect(() => {
-    const el = listRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [messages]);
 
   useEffect(() => {
     return () => {
@@ -117,48 +119,99 @@ export function PinguChat({ height }: { height?: number }) {
     }, 1000);
   }
 
+  return { messages, busy, activeQ, ask };
+}
+
+export type PinguChatState = ReturnType<typeof usePinguChat>;
+
+/** The ask_marco.sh window: header, scrolling log, prompt input. */
+export function PinguChatWindow({ chat, className = "" }: { chat: PinguChatState; className?: string }) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const [draft, setDraft] = useState("");
+
+  // Auto-scroll to the newest message; the window itself never resizes.
+  useEffect(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [chat.messages]);
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const q = draft.trim();
+    if (!q || chat.busy) return;
+    chat.ask(q);
+    setDraft("");
+  }
+
   return (
-    <div
-      className="flex h-[460px] min-h-0 flex-col overflow-hidden rounded-[22px] border border-line bg-panel [backdrop-filter:blur(22px)] [box-shadow:var(--shadow)]"
-      style={height ? { height } : undefined}
-    >
+    <div className={`${s.window} ${className}`}>
       <div className={s.sunrise} aria-hidden="true" />
-      <div className={`flex shrink-0 items-center gap-1.5 border-b border-line px-4 py-3 ${s.header}`}>
-        <span className="h-2 w-2 rounded-full bg-line-hot" />
-        <span className={`h-2 w-2 rounded-full ${s.headerRing}`} />
-        <span className="ml-1.5 font-mono text-muted">ask_marco.sh</span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-accent">
-          <span className="h-[5px] w-[5px] rounded-full bg-accent animate-pulse-dot" />
-          pingu is online
+      <div className={s.header}>
+        <span>ask_marco.sh</span>
+        <span className={s.online}>● pingu is online</span>
+      </div>
+
+      <div ref={listRef} className={`pingu-scroll ${s.log}`}>
+        {/* margin-top:auto on this wrapper bottom-aligns a short log
+            without breaking scroll the way justify-content:flex-end does. */}
+        <div className={s.logInner}>
+          {chat.messages.map((m) => (
+            <Bubble key={m.id} message={m} />
+          ))}
+        </div>
+      </div>
+
+      <form className={s.inputRow} onSubmit={submit}>
+        <span className={s.prompt} aria-hidden="true">
+          ❯
         </span>
-      </div>
+        <input
+          className={s.input}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder="ask pingu anything…"
+          aria-label="Ask pingu a question"
+          autoComplete="off"
+        />
+        <button type="submit" className={s.send} disabled={chat.busy || !draft.trim()} aria-label="Send">
+          <ArrowUp size={16} strokeWidth={2.4} />
+        </button>
+      </form>
+    </div>
+  );
+}
 
-      <div
-        ref={listRef}
-        className={`pingu-scroll flex min-h-0 flex-1 flex-col gap-[9px] overflow-y-auto px-4 py-3.5 ${s.log}`}
-      >
-        {messages.map((m) => (
-          <Bubble key={m.id} message={m} />
-        ))}
-      </div>
+/** Suggested questions, PAGE_SIZE at a time, plus a ↻ chip to page. */
+export function PinguSuggestions({ chat, className = "" }: { chat: PinguChatState; className?: string }) {
+  const [page, setPage] = useState(0);
+  const pages = Math.ceil(QA.length / PAGE_SIZE);
+  const shown = QA.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
 
-      <div className={`flex shrink-0 flex-wrap border-t border-line px-4 py-3 ${s.chipsRow}`}>
-        {QA.map(({ q }) => (
+  return (
+    <div className={`${s.suggestions} ${className}`}>
+      <div className={s.chipScroll}>
+        {shown.map(({ q }) => (
           <button
             key={q}
             type="button"
-            disabled={busy}
-            onClick={() => ask(q)}
-            className={`rounded-full border font-mono transition-colors disabled:cursor-default disabled:opacity-60 ${s.chip} ${
-              activeQ === q
-                ? "border-accent bg-wash text-dim"
-                : "border-line bg-transparent text-dim hover:border-line-hot hover:bg-wash hover:text-ink"
-            }`}
+            disabled={chat.busy}
+            onClick={() => chat.ask(q)}
+            className={`chip ${chat.activeQ === q ? "chip-filled" : ""}`}
           >
             {q}
           </button>
         ))}
       </div>
+      {pages > 1 ? (
+        <button
+          type="button"
+          className="chip"
+          onClick={() => setPage((p) => (p + 1) % pages)}
+          aria-label={`More questions (page ${page + 1} of ${pages})`}
+        >
+          ↻ {page + 1}/{pages}
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -167,9 +220,7 @@ function Bubble({ message }: { message: ChatMessage }) {
   if (message.role === "user") {
     return (
       <div className="flex justify-end">
-        <div className={`max-w-[78%] rounded-[14px_14px_4px_14px] border px-3 py-2 font-mono whitespace-pre-wrap ${s.bubbleUser}`}>
-          {message.text}
-        </div>
+        <div className={s.bubbleUser}>{message.text}</div>
       </div>
     );
   }
@@ -177,7 +228,7 @@ function Bubble({ message }: { message: ChatMessage }) {
   return (
     <div className="flex items-start gap-2">
       <PenguinAvatar />
-      <div className={`max-w-[78%] rounded-[14px_14px_14px_4px] px-3 py-2 font-mono whitespace-pre-wrap ${s.bubbleBot}`}>
+      <div className={s.bubbleBot}>
         {message.status === "thinking" ? (
           <ThinkingDots />
         ) : (
@@ -204,7 +255,7 @@ function ThinkingDots() {
 // A simple monoline penguin, just for the bot avatar.
 function PenguinAvatar() {
   return (
-    <span className={`mt-0.5 flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[10px] border ${s.avatar}`}>
+    <span className={s.avatar}>
       <svg
         viewBox="0 0 24 24"
         fill="none"

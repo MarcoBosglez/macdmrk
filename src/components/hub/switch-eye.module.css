@@ -1,7 +1,7 @@
 .eyeBtn {
   all: unset;
   display: inline-flex;
-  border-radius: 10px;
+  border-radius: var(--radius-inner);
   cursor: pointer;
   transition: transform 0.15s ease;
 }

@@ -14,7 +14,17 @@ import { useId, useState } from "react";
 // bubbling focusin/focusout events, so they fire here too. The child
 // keeps its own aria-label/title as the real accessible name; this is
 // a purely visual layer on top.
-export function IconTooltip({ label, children }: { label: string; children: React.ReactNode }) {
+// `placement="bottom"` is for buttons that sit at the top of the window,
+// where a label above them would be cut off by the viewport edge.
+export function IconTooltip({
+  label,
+  children,
+  placement = "top",
+}: {
+  label: string;
+  children: React.ReactNode;
+  placement?: "top" | "bottom";
+}) {
   const [show, setShow] = useState(false);
   const tooltipId = useId();
 
@@ -34,7 +44,7 @@ export function IconTooltip({ label, children }: { label: string; children: Reac
         // gradient in some themes, which combined with backdrop blur
         // read as a murky "glass" patch rather than a solid label,
         // worst in dark. No blur here: nothing behind it to blur.
-        className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[8px] border border-line px-2.5 py-1 font-mono text-[11px] text-ink transition-opacity duration-150 [background:var(--bg)] [box-shadow:var(--shadow)]"
+        className={`pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 ${placement === "bottom" ? "top-full mt-2" : "bottom-full mb-2"} whitespace-nowrap rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-ink transition-opacity duration-150 [background:var(--bg)] [box-shadow:var(--shadow)]`}
         style={{ opacity: show ? 1 : 0 }}
       >
         {label}

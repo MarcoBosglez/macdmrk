@@ -1,0 +1,75 @@
+/* Content starts right under the header (no vertical centring):
+   main + ViewPane already add 12px above, so 16px more makes 28. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  width: 100%;
+  max-width: 1080px;
+  padding-top: 16px;
+}
+
+/* 2×2: card | chat, then links | suggestions. Areas (not plain row
+   order) so the stacked phone layout can reorder to card, links,
+   chat, suggestions. */
+.top {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "card"
+    "links"
+    "chat"
+    "suggestions";
+  gap: var(--gap-row);
+}
+
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "card chat"
+      "links suggestions";
+    column-gap: var(--gap);
+    row-gap: var(--gap-row);
+  }
+}
+
+.card {
+  grid-area: card;
+  display: flex;
+  min-width: 0;
+}
+
+.links {
+  grid-area: links;
+  min-width: 0;
+}
+
+.suggestions {
+  min-width: 0;
+  grid-area: suggestions;
+}
+
+.chat {
+  grid-area: chat;
+  position: relative;
+  min-width: 0;
+  height: 460px;
+}
+
+/* Side by side, the row's height comes from the card only: the window
+   is taken out of flow and stretched over the cell, so a long chat
+   scrolls inside instead of growing the row. */
+.chatWindow {
+  height: 100%;
+}
+
+@media (min-width: 900px) {
+  .chat {
+    height: auto;
+  }
+  .chatWindow {
+    position: absolute;
+    inset: 0;
+  }
+}

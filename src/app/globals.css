@@ -35,6 +35,32 @@
   --blob-c: rgba(125, 255, 168, 0.13);
 }
 
+/* ─── Shared shape + spacing tokens ──────────────────────────────────
+   Theme-independent, so they live on plain :root (not per theme).
+   --radius-card   every outer card (presentation card, chat window,
+                   featured cards)
+   --radius-inner  anything inside or attached to a card (link tiles,
+                   project images, chat input, chat bubbles)
+   --radius-pill   chips, nav, header controls, buttons
+   --control-h     the height of every header element
+   --gap           between columns and between sections
+   --gap-row       between a card and the row directly under it
+   --font-read     anything people read; --font-title for the name and
+                   project titles; --font-label for labels, chips, nav,
+                   buttons and meta. (next/font hashes family names, so
+                   these go through its variables, not literal names.) */
+:root {
+  --radius-card: 24px;
+  --radius-inner: 14px;
+  --radius-pill: 999px;
+  --control-h: 44px;
+  --gap: 24px;
+  --gap-row: 14px;
+  --font-read: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
 /* Illustrations/gallery section's alternate palette — a light and a
    dark monochrome variant (not one fixed look), so the theme toggle
    still works while it's on; picked by whether `.dark` is also on
@@ -139,6 +165,51 @@ body {
      clickable" cue on hover. */
   button:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* ─── Chips: one system ──────────────────────────────────────────────
+   Lowercase everywhere (chat suggestions, project categories). The
+   presentation card styles its own uppercase variant. `chip-filled` is
+   the accent-filled state (the active question, for instance). */
+@layer components {
+  .chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink2);
+    font: 12px var(--font-label);
+    white-space: nowrap;
+    text-transform: lowercase;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+
+  button.chip:not(:disabled):hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  button.chip:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .chip-filled,
+  button.chip-filled:not(:disabled):hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accink);
+  }
+
+  .chip:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
@@ -364,7 +435,7 @@ html.no-js .startup-veil {
 }
 .pingu-scroll::-webkit-scrollbar-thumb {
   background: var(--line);
-  border-radius: 3px;
+  border-radius: var(--radius-pill);
 }
 
 @media (prefers-reduced-motion: reduce) {

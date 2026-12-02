@@ -27,7 +27,7 @@ export default function FeaturedWork({
         <span className={s.rule} aria-hidden="true" />
         <Link href={allWorkHref} className={s.allWork}>
           <span>{t.work.allWorkLabel}</span>
-          <span className={s.count}>{projects.length}</span>
+          <span className={s.count}>[{projects.length}]</span>
           <span className={s.arrow} aria-hidden="true">
             <span className={s.arrowLine} />
             <span>&gt;</span>
@@ -69,7 +69,10 @@ function FeaturedCard({ project: p, index }: { project: FeaturedProject; index: 
       <div className={s.body}>
         <div className={s.meta}>
           <span className={s.num}>{String(index + 1).padStart(2, "0")}</span>
-          <span className={`${s.pill} ${s[`cat_${p.category}`]}`}>{t.work[CATEGORY_LABEL_KEY[p.category]]}</span>
+          <span className={`chip ${s[`cat_${p.category}`]}`}>
+            <span className={s.dot} aria-hidden="true" />
+            {t.work[CATEGORY_LABEL_KEY[p.category]]}
+          </span>
           <span className={s.year}>{p.year}</span>
         </div>
         <div className={s.name}>{localize(p.name, locale)}</div>

@@ -1,65 +1,41 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
 import { ViewPane } from "@/components/chrome/view-pane";
 import { PresentationCard } from "@/components/qr-card/PresentationCard";
-import { PinguChat } from "@/components/hub/pingu-chat";
+import { SocialBar } from "@/components/qr-card/SocialBar";
+import { PinguChatWindow, PinguSuggestions, usePinguChat } from "@/components/hub/pingu-chat";
+import { HubFooter } from "@/components/hub/hub-footer";
 import FeaturedWork from "@/components/featured-work/FeaturedWork";
+import s from "./hero.module.css";
 
+// The hub: a 2×2 grid on top (card | chat, then links | suggestions),
+// Featured below, then the footer. The chat window is sized by the
+// grid, not by JS: it sits absolutely inside its cell, so the row's
+// height comes from the card alone and the window always matches it.
 export function Hero() {
-  const leftRef = useRef<HTMLDivElement>(null);
-  const [chatHeight, setChatHeight] = useState<number | null>(null);
-
-  // Pin the chat panel's height to the card + social bar column, measured
-  // live — so a growing message list scrolls inside it instead of ever
-  // resizing the panel itself.
-  useLayoutEffect(() => {
-    const el = leftRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const mq = window.matchMedia("(min-width: 768px)");
-    const ro = new ResizeObserver((entries) => {
-      if (!mq.matches) return;
-      const h = entries[0]?.contentRect.height;
-      if (h) setChatHeight(Math.round(h));
-    });
-    function syncForBreakpoint() {
-      if (mq.matches) {
-        setChatHeight(Math.round(el!.getBoundingClientRect().height));
-      } else {
-        setChatHeight(null);
-      }
-    }
-    syncForBreakpoint();
-    mq.addEventListener("change", syncForBreakpoint);
-    ro.observe(el);
-    return () => {
-      mq.removeEventListener("change", syncForBreakpoint);
-      ro.disconnect();
-    };
-  }, []);
+  const chat = usePinguChat();
 
   return (
-    <ViewPane>
-      {/* A bit more room than the gap-3.5 between the two hub cards —
-          Featured now has its own header/rule, so it reads as a
-          labeled subsection, not a separate page section. */}
-      <div className="flex w-full max-w-[1040px] flex-col gap-[32px]">
-        <div className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-2">
-          {/* Left — presentation card. self-start so this column keeps
-              its own natural height instead of being stretched by the
-              grid row (which would otherwise feed back into the
-              ResizeObserver measurement below). */}
-          <div ref={leftRef} className="flex @container flex-col gap-3.5 self-start">
+    <ViewPane center={false}>
+      <div className={s.page}>
+        <div className={s.top}>
+          <div className={s.card} data-hub="card">
             <PresentationCard />
           </div>
-
-          {/* Right — ask_marco.sh */}
-          <div className="flex min-h-0 flex-col">
-            <PinguChat height={chatHeight ?? undefined} />
+          <div className={s.chat} data-hub="chat">
+            <PinguChatWindow chat={chat} className={s.chatWindow} />
+          </div>
+          <div className={s.links} data-hub="links">
+            <SocialBar />
+          </div>
+          <div className={s.suggestions} data-hub="suggestions">
+            <PinguSuggestions chat={chat} />
           </div>
         </div>
 
         <FeaturedWork allWorkHref="/work" />
+
+        <HubFooter />
       </div>
     </ViewPane>
   );

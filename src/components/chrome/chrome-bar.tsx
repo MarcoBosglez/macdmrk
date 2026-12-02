@@ -24,12 +24,6 @@ const LOGO_BY_THEME: Record<string, string> = {
   electric: "/logo-electric.png",
 };
 
-// Flat (not glass/blurred) — the case-nav aesthetic (src/components/
-// case-nav) is the site's default chrome look going forward: a plain
-// themed fill plus a border, no backdrop blur. "glass" is kept as a
-// Tailwind utility for other surfaces that still want it (error pages,
-// gallery cards, …) — this bar just stopped using it.
-const CAPSULE = "flex items-center gap-1.5 rounded-[14px] border border-line px-2.5 py-1.5 sm:gap-2.5 sm:px-3.5 sm:py-2 [background:var(--bg)]";
 
 // The one bar on top of every view: identity capsule (left), the nav
 // pill group (centre, desktop only), and a status capsule + the shared
@@ -91,7 +85,7 @@ export function ChromeBar() {
         href="/"
         onClick={() => playClick("honk")}
         aria-label="Home"
-        className="flex shrink-0 items-center active:scale-90"
+        className={`flex shrink-0 items-center active:scale-90 ${s.logoLink}`}
         style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1)" }}
       >
         <Image
@@ -101,42 +95,35 @@ export function ChromeBar() {
           height={44}
           unoptimized
           priority
-          className="h-9 w-9 rounded-full sm:h-11 sm:w-11"
+          className={s.logo}
         />
       </Link>
   );
 
-  // Right — status (open to work + clock) and the shared PrefsPill
-  // controls (theme/mute/lang — same component case-nav uses). Font
-  // size cascades from the wrapper (not set per-span) so the
-  // aurora-only statusPill override below still reaches it.
+  // Right — ONE pill: status (open to work + clock), a divider, then the
+  // shared PrefsPill controls (theme/mute/lang — same component case-nav
+  // uses, rendered inline as 34px round buttons). Font size cascades
+  // from the pill so the aurora-only override still reaches it.
   const status = (
-    <div className="flex items-center gap-1.5 sm:gap-2">
-      <div className={`${CAPSULE} ${s.statusPill}`}>
-        <span className="animate-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-        <span className="hidden font-mono whitespace-nowrap text-accent sm:inline">
-          {t.chrome.openToWork}
-        </span>
-        <span className="font-mono whitespace-nowrap text-muted tabular-nums">
-          {mounted ? clock : "--:--"}
-        </span>
-      </div>
-      <PrefsPill />
+    <div className={s.statusPill}>
+      <span className="animate-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+      <span className="hidden text-accent sm:inline">{t.chrome.openToWork}</span>
+      <span className="text-muted tabular-nums">{mounted ? clock : "--:--"}</span>
+      <span className={s.divider} aria-hidden="true" />
+      <PrefsPill className={s.prefs} buttonClassName={s.ib} />
     </div>
   );
 
   return (
-    <div
-      id="site-chrome-bar"
-      className={`relative z-[5] ${hiddenOnMobile ? "hidden md:flex" : "flex"} shrink-0 flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3 md:px-[26px] md:py-4`}
-    >
+    <div id="site-chrome-bar" className={`relative z-[5] shrink-0 ${s.bar} ${hiddenOnMobile ? s.hideMobile : ""}`}>
       {logo}
 
       {/* Centre — nav pills (desktop; mobile uses MobileNavBubbles).
-          Dropped entirely on a project's own page — reduced chrome. */}
+          Dropped entirely on a project's own page — reduced chrome. An
+          empty cell keeps the grid's centre column when it's hidden. */}
       <nav
         aria-label="Primary"
-        className={`${reduced ? "hidden" : "hidden md:flex"} ${s.navCard} items-center border border-line-soft [background:var(--bg)]`}
+        className={`${reduced ? "hidden" : "hidden md:flex"} ${s.navCard} items-center`}
       >
         {NAV_ITEMS.map((item) => {
           const active =
@@ -149,36 +136,24 @@ export function ChromeBar() {
               href={item.href}
               onClick={() => playClick("nav")}
               aria-current={active ? "page" : undefined}
-              className={`relative flex items-center justify-center rounded-[10px] transition-[color,font-variation-settings] duration-200 ${s.pill}`}
-              style={{
-                color: active ? "var(--bg)" : "var(--dim)",
-                fontVariationSettings: active
-                  ? "'wdth' 118, 'wght' 750"
-                  : "'wdth' 88, 'wght' 500",
-              }}
+              className={`relative flex items-center justify-center transition-colors duration-200 ${s.pill} ${active ? s.pillActive : ""}`}
+              style={{ color: active ? "var(--accink)" : "var(--dim)" }}
               onMouseEnter={(e) => {
-                if (active) return;
-                e.currentTarget.style.color = "var(--accent)";
-                e.currentTarget.style.fontVariationSettings = "'wdth' 118, 'wght' 750";
+                if (!active) e.currentTarget.style.color = "var(--accent)";
               }}
               onMouseLeave={(e) => {
-                if (active) return;
-                e.currentTarget.style.color = "var(--dim)";
-                e.currentTarget.style.fontVariationSettings = "'wdth' 88, 'wght' 500";
+                if (!active) e.currentTarget.style.color = "var(--dim)";
               }}
             >
-              {/* The pill itself — travels between items via a shared
-                  layoutId instead of just appearing on the new one.
-                  No negative z-index: the Link has `relative` but no
-                  z-index of its own, so it doesn't form a stacking
-                  context — a negative value on this span would escape
-                  it entirely and land behind unrelated page content.
-                  Plain DOM order + a positive z-index on the label
-                  keeps the pill reliably behind the text instead. */}
+              {/* The filled pill travels between items via a shared
+                  layoutId. No negative z-index: the Link has no z-index
+                  of its own, so a negative one would escape it and land
+                  behind unrelated content — DOM order plus z-10 on the
+                  label keeps the fill behind the text instead. */}
               {active && (
                 <motion.span
                   layoutId="nav-active-pill"
-                  className="absolute inset-0 rounded-[10px] bg-accent"
+                  className={`absolute inset-0 ${s.pillFill}`}
                   transition={{ type: "spring", stiffness: 520, damping: 38 }}
                 />
               )}
