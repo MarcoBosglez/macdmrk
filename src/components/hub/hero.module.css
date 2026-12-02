@@ -73,3 +73,12 @@
     inset: 0;
   }
 }
+
+/* Short desktop windows: tighten the vertical spacing so the hub still
+   fits without scrolling. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .page {
+    gap: var(--gap-row);
+    padding-top: 0;
+  }
+}

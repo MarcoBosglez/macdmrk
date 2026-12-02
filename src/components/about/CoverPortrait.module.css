@@ -24,6 +24,14 @@
   }
 }
 
+/* Desktop: shrink with the window height so the About page fits on
+   one screen (the buttons and note sit under it). */
+@media (min-width: 761px) {
+  .card {
+    height: clamp(340px, calc(100dvh - 300px), 560px);
+  }
+}
+
 .front,
 .back {
   position: absolute;

@@ -271,3 +271,24 @@
     animation: none !important;
   }
 }
+
+/* Desktop: the receipt scales down on shorter windows so the About
+   page fits without scrolling. zoom (not transform) so the layout
+   space shrinks with it. */
+@media (min-width: 768px) and (max-height: 920px) {
+  .card {
+    zoom: 0.92;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 840px) {
+  .card {
+    zoom: 0.82;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 760px) {
+  .card {
+    zoom: 0.76;
+  }
+}
