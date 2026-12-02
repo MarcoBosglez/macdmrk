@@ -61,7 +61,7 @@ function ElsewhereRow({
       onClick={() => playClick("nav")}
       onMouseEnter={() => setOn(true)}
       onMouseLeave={() => setOn(false)}
-      className="flex items-center gap-3 rounded-[14px] border border-line bg-glass-soft px-3.5 py-3"
+      className="flex items-center gap-3 rounded-[14px] border border-line px-3.5 py-3 [background:var(--bg)]"
       style={{
         background: on ? "var(--wash)" : undefined,
         borderColor: on ? "var(--line-hot)" : "var(--line)",
@@ -89,7 +89,7 @@ export function ContactView() {
     <ViewPane>
       <div className="grid w-full max-w-[1000px] items-stretch gap-3.5 md:grid-cols-2">
         {/* Left — intro + mailto button + meta row */}
-        <div className="flex flex-col gap-4 rounded-[22px] border border-line bg-glass p-6 [backdrop-filter:blur(22px)_saturate(1.3)] [box-shadow:var(--shadow)]">
+        <div className="flex flex-col gap-4 rounded-[22px] border border-line p-6 [background:var(--bg)] [box-shadow:var(--shadow)]">
           <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-accent">
             {t.contact.eyebrow}
           </span>
@@ -129,7 +129,7 @@ export function ContactView() {
         </div>
 
         {/* Right — elsewhere: every other way to reach him */}
-        <div className="flex flex-col gap-2 rounded-[22px] border border-line bg-glass p-4 [backdrop-filter:blur(22px)_saturate(1.3)] [box-shadow:var(--shadow)]">
+        <div className="flex flex-col gap-2 rounded-[22px] border border-line p-4 [background:var(--bg)] [box-shadow:var(--shadow)]">
           <span className="px-0.5 font-mono text-[10px] tracking-[0.14em] uppercase text-muted">
             {t.contact.elsewhereLabel}
           </span>

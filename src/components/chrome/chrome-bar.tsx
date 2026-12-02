@@ -5,28 +5,38 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Volume2, VolumeX, Sun, Moon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSound } from "@/components/providers/sound-provider";
 import { useLocale } from "@/components/providers/locale-provider";
-import { useSwitchEye } from "@/components/hub/switch-eye";
-import { IconTooltip } from "@/components/chrome/icon-tooltip";
 import { NAV_ITEMS, isMinimalChromePage } from "@/lib/data/nav";
+import { PrefsPill } from "@/components/case-nav/PrefsPill";
 import s from "./chrome-bar.module.css";
 
-// How long the logo's "open mouth" honk pose (public/logo-open.svg)
-// stays up after a click before swapping back to the resting mark.
-const HONK_POSE_MS = 480;
+// The per-theme logo badges (public/macdmrklogo (1/2/3).png, renamed).
+// No dedicated aurora asset yet, so it falls back to the dark one — the
+// same green reads fine on aurora's navy background; swap this in once
+// a fourth variant exists. Also used to drive the favicon (see the
+// effect below), so the tab icon matches whichever theme is active.
+const LOGO_BY_THEME: Record<string, string> = {
+  dark: "/logo-dark.png",
+  mint: "/logo-mint.png",
+  aurora: "/logo-dark.png",
+  electric: "/logo-electric.png",
+};
 
-const CAPSULE =
-  "flex items-center gap-1.5 rounded-[14px] border border-line bg-glass px-2.5 py-1.5 [backdrop-filter:blur(16px)_saturate(1.3)] sm:gap-2.5 sm:px-3.5 sm:py-2";
+// Flat (not glass/blurred) — the case-nav aesthetic (src/components/
+// case-nav) is the site's default chrome look going forward: a plain
+// themed fill plus a border, no backdrop blur. "glass" is kept as a
+// Tailwind utility for other surfaces that still want it (error pages,
+// gallery cards, …) — this bar just stopped using it.
+const CAPSULE = "flex items-center gap-1.5 rounded-[14px] border border-line px-2.5 py-1.5 sm:gap-2.5 sm:px-3.5 sm:py-2 [background:var(--bg)]";
 
 // The one bar on top of every view: identity capsule (left), the nav
-// pill group (centre, desktop only), and a status/controls capsule
-// (right — clock, theme, mute, language). A project's own page
-// (/work/<slug>) has no bar at all here — src/components/case-nav owns
-// its whole nav (rail/tab/sidebar + its own prefs pill) directly on
-// that page instead, replacing what used to be portalled in here.
+// pill group (centre, desktop only), and a status capsule + the shared
+// PrefsPill controls (right — clock, theme, mute, language). A
+// project's own page (/work/<slug>) has no bar at all here —
+// src/components/case-nav owns its whole nav (rail/tab/sidebar + its
+// own PrefsPill) directly on that page instead.
 export function ChromeBar() {
   const pathname = usePathname();
   const reduced = isMinimalChromePage(pathname);
@@ -35,13 +45,13 @@ export function ChromeBar() {
   // whole bar is dropped below md; desktop keeps it as-is.
   const hiddenOnMobile = pathname === "/lift";
   const projectPage = /^\/work\/[^/]+$/.test(pathname);
-  const { muted, toggleMute, playClick } = useSound();
-  const { locale, setLocale, t } = useLocale();
-  const { resolvedTheme, setTheme } = useTheme();
-  const { reset: resetEyes } = useSwitchEye();
+  const { playClick } = useSound();
+  const { t } = useLocale();
+  const { resolvedTheme } = useTheme();
 
-  // Theme / clock both depend on client-only state, so render neutral
-  // until mounted to avoid a hydration mismatch.
+  // Clock and the theme-driven logo/favicon both depend on client-only
+  // state, so render neutral until mounted to avoid a hydration
+  // mismatch.
   const [mounted, setMounted] = useState(false);
   const [clock, setClock] = useState("");
   useEffect(() => {
@@ -55,68 +65,53 @@ export function ChromeBar() {
     return () => clearInterval(id);
   }, []);
 
-  // One-shot flash-ring behind the language toggle on each click — keyed
-  // so remounting it replays the animation instead of looping.
-  const [langPulse, setLangPulse] = useState(0);
+  const theme = mounted ? resolvedTheme ?? "dark" : "dark";
+  const logoSrc = LOGO_BY_THEME[theme] ?? LOGO_BY_THEME.dark;
 
-  // Logo honk easter egg — swap to the open-mouth pose, hold, swap back.
-  const [mouthOpen, setMouthOpen] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-  }, []);
-
-  function handleLogoClick() {
-    playClick("honk");
-    setMouthOpen(true);
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setMouthOpen(false), HONK_POSE_MS);
-  }
-
-  // Light/dark toggle. Dark is the only "dark" state; everything else
-  // (including mint, reached via the eyes) reads as "light" here and
-  // flips back to electric → dark. Always wins over the eyes — forcing
-  // a theme this way un-lights both of them so the two controls don't
-  // fight each other.
-  const isLight = mounted && resolvedTheme === "electric";
-  function handleThemeToggle() {
-    const next = isLight ? "dark" : "electric";
-    playClick(next === "electric" ? "themeLight" : "themeDark");
-    resetEyes();
-    setTheme(next);
-  }
+  // Keeps the browser tab icon in sync with the in-app theme — a plain
+  // <link rel="icon"> in metadata can't react to a client-side toggle
+  // like this one (it's not tied to the OS/media-query light-dark
+  // switch), so it's updated by hand here instead.
+  useEffect(() => {
+    let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.href = logoSrc;
+  }, [logoSrc]);
 
   if (projectPage) return null;
 
-  // Left — identity. Simple squash on press.
+  // Left — identity. Simple squash on press; honk still plays its
+  // sound, it just doesn't have an open-mouth pose for this mark.
   const logo = (
       <Link
         href="/"
-        onClick={handleLogoClick}
+        onClick={() => playClick("honk")}
         aria-label="Home"
-        className={`${CAPSULE} ${s.logo} active:scale-90`}
+        className="flex shrink-0 items-center active:scale-90"
         style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1)" }}
       >
         <Image
-          src={mouthOpen ? "/logo-open.svg" : "/logo.svg"}
+          src={logoSrc}
           alt=""
-          width={26}
-          height={26}
+          width={44}
+          height={44}
           unoptimized
           priority
-          className="h-5 w-5 sm:h-[26px] sm:w-[26px]"
+          className="h-9 w-9 rounded-full sm:h-11 sm:w-11"
         />
-        <span className={`${s.logoText} font-mono tracking-[0.02em] whitespace-nowrap text-ink`}>
-          ~\marco.
-          <span className="animate-blink text-accent">▌</span>
-        </span>
       </Link>
   );
 
-  // Right — status + controls. Font size cascades from the wrapper
-  // (not set per-span) so the aurora-only statusPill override below
-  // still reaches it.
+  // Right — status (open to work + clock) and the shared PrefsPill
+  // controls (theme/mute/lang — same component case-nav uses). Font
+  // size cascades from the wrapper (not set per-span) so the
+  // aurora-only statusPill override below still reaches it.
   const status = (
+    <div className="flex items-center gap-1.5 sm:gap-2">
       <div className={`${CAPSULE} ${s.statusPill}`}>
         <span className="animate-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
         <span className="hidden font-mono whitespace-nowrap text-accent sm:inline">
@@ -125,70 +120,9 @@ export function ChromeBar() {
         <span className="font-mono whitespace-nowrap text-muted tabular-nums">
           {mounted ? clock : "--:--"}
         </span>
-
-        <IconTooltip label={isLight ? "Switch to dark theme" : "Switch to light theme"}>
-          <button
-            onClick={handleThemeToggle}
-            aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
-            className="flex h-5 rounded-[20px] px-1.5 sm:h-6 sm:px-2 items-center justify-center border border-line text-muted hover:text-accent active:scale-90"
-            style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1), color .2s ease" }}
-          >
-            <span className="relative flex h-3.5 w-3.5 items-center justify-center">
-              <Moon
-                className="absolute h-3.5 w-3.5 transition-opacity duration-200"
-                style={{ opacity: isLight ? 0 : 1 }}
-              />
-              <Sun
-                className="absolute h-3.5 w-3.5 transition-opacity duration-200"
-                style={{ opacity: isLight ? 1 : 0 }}
-              />
-            </span>
-          </button>
-        </IconTooltip>
-
-        <IconTooltip label={muted ? "Unmute" : "Mute"}>
-          <button
-            onClick={() => {
-              playClick(muted ? "unmute" : "mute");
-              toggleMute();
-            }}
-            aria-label={muted ? "Unmute" : "Mute"}
-            className="flex h-5 rounded-[20px] px-1.5 sm:h-6 sm:px-2 items-center justify-center border border-line text-muted hover:text-accent active:scale-90"
-            style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1), color .2s ease" }}
-          >
-            <span className="relative flex h-3.5 w-3.5 items-center justify-center">
-              <Volume2
-                className="absolute h-3.5 w-3.5 transition-opacity duration-200"
-                style={{ opacity: muted ? 0 : 1 }}
-              />
-              <VolumeX
-                className="absolute h-3.5 w-3.5 transition-opacity duration-200"
-                style={{ opacity: muted ? 1 : 0 }}
-              />
-            </span>
-          </button>
-        </IconTooltip>
-
-        <button
-          onClick={() => {
-            playClick("toggle");
-            setLocale(locale === "en" ? "es" : "en");
-            setLangPulse((k) => k + 1);
-          }}
-          aria-label={`Switch language to ${locale === "en" ? "Español" : "English"}`}
-          className={`relative isolate flex items-center justify-center overflow-hidden rounded-[20px] border border-line font-mono text-[11px] font-bold text-ink hover:scale-110 hover:text-accent active:scale-90 ${s.lang}`}
-          style={{ transition: "transform .2s cubic-bezier(.34,1.56,.64,1), color .2s ease" }}
-        >
-          {langPulse > 0 ? (
-            <span
-              key={langPulse}
-              aria-hidden="true"
-              className="animate-flash-pulse absolute inset-0 -z-10 rounded-[inherit] bg-accent opacity-0"
-            />
-          ) : null}
-          {locale === "en" ? "ES" : "EN"}
-        </button>
       </div>
+      <PrefsPill />
+    </div>
   );
 
   return (
@@ -202,7 +136,7 @@ export function ChromeBar() {
           Dropped entirely on a project's own page — reduced chrome. */}
       <nav
         aria-label="Primary"
-        className={`${reduced ? "hidden" : "hidden md:flex"} ${s.navCard} items-center border border-line-soft bg-glass-soft [backdrop-filter:blur(16px)]`}
+        className={`${reduced ? "hidden" : "hidden md:flex"} ${s.navCard} items-center border border-line-soft [background:var(--bg)]`}
       >
         {NAV_ITEMS.map((item) => {
           const active =

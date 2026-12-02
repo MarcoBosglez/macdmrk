@@ -56,7 +56,9 @@ export const metadata: Metadata = {
   title: "Marco Bosquez",
   description: "Marco Bosquez — software developer & digital artist.",
   icons: {
-    icon: "/logo.svg",
+    // Per-theme favicon swap (see chrome-bar.tsx) overrides this at
+    // runtime — this is just the SSR default, matching defaultTheme.
+    icon: "/logo-dark.png",
   },
 };
 

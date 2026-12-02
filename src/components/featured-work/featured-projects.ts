@@ -5,16 +5,17 @@
 // automatically, in sync with the ★ Featured row on /work.
 
 import { PROJECTS } from "@/lib/data/projects";
+import type { Localized } from "@/lib/i18n/dictionaries";
 
 export type FeaturedCategory = "personal" | "academic" | "professional";
 
 export interface FeaturedProject {
   slug: string;
-  name: string;
+  name: Localized;
   category: FeaturedCategory;
   year: string;
   /** One or two sentences — shown in full, no line clamp. */
-  description: string;
+  description: Localized;
   /** Where the (fully clickable) card links to. */
   href: string;
   /** Path under /public. Omit to show a placeholder box. */
@@ -25,10 +26,10 @@ export const featuredProjects: FeaturedProject[] = PROJECTS.filter((p) => p.feat
   .slice(0, 3)
   .map((p) => ({
     slug: p.slug,
-    name: p.title.en,
+    name: p.title,
     category: p.category,
     year: p.years,
-    description: p.pitch?.en ?? "",
+    description: { en: p.pitch?.en ?? "", es: p.pitch?.es || p.pitch?.en || "" },
     href: `/work/${p.slug}`,
     image: p.heroImage ? { src: p.heroImage, alt: p.title.en } : undefined,
   }));

@@ -3,11 +3,6 @@
   border-radius: 14px;
 }
 
-.logoText {
-  font-size: 14px;
-  font-weight: 700;
-}
-
 .navCard {
   padding: 4px;
   border-radius: 16px;
@@ -24,13 +19,6 @@
 
 .statusPill {
   font-size: 11px;
-}
-
-.lang {
-  width: 32px;
-  height: 32px;
-  min-height: 0;
-  padding: 0;
 }
 
 :global([data-theme="aurora"]) .statusPill {

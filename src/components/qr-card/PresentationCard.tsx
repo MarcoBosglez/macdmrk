@@ -118,7 +118,7 @@ export function PresentationCard() {
           <div ref={frontRef} className={`${s.card} ${s.front} ${s.face}`}>
             <div className={s.frontLeft}>
               <span className={s.kicker}>
-                <span>(01) {t.hub.eyebrow}</span>
+                <span>(01)</span>
                 <SwitchEyeMusicControl />
               </span>
               <div className={s.nameWrap}>
@@ -137,7 +137,7 @@ export function PresentationCard() {
           </div>
 
           <div ref={backRef} className={`${s.card} ${s.back} ${s.face}`}>
-            <span className={s.sm}>(02) in one breath</span>
+            <span className={s.sm}>(02)</span>
             <span className={s.intro}>{t.hub.bio}</span>
           </div>
         </div>
