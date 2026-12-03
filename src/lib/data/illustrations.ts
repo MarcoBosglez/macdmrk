@@ -46,8 +46,11 @@ const MEDIUMS: Record<string, string> = {
   tomato: "painting",
   "angel-born-in-hell": "concept",
   middlefinger: "portrait",
-  "roses": "concept",
   soldier: "portrait",
+  blueguy: "painting",
+  "fall-thoughts": "concept",
+  "gyaru-hat": "portrait",
+  hair: "portrait",
 };
 
 // Optional per-piece details for the viewer. Empty until filled in; a
