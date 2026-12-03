@@ -50,9 +50,7 @@ export function ReceiptExperience() {
         <header className={s.paperHeader}>
           <div className={s.brand}>MARCO BOSQUEZ</div>
           <div className={s.tagline}>{t.about.receipt.tagline}</div>
-          <div className={s.orderLine}>
-            {t.about.receipt.orderPrefix} · {monthYear} · {t.about.receipt.cashier}: pingu
-          </div>
+
         </header>
 
         <div className={s.divider} aria-hidden="true" />

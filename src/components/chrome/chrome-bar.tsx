@@ -13,14 +13,11 @@ import { PrefsPill } from "@/components/case-nav/PrefsPill";
 import s from "./chrome-bar.module.css";
 
 // The per-theme logo badges (public/macdmrklogo (1/2/3).png, renamed).
-// No dedicated aurora asset yet, so it falls back to the dark one — the
-// same green reads fine on aurora's navy background; swap this in once
-// a fourth variant exists. Also used to drive the favicon (see the
+// Also used to drive the favicon (see the
 // effect below), so the tab icon matches whichever theme is active.
 const LOGO_BY_THEME: Record<string, string> = {
   dark: "/logo-dark.png",
   mint: "/logo-mint.png",
-  aurora: "/logo-dark.png",
   electric: "/logo-electric.png",
 };
 
@@ -102,8 +99,7 @@ export function ChromeBar() {
 
   // Right — ONE pill: status (open to work + clock), a divider, then the
   // shared PrefsPill controls (theme/mute/lang — same component case-nav
-  // uses, rendered inline as 34px round buttons). Font size cascades
-  // from the pill so the aurora-only override still reaches it.
+  // uses, rendered inline as 34px round buttons).
   const status = (
     <div className={s.statusPill}>
       <span className="animate-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />

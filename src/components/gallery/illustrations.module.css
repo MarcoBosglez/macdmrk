@@ -1,0 +1,410 @@
+/* /gallery: a left filter menu and a shape-aware grid of square cells.
+   Tile spans come from gallery-layout.ts as custom properties (--c3/--r3
+   for 3 columns, --c2/--r2 for 2), so the CSS only picks the set that
+   matches the current width. */
+
+.page {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+  width: 100%;
+  max-width: 1240px;
+  padding: 8px 0 28px;
+}
+
+/* ─── menu ─────────────────────────────────────────────────────────── */
+
+.menu {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.count {
+  margin: 10px 0 0;
+  font: 12px var(--font-label);
+  color: var(--ink2);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink2);
+  font: 13.5px var(--font-label);
+  text-align: left;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.filter:hover {
+  color: var(--ink);
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--acc);
+  color: var(--accink);
+  font-weight: 700;
+}
+
+.filter:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.filterCount {
+  opacity: 0.6;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.link {
+  font: 13.5px var(--font-label);
+  color: var(--ink2);
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+/* ─── grid ─────────────────────────────────────────────────────────── */
+
+/* The wrapper is the size container, so a row can be exactly one
+   column wide (100cqi = the gallery's width) and every cell stays
+   square at any width. */
+.galleryWrap {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.grid {
+  --cols: 3;
+  --gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  grid-auto-flow: row dense;
+  gap: var(--gap);
+}
+
+.tile {
+  position: relative;
+  display: block;
+  grid-column: span var(--c3);
+  grid-row: span var(--r3);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--card);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.tile:hover .img {
+  transform: scale(1.025);
+}
+
+/* Optional captions (off by default): a strip under the image inside
+   the cell. */
+.captioned {
+  display: flex;
+  flex-direction: column;
+}
+
+.captioned .frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px 2px;
+  font: 12px var(--font-label);
+  color: var(--ink2);
+  text-align: left;
+}
+
+.caption span:first-child {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── smaller screens ──────────────────────────────────────────────── */
+
+@media (max-width: 899px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .menu {
+    position: static;
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .count {
+    margin: 0;
+  }
+
+  .section {
+    margin-top: 14px;
+  }
+
+  .sectionLabel {
+    display: none;
+  }
+
+  .filters {
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex: none;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    font-size: 12px;
+  }
+
+  .filter[aria-pressed="true"] {
+    border-color: var(--acc);
+  }
+
+  .links {
+    flex-direction: row;
+    gap: 18px;
+    padding: 0 2px;
+  }
+
+  .grid {
+    --cols: 2;
+  }
+
+  .tile {
+    grid-column: span var(--c2);
+    grid-row: span var(--r2);
+  }
+}
+
+/* One column: no shapes to fit, so each piece keeps its own ratio and
+   nothing is cropped. */
+@media (max-width: 559px) {
+  .grid {
+    --cols: 1;
+    grid-auto-rows: auto;
+  }
+
+  .tile {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: var(--ar);
+  }
+}
+
+/* ─── viewer ───────────────────────────────────────────────────────── */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  padding: 28px;
+  background: var(--bg);
+  animation: viewerIn 0.2s ease;
+}
+
+@keyframes viewerIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sideTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.counter {
+  font: 13px var(--font-label);
+  color: var(--ink2);
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.round:hover {
+  border-color: var(--acc);
+}
+
+.round:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.viewerTitle {
+  margin: 28px 0 0;
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0 0;
+  font: 13px var(--font-label);
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fact dt {
+  color: var(--ink2);
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.navRow {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+@media (max-width: 899px) {
+  .viewer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .viewerTitle {
+    margin-top: 12px;
+    font-size: 24px;
+  }
+
+  .facts {
+    margin-top: 10px;
+  }
+
+  .navRow {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img,
+  .tile:hover .img {
+    transition: none;
+    transform: none;
+  }
+
+  .viewer {
+    animation: none;
+  }
+}

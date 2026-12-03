@@ -145,7 +145,6 @@ export function PinguChatWindow({ chat, className = "" }: { chat: PinguChatState
 
   return (
     <div className={`${s.window} ${className}`}>
-      <div className={s.sunrise} aria-hidden="true" />
       <div className={s.header}>
         <span>ask_marco.sh</span>
         <span className={s.online}>● pingu is online</span>

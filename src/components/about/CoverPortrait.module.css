@@ -12,10 +12,14 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  width: 100%;
   height: 560px;
-  border-radius: 22px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  border-radius: var(--radius-card);
+  /* Same per-theme fill, ink and outline as the hub's main card (the
+     wrapper in CoverPortrait.tsx provides these variables). */
+  background: var(--cbg);
+  color: var(--cfg);
+  box-shadow: var(--csh);
 }
 
 @media (max-width: 760px) {
@@ -75,11 +79,11 @@
 
 .nameLine1 {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--acc);
+  -webkit-text-stroke: 1.5px var(--nc);
 }
 
 .nameLine2 {
-  color: var(--acc);
+  color: var(--nc);
 }
 
 .photoWrap,
@@ -103,10 +107,10 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  border-radius: 14px;
-  border: 1px dashed var(--line);
-  background: color-mix(in srgb, var(--bg) 40%, transparent);
-  color: var(--ink2);
+  border-radius: var(--radius-inner);
+  border: 1px dashed var(--tb);
+  background: transparent;
+  color: var(--ck);
   font-family: var(--font-jetbrains-mono, monospace);
   font-size: 11px;
   line-height: 1.5;
@@ -123,13 +127,13 @@
 .hint {
   display: inline-flex;
   white-space: nowrap;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--shbg);
   padding: 6px 12px;
   font-family: var(--font-jetbrains-mono, monospace);
   font-size: 11px;
   letter-spacing: 0.04em;
-  color: var(--ink2);
+  color: var(--shi);
 }
 
 /* ── back face: the actual about info ──────────────────────── */
@@ -148,16 +152,16 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--ck);
 }
 
 .backGreeting {
   margin: 0;
-  font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
+  font-family: var(--font-title);
   font-size: clamp(22px, 3vw, 28px);
   font-weight: 800;
   line-height: 1.15;
-  color: var(--ink);
+  color: var(--nc);
 }
 
 .backMeta {
@@ -168,13 +172,14 @@
 
 .backMetaTag {
   white-space: nowrap;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border: 1px solid var(--tb);
+  border-radius: var(--radius-pill);
+  background: var(--tbg);
   padding: 4px 10px;
   font-family: var(--font-jetbrains-mono, monospace);
   font-size: 10.5px;
   letter-spacing: 0.04em;
-  color: var(--ink2);
+  color: var(--tc);
 }
 
 .backLead {
@@ -182,11 +187,12 @@
   font-family: var(--font-jetbrains-mono, monospace);
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ink2);
+  color: var(--ck);
 }
 
 .backAccent {
-  color: var(--acc);
+  color: var(--cfg);
+  font-weight: 700;
 }
 
 .backSection {
@@ -194,7 +200,7 @@
   flex-direction: column;
   gap: 6px;
   padding-top: 10px;
-  border-top: 1px dashed var(--line);
+  border-top: 1px dashed color-mix(in srgb, var(--cfg) 30%, transparent);
 }
 
 .backLabel {
@@ -202,21 +208,21 @@
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink2);
+  color: var(--ck);
 }
 
 .backInterests {
   margin: 0;
   font-family: var(--font-jetbrains-mono, monospace);
   font-size: 12.5px;
-  color: var(--ink2);
+  color: var(--ck);
 }
 
 .backQuirk {
   margin: 0;
   font-family: var(--font-jetbrains-mono, monospace);
   font-size: 12px;
-  color: var(--acc);
+  color: var(--cfg);
 }
 
 .backLinks {
@@ -231,17 +237,18 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  color: var(--ink2);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--sb);
+  background: var(--sbg);
+  color: var(--si);
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
 .backLinkBtn:hover,
 .backLinkBtn:focus-visible {
-  border-color: var(--acc);
-  background: var(--card);
-  color: var(--acc);
+  border-color: var(--shbg);
+  background: var(--shbg);
+  color: var(--shi);
   outline: none;
 }
 

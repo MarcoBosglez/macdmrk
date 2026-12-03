@@ -105,12 +105,6 @@
   outline-offset: 1px;
 }
 
-:global([data-theme="aurora"]) .statusPill {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-}
-
 /* Explicit grid columns, so the status pill stays on the right even
    when the nav (centre) is hidden below md and takes no cell. */
 .logoLink {

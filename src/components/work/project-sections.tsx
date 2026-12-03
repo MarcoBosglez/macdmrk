@@ -307,8 +307,7 @@ function Block({
         <figure className="flex flex-col gap-1.5">
           {/* A code block reads as its own little terminal, so it uses
               the --tbg/--tfg pair (same surface as ask_marco.sh) rather
-              than --card/--ink — those two pairs can diverge (aurora
-              flips --tbg to a light panel), so mixing them risks
+              than --card/--ink — those two pairs can diverge, so mixing them risks
               low-contrast text, same bug class pingu-chat's bubbles hit. */}
           <div className="overflow-hidden rounded-[12px] border" style={{ borderColor: BORDER, background: "var(--tbg)" }}>
             {block.file ? (

@@ -33,7 +33,7 @@
 
 /* The log gets its own surface (var(--tbg)/var(--tfg)) rather than the
    card's — the mockup's terminal screen, distinct from the frame around
-   it (most visible in aurora, where it flips to a light panel). Colors
+   it. Colors
    inside it come from --tfg/--tp, the accent paired with --tbg: the
    card's --acc can match --tbg (electric: both near-black). */
 .log {
@@ -183,32 +183,4 @@
 
 .chipScroll::-webkit-scrollbar {
   display: none;
-}
-
-/* Aurora: a sunrise strip across the top of the terminal, echoing the
-   standalone reference's "dome" header above the chat screen. */
-.sunrise {
-  display: none;
-}
-
-:global([data-theme="aurora"]) .sunrise {
-  display: block;
-  position: relative;
-  flex-shrink: 0;
-  height: 48px;
-  overflow: hidden;
-  background: repeating-conic-gradient(from 180deg at 50% 100%, rgba(255, 255, 255, 0.07) 0 0.4deg, transparent 0.4deg 12deg);
-}
-
-:global([data-theme="aurora"]) .sunrise::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -150px;
-  width: 260px;
-  height: 180px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 60%, #ffb36b 0%, #ff7a4c 18%, #b05cff 42%, #3b4bff 62%, transparent 75%);
-  filter: blur(4px);
 }

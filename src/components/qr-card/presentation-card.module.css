@@ -4,7 +4,7 @@
    CARD + SOCIALS ALWAYS THERE" / "K · ON A PHONE" / "K + L IN EVERY
    THEME" sections. The .scope element below carries one theme's whole
    set of card/text/back/socials variables (copied verbatim from that
-   file's .tc-dark/.tc-mint/.tc-aurora/.tc-electric blocks); the card,
+   file's .tc-dark/.tc-mint/.tc-electric blocks); the card,
    its back face, and the socials row all just read from it. */
 
 .scope {
@@ -317,7 +317,7 @@
 }
 
 /* ─── Theme variable blocks — copied 1:1 from the reference's
-   .tc-dark / .tc-mint / .tc-aurora / .tc-electric. One extra token,
+   .tc-dark / .tc-mint / .tc-electric. One extra token,
    --bk, is added beyond the reference: the back face's small labels
    ((02) in one breath / status / local time / reply) need their own
    color per theme — the reference expresses this as per-theme
@@ -396,40 +396,6 @@
   --ssh: 3px 3px 0 #141414;
   --shbg: #141414;
   --shi: #9afb98;
-}
-
-:global([data-theme="aurora"]) :is(.scope, .socBar) {
-  --cbg:
-    radial-gradient(circle at 18% 120%, #ffb36b 0%, #ff7a4c 14%, rgba(176, 92, 255, 0.75) 34%, transparent 58%),
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
-    #0d0e2e;
-  --cfg: #e8e9ff;
-  --csh: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 26px 60px rgba(0, 0, 0, 0.55);
-  --ck: #c9cbf2;
-  --bk: #6b6e99;
-  --nf: "Inter Tight", sans-serif;
-  --nw: 800;
-  --nls: -0.05em;
-  --nc: #ffffff;
-  --rf: "Inter Tight", sans-serif;
-  --tb: rgba(255, 255, 255, 0.28);
-  --tc: #e8e9ff;
-  --tbg: rgba(255, 255, 255, 0.06);
-  --ts: #ffffff;
-  --tsf: #0a0b26;
-  --qsh: none;
-  --lid: #0d0e2e;
-  --bbg: #f4f4f8;
-  --bfg: #12132b;
-  --iw: 600;
-  --sb: rgba(255, 255, 255, 0.14);
-  --sbg: rgba(255, 255, 255, 0.04);
-  --si: #ff8a4c;
-  --sm: #c9cbf2;
-  --ssh: none;
-  --shbg: #ffffff;
-  --shi: #0a0b26;
 }
 
 :global([data-theme="electric"]) :is(.scope, .socBar) {

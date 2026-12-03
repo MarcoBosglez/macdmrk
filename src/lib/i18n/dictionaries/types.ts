@@ -117,11 +117,21 @@ export type Dictionary = {
     allProjectsCount: string;
   };
   gallery: {
-    eyebrow: string;
-    countJoiner: string;
+    title: string;
+    // "{n}" is replaced with the number of pieces.
+    piecesCount: string;
     filterAll: string;
-    dragHint: string;
-    note: string;
+    typeLabel: string;
+    moreLabel: string;
+    yearLabel: string;
+    mediumLabel: string;
+    instagram: string;
+    commissions: string;
+    // Filter/category names, keyed by the category id in the data.
+    categories: Record<string, string>;
+    close: string;
+    prev: string;
+    next: string;
   };
   about: {
     eyebrow: string;
@@ -140,8 +150,6 @@ export type Dictionary = {
     note: string;
     receipt: {
       tagline: string;
-      cashier: string;
-      orderPrefix: string;
       itemCol: string;
       datesCol: string;
       workLabel: string;

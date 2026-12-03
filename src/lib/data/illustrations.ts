@@ -4,13 +4,23 @@ import { imageSize } from "image-size";
 
 export type Illustration = {
   slug: string;
+  // Display name, from TITLES or else the file name ("long_haired.png"
+  // becomes "Long haired").
+  title: string;
   caption: string;
   hue: number;
   width: number;
   height: number;
   image?: string;
   description?: string;
+  // The category used by the gallery filter (portrait, painting, ...).
   medium: string;
+  // Tool/medium line in the viewer, "digital" unless TOOLS says otherwise.
+  tool: string;
+  year?: string;
+  // object-position for the gallery tile's crop, when the subject isn't
+  // centred (a face near the top, for instance).
+  focus?: string;
 };
 
 // The gallery scans public/illustrations at build time — drop an image
@@ -28,6 +38,7 @@ const MEDIUMS: Record<string, string> = {
   "long-haired": "portrait",
   portrait: "portrait",
   him: "oc",
+  "him-2": "oc",
   hole: "concept",
   "july-practice": "painting",
   magic: "concept",
@@ -38,6 +49,26 @@ const MEDIUMS: Record<string, string> = {
   "roses": "concept",
   soldier: "portrait",
 };
+
+// Optional per-piece details for the viewer. Empty until filled in; a
+// missing year simply isn't shown.
+const TITLES: Record<string, string> = {};
+const YEARS: Record<string, string> = {};
+const TOOLS: Record<string, string> = {};
+
+// Where the tile crop should anchor, for pieces whose subject sits off
+// centre. The viewer always shows the whole image.
+const FOCUS: Record<string, string> = {
+  him: "50% 15%",
+  grace: "50% 20%",
+};
+
+function titleFromSlug(slug: string): string {
+  const match = slug.match(/^(.*?)-(\d+)$/);
+  const base = (match ? match[1] : slug).replace(/-/g, " ");
+  const title = base.charAt(0).toUpperCase() + base.slice(1);
+  return match ? `${title} (${match[2]})` : title;
+}
 
 const ILLUSTRATIONS_DIR = path.join(process.cwd(), "public", "illustrations");
 const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
@@ -97,6 +128,7 @@ function readIllustrations(): Illustration[] {
 
     return {
       slug,
+      title: TITLES[slug] ?? titleFromSlug(slug),
       caption: name,
       hue: hueFromString(name),
       width,
@@ -104,6 +136,9 @@ function readIllustrations(): Illustration[] {
       image: `/illustrations/${encodeURIComponent(name)}`,
       description: DESCRIPTIONS[slug] ?? "",
       medium: MEDIUMS[slug] ?? "digital",
+      tool: TOOLS[slug] ?? "digital",
+      year: YEARS[slug],
+      focus: FOCUS[slug],
     };
   });
 }

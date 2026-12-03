@@ -1,12 +1,6 @@
 import { ILLUSTRATIONS } from "@/lib/data/illustrations";
-import { ArtGrid } from "@/components/gallery/art-grid";
-import { MonoTheme } from "@/components/gallery/mono-theme";
+import { IllustrationsGallery } from "@/components/gallery/illustrations-gallery";
 
 export default function GalleryPage() {
-  return (
-    <>
-      <MonoTheme />
-      <ArtGrid illustrations={ILLUSTRATIONS} />
-    </>
-  );
+  return <IllustrationsGallery illustrations={ILLUSTRATIONS} />;
 }

@@ -1,12 +1,12 @@
-/* ─── 4-theme system ──────────────────────────────────────────────────
+/* ─── Theme system ──────────────────────────────────────────────────
    Tokens copied verbatim (hex/gradients/radii/weights) from the design
    mockups at repo root: hub-all-themes.html (the master — every
    theme's tokens + per-component CSS live in its <style> block),
-   hub-aurora.html and hub-electric.html (standalone references; source
-   of truth for their theme where they differ from the master).
+   hub-electric.html (standalone reference; source of truth for that
+   theme where it differs from the master).
 
    Each block is self-contained (no cross-theme CSS cascade the way the
-   mockup's `.th .th-aurora` combo classes worked), so every variable is
+   mockup's `.th .th-electric` combo classes worked), so every variable is
    restated per theme even where the mockup only set it once on `.th`
    and let the others inherit it.
 
@@ -93,56 +93,6 @@
   --name-lh: 0.92;
   --name-ls: -0.045em;
   --about-minh: auto;
-}
-
-:root[data-theme="aurora"] {
-  --bg: #0a0b26;
-  --bgimg: radial-gradient(ellipse 60% 40% at 50% -5%, rgba(120, 90, 255, 0.45), transparent 70%),
-    radial-gradient(ellipse 40% 40% at 0% 70%, rgba(40, 70, 255, 0.35), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 100% 100%, rgba(255, 120, 60, 0.35), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  --bgsize: auto, auto, auto, 3px 3px;
-  --card: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-  --line: rgba(255, 255, 255, 0.14);
-  --ink: #e8e9ff;
-  --ink2: #9a9cc8;
-  --acc: #ff8a4c;
-  --accink: #0a0b26;
-  --hl: #12132b;
-  --hlfont: "Inter Tight", sans-serif;
-  --disp: "Inter Tight", sans-serif;
-  --name-font: "Inter Tight", sans-serif;
-  --namew: 600;
-  --shadow: none;
-  --tbg: #f4f4f8;
-  --tfg: #12132b;
-  --tp: #4b5bff;
-  --aboutbg: linear-gradient(180deg, transparent 55%, rgba(255, 170, 130, 0.85)),
-    repeating-linear-gradient(
-      90deg,
-      #6f7cff 0 14%,
-      #9d8cff 14% 28%,
-      #cbb9ff 28% 42%,
-      #7f86ff 42% 56%,
-      #e8b4c0 56% 70%,
-      #a99cff 70% 84%,
-      #6577ff 84% 100%
-    );
-  --aboutink: #12132b;
-  --chk: none;
-  --cover: #0d0e2e;
-  --l-bg: #0a0b26;
-  --l-body: #b06cff;
-  --l-face: #0a0b26;
-  --l-beak: #ff8a4c;
-  --l-cur: #5dffa0;
-  --l-cheek: #4b5bff;
-  --amber: #ff9a5a;
-  --r: 22px;
-  --name-size: 60px;
-  --name-lh: 0.9;
-  --name-ls: -0.05em;
-  --about-minh: 340px;
 }
 
 :root[data-theme="electric"] {

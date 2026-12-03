@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "../styles/themes.css";
 
-/* next-themes now drives a 4-way `data-theme` attribute on <html>
-   (dark / mint / aurora / electric — see styles/themes.css) instead of
+/* next-themes now drives a 3-way `data-theme` attribute on <html>
+   (dark / mint / electric — see styles/themes.css) instead of
    a binary `.dark` class. It still also sets the `dark` class in
    parallel (see theme-provider usage in layout.tsx) purely so the
    gallery's separate `html.theme-mono` palette below keeps working
@@ -59,6 +59,14 @@
   --font-read: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-title: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-label: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Illustrations page in light mode: the background grid fades to about
+   3% so the art carries the page. The class is set by the gallery
+   while it is mounted. */
+html.page-illustrations[data-theme="electric"] {
+  --bgimg: radial-gradient(color-mix(in srgb, var(--ink) 3%, transparent) 1.2px, transparent 1.2px);
+  --grid: color-mix(in srgb, var(--ink) 3%, transparent);
 }
 
 /* Illustrations/gallery section's alternate palette — a light and a

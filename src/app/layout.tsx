@@ -33,7 +33,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 // Used for the About page's magazine-cover hero (800) and, since the
-// 4-theme system, as the mint/dark/aurora themes' display font for the
+// theme system, as the mint/dark themes' display font for the
 // hub name, nav pills, etc. (--disp/--hlfont) — hence the wider weight
 // range now.
 const interTight = Inter_Tight({
@@ -76,6 +76,16 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`no-js ${archivo.variable} ${jetBrainsMono.variable} ${interTight.variable} ${silkscreen.variable}`}
     >
+      <head>
+        {/* A removed theme may still be saved in a visitor's browser: reset
+            it to dark before next-themes reads it (its own script runs
+            early in <body>, so this has to sit in <head>). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="aurora")localStorage.setItem("theme","dark")}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         {/* Runs before paint: drop the no-js guard, and if the startup
             intro already played this tab session, hide it via CSS now so
@@ -91,7 +101,7 @@ export default function RootLayout({
         </Script>
         <ThemeProvider
           attribute={["class", "data-theme"]}
-          themes={["dark", "mint", "aurora", "electric"]}
+          themes={["dark", "mint", "electric"]}
           defaultTheme="dark"
         >
           <SoundProvider>
