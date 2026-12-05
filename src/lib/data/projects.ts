@@ -237,7 +237,7 @@ const ALL_PROJECTS: Project[] = [
               es: "**1. Mood Board y Alcance de Funciones**\n - Empecé armando un mood board de referencias visuales para definir un look concreto. También hice una lista de ideas que el portafolio debía incluir (5 secciones, modos de tema/color, ventanas arrastrables, efectos de sonido personalizados, contenido bilingüe, un look de tarjeta de cristal, etc).",
             }
           },
-          {
+                    {
             type: "figure",
             src: "/work/pic5.png",
             caption: {
@@ -253,6 +253,14 @@ const ALL_PROJECTS: Project[] = [
               es: "Probando el mockup del hub con 15 paletas de color distintas antes de quedarme con el look oscuro estilo terminal verde.",
             },
           },
+                    {
+            type: "figure",
+            src: "/work/pic2.png",
+            caption: {
+              en: "The very first implementation: the hub laid out as a grid of cards, before it grew into what's live today.",
+              es: "La primera implementación: el hub organizado en una cuadrícula de tarjetas, antes de convertirse en lo que está en línea hoy.",
+            },
+          },
           {
             type: "text",
             text: {
@@ -262,26 +270,18 @@ const ALL_PROJECTS: Project[] = [
           },
           {
             type: "figure",
-            src: "/work/pic3.png",
-            caption: {
-              en: "Figma explorations for every section — home, hub layouts, the QR presentation card, the eyes easter egg, about, and contact — before any of it was final.",
-              es: "Exploraciones en Figma de cada sección — home, layouts del hub, la tarjeta de presentación QR, el easter egg de los ojos, about y contacto — antes de que nada fuera definitivo.",
-            },
-          },
-          {
-            type: "figure",
-            src: "/work/pic2.png",
-            caption: {
-              en: "The very first implementation: the hub laid out as a grid of cards, before it grew into what's live today.",
-              es: "La primera implementación: el hub organizado en una cuadrícula de tarjetas, antes de convertirse en lo que está en línea hoy.",
-            },
-          },
-          {
-            type: "figure",
             src: "/work/pic4.png",
             caption: {
               en: "Keeping scope honest with a Kanban board: known issues, a backlog of \"what do I want from the site\" ideas, and a To Do / Doing / Done split.",
               es: "Manteniendo el alcance bajo control con un tablero Kanban: problemas conocidos, un backlog de ideas de \"qué quiero del sitio\", y una división de Por Hacer / En Progreso / Hecho.",
+            },
+          },
+                    {
+            type: "figure",
+            src: "/work/pic3.png",
+            caption: {
+              en: "Figma explorations for every section — home, hub layouts, the QR presentation card, the eyes easter egg, about, and contact — before any of it was final.",
+              es: "Exploraciones en Figma de cada sección — home, layouts del hub, la tarjeta de presentación QR, el easter egg de los ojos, about y contacto — antes de que nada fuera definitivo.",
             },
           },
           {
@@ -297,21 +297,6 @@ const ALL_PROJECTS: Project[] = [
               en: "**4. CI/CD & Deployment**\n - Deployed on **Vercel** connected directly into my GitHub repository, as it allows me automatic preview/production deployments. It is easy runtime monitoring and fast hosting.",
               es: "**4. CI/CD y Despliegue**\n - Desplegado en **Vercel**, conectado directamente a mi repositorio de GitHub, lo que me permite despliegues automáticos de preview/producción. Ofrece monitoreo sencillo en tiempo de ejecución y hosting rápido.",
             }
-          },
-          {
-            type: "steps",
-            items: {
-              en: [
-                "Mood board",
-                "Programming",
-                "Deploying"
-              ],
-              es: [
-                "Mood board",
-                "Programación",
-                "Despliegue"
-              ],
-            },
           },
         ],
       },
@@ -1944,7 +1929,4 @@ const ALL_PROJECTS: Project[] = [
   },
 ];
 
-// Everything the site renders. Filtering here (not in each page) means a
-// hidden project can't leak into /work, featured cards, the switcher or
-// generateStaticParams.
 export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !p.hidden);
