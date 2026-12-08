@@ -139,6 +139,216 @@ export type Project = {
 
 const ALL_PROJECTS: Project[] = [
   {
+    slug: "2.5d-navmesh",
+    category: "academic",
+    featured: true,
+    title: { en: "2.5D Navigation Meshes", es: "Mallas de Navegación 2.5D" },
+    kindLabel: { en: "Game AI Research", es: "Investigación en IA de Videojuegos" },
+    // url: "https://github.com/dgkim16/ResearchProject-AI-in-Games", // uncomment if the repo is public
+    years: "2026",
+    startYear: 2026,
+    heroImage: "/work/navmesh-2-5d-cover.webp",
+    tags: ["Game AI", "NavMesh", "A* Pathfinding", "Delaunay Triangulation", "Perlin Noise", "C++"],
+    pitch: {
+      en: "Three ways to build a navigation mesh, A* with funnel smoothing, and Perlin-noise hills in a C++ game engine. Now being written up as a research paper.",
+      es: "Tres formas de construir una malla de navegación, A* con suavizado por embudo y colinas con ruido Perlin en un motor de videojuegos en C++. Ahora lo estamos escribiendo como artículo de investigación.",
+    },
+    tldr: {
+      problem: {
+        en: "Navigation meshes let game agents path across a few big regions instead of thousands of grid cells, but ours were built from a flat 2D grid. Could they handle hills without going full 3D?",
+        es: "Las mallas de navegación permiten que los agentes de un juego busquen rutas entre unas cuantas regiones grandes en lugar de miles de celdas, pero las nuestras se construían a partir de una cuadrícula 2D plana. ¿Podían manejar colinas sin pasar a 3D completo?",
+      },
+      built: {
+        en: "Three mesh builders, two A* graphs, a funnel that pulls paths tight, and a Perlin height map that only changes what a move costs. I built the triangulation and the funnel.",
+        es: "Tres constructores de mallas, dos grafos para A*, un embudo que tensa las rutas y un mapa de alturas con ruido Perlin que solo cambia el costo de moverse. Yo construí la triangulación y el embudo.",
+      },
+      result: {
+        en: "Height works on all three meshes without touching the meshes or graphs. We presented it in December 2026, we're waiting on our scores, and we're writing it up as a research paper.",
+        es: "La altura funciona en las tres mallas sin tocar las mallas ni los grafos. Lo presentamos en diciembre de 2026, estamos esperando la calificación y lo estamos escribiendo como artículo de investigación.",
+      },
+    },
+    role: { en: "triangulation + funnel smoothing", es: "triangulación + suavizado por embudo" },
+    timeline: { en: "Nov – Dec 2026", es: "nov – dic 2026" },
+    team: { en: "3 people", es: "3 personas" },
+    status: { en: "presented, paper in progress", es: "presentado, artículo en progreso" },
+    sections: [
+      {
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Paths Over Hills, Not Just Floors", es: "Rutas sobre Colinas, No Solo sobre el Piso" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "This was the final research project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. It grew out of the A* pathfinding project from the same course.\nOn a grid, A* has to search cell by cell. A **navigation mesh** (navmesh) cuts the walkable floor into a few big convex regions instead, so an agent can walk straight across any of them and A* only searches the doorways between them. It's how games like StarCraft II move their units.\nThe catch: our maps are 2D grids, so our navmeshes treated the world as perfectly flat. We wanted to know if a navmesh could path over hills without rebuilding everything in 3D.",
+              es: "Este fue el proyecto final de investigación del curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. Nació del proyecto de búsqueda de rutas con A* del mismo curso.\nEn una cuadrícula, A* tiene que buscar celda por celda. Una **malla de navegación** (navmesh) divide el piso caminable en unas cuantas regiones convexas grandes, así que un agente puede cruzar cualquiera en línea recta y A* solo busca entre las puertas que las conectan. Así es como juegos como StarCraft II mueven a sus unidades.\nEl detalle: nuestros mapas son cuadrículas 2D, así que nuestras navmeshes trataban el mundo como si fuera completamente plano. Queríamos saber si una navmesh podía encontrar rutas sobre colinas sin reconstruir todo en 3D.",
+            },
+          },
+          {
+            type: "beforeAfter",
+            goal: {
+              en: [
+                "Build navmeshes three different ways and compare them",
+                "Smooth the paths so agents walk like people, not robots",
+                "Add procedural height without breaking A*",
+                "Back every claim with real benchmarks",
+              ],
+              es: [
+                "Construir navmeshes de tres formas distintas y compararlas",
+                "Suavizar las rutas para que los agentes caminen como personas, no como robots",
+                "Agregar altura procedural sin romper A*",
+                "Respaldar cada afirmación con benchmarks reales",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Idea", es: "Idea" },
+        headline: { en: "Height Only Changes the Cost of a Move", es: "La Altura Solo Cambia el Costo de Moverse" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Our whole idea fits in one line: **a navmesh can path over hills when height enters only through the cost of a move.**\nWe give every point of the map a height with Perlin noise, the same smooth randomness games use for terrain. The meshes, the graphs and the funnel never look at it. Only the cost of a move does: we walk along the line in quarter-cell steps and add up the real distance, climbs and drops included.\nThat's why we call it 2.5D: one height per point, no voxels.",
+              es: "Toda nuestra idea cabe en una línea: **una navmesh puede encontrar rutas sobre colinas si la altura solo entra a través del costo de moverse.**\nLe damos una altura a cada punto del mapa con ruido Perlin, el mismo azar suave que usan los juegos para generar terreno. Las mallas, los grafos y el embudo nunca la ven. Solo el costo de moverse: recorremos la línea en pasos de un cuarto de celda y sumamos la distancia real, subidas y bajadas incluidas.\nPor eso le decimos 2.5D: una altura por punto, sin vóxeles.",
+            },
+          },
+          {
+            type: "callout",
+            tone: "note",
+            title: { en: "Why A* still finds the best path", es: "Por qué A* sigue encontrando la mejor ruta" },
+            text: {
+              en: "Walking over a hill is never shorter than the flat distance. So A*'s straight-line guess still never overestimates, and the first path it finds to the goal is still the cheapest one.",
+              es: "Caminar sobre una colina nunca es más corto que la distancia en plano. Así que la estimación en línea recta de A* nunca sobreestima, y la primera ruta que encuentra hacia la meta sigue siendo la más barata.",
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Team", es: "Equipo" },
+        headline: { en: "3 MSCS Students", es: "3 Estudiantes de MSCS" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "We were a team of three: [**Arvind Nambakam**](https://www.linkedin.com/in/anambakam/), [**Donghwan Kim**](https://www.linkedin.com/in/donghwan-kim-a11447199/) and me. Early on we agreed on one shared mesh format, so each of us could build a mesh our own way and everything after it (both A* graphs, the funnel and the height costs) would work on all three.\nArvind built the rectangle builder and led the slides and video, Donghwan built the wavefront builder and the Perlin height map, and I built the triangulation and the funnel.",
+              es: "Fuimos un equipo de tres: [**Arvind Nambakam**](https://www.linkedin.com/in/anambakam/), [**Donghwan Kim**](https://www.linkedin.com/in/donghwan-kim-a11447199/) y yo. Desde el principio acordamos un formato de malla compartido, para que cada quien construyera su malla a su manera y todo lo que venía después (los dos grafos de A*, el embudo y los costos de altura) funcionara con las tres.\nArvind construyó el constructor de rectángulos y lideró las diapositivas y el video, Donghwan construyó el constructor wavefront y el mapa de alturas con Perlin, y yo construí la triangulación y el embudo.",
+            },
+          },
+          {
+            type: "callout",
+            tone: "note",
+            title: { en: "My role", es: "Mi rol" },
+            text: {
+              en: "I built the **triangulation** builder (tracing the outline, bridging holes, ear clipping and Delaunay flips), the **funnel** that straightens every path, the mesh drawing in the simulator, and the funnel benchmark. I also presented the triangulation, A* and funnel sections, and ran the live demo.",
+              es: "Construí el constructor de **triangulación** (trazar el contorno, unir los huecos, ear clipping y flips de Delaunay), el **embudo** que endereza cada ruta, el dibujo de las mallas en el simulador y el benchmark del embudo. También presenté las secciones de triangulación, A* y embudo, e hice la demo en vivo.",
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Building It Step by Step", es: "Construyéndolo Paso a Paso" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "**1. Triangulation**\n - Trace the edge of the floor into closed loops. A wall in the middle of a room becomes a hole, joined to the outside with a zero-width cut.\n - Cut each loop into triangles with **ear clipping**: keep snipping off three corners whose triangle sits fully on the floor.\n - Ear clipping leaves long, thin slivers, so finish with **Delaunay flips**: swap the diagonal of two triangles whenever that makes them fatter. Walls never flip, so the result is a constrained Delaunay triangulation that follows every wall exactly.",
+              es: "**1. Triangulación**\n - Trazar el borde del piso en contornos cerrados. Un muro en medio de un cuarto se vuelve un hueco, que se une al exterior con un corte de ancho cero.\n - Cortar cada contorno en triángulos con **ear clipping**: ir recortando tres esquinas cuyo triángulo queda completo sobre el piso.\n - El ear clipping deja triángulos largos y delgados, así que se termina con **flips de Delaunay**: cambiar la diagonal de dos triángulos cuando eso los hace más anchos. Los muros nunca se voltean, así que el resultado es una triangulación de Delaunay restringida que sigue cada muro exactamente.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**2. A* on the Mesh**\n - All three builders fill the same format: regions, plus the portals (shared edges) between them.\n - We searched it two ways: a static graph where every portal is a node, and a dynamic graph where every region is one.",
+              es: "**2. A* sobre la Malla**\n - Los tres constructores llenan el mismo formato: regiones, más los portales (aristas compartidas) entre ellas.\n - Lo buscamos de dos formas: un grafo estático donde cada portal es un nodo, y un grafo dinámico donde cada región es uno.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**3. Funnel Smoothing**\n - A* paths go through the middle of every portal, which looks robotic. I implemented Mikko Mononen's simple stupid funnel algorithm, the same string pulling Recast/Detour uses, so the path only bends at real wall corners.\n - It only looks at the corridor A* already chose, so it costs a couple of microseconds instead of a second search.",
+              es: "**3. Suavizado por Embudo**\n - Las rutas de A* pasan por el centro de cada portal, lo que se ve robótico. Implementé el simple stupid funnel algorithm de Mikko Mononen, el mismo \"string pulling\" que usa Recast/Detour, para que la ruta solo dé vuelta en esquinas reales de los muros.\n - Solo revisa el corredor que A* ya eligió, así que cuesta un par de microsegundos en lugar de una segunda búsqueda.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**4. Height Map & Benchmarks**\n - Donghwan's Perlin height map plugged into the move cost, and I checked that the funnel still worked on top of it.\n - Every number in our reports comes from a saved benchmark run and an analysis script, so the results in the paper can be reproduced.",
+              es: "**4. Mapa de Alturas y Benchmarks**\n - El mapa de alturas con Perlin de Donghwan se conectó al costo de moverse, y yo verifiqué que el embudo siguiera funcionando encima.\n - Cada número en nuestros reportes sale de una corrida de benchmark guardada y un script de análisis, para que los resultados del artículo se puedan reproducir.",
+            },
+          },
+          {
+            type: "challenges",
+            items: [
+              {
+                problem: {
+                  en: "The four corners of any grid square sit on the same circle, so a plain Delaunay test would flip those two triangles back and forth forever.",
+                  es: "Las cuatro esquinas de cualquier cuadro de la cuadrícula están sobre el mismo círculo, así que una prueba de Delaunay simple voltearía esos dos triángulos de ida y vuelta para siempre.",
+                },
+                fix: {
+                  en: "Only flip when a corner is clearly inside the circle, past a tiny tolerance.",
+                  es: "Solo voltear cuando una esquina está claramente dentro del círculo, más allá de una tolerancia pequeña.",
+                },
+              },
+              {
+                problem: {
+                  en: "With height costs on, A* sometimes touched a portal and turned back into the same region. The funnel counted that as a crossing, so some benchmark paths came out unmeasured.",
+                  es: "Con los costos de altura activados, A* a veces tocaba un portal y regresaba a la misma región. El embudo lo contaba como un cruce, así que algunas rutas del benchmark quedaban sin medir.",
+                },
+                fix: {
+                  en: "Taught the funnel to tell crossed portals from touched ones, then checked it with a stand-alone test that proves every funnel path is the shortest one through its corridor, even with randomly jittered points. Zero failures.",
+                  es: "Le enseñé al embudo a distinguir los portales cruzados de los solo tocados, y lo verifiqué con una prueba aparte que comprueba que cada ruta del embudo es la más corta dentro de su corredor, incluso con puntos movidos al azar. Cero fallas.",
+                },
+              },
+              {
+                problem: {
+                  en: "In the simulator, agents on funneled paths looked like they were cutting through walls.",
+                  es: "En el simulador, los agentes con rutas suavizadas parecían atravesar los muros.",
+                },
+                fix: {
+                  en: "The paths were fine. The agent counted a waypoint as reached from about two cells away on big maps, so it turned early. Tightening the arrival check fixed it.",
+                  es: "Las rutas estaban bien. El agente daba por alcanzado un punto desde unas dos celdas de distancia en los mapas grandes, así que giraba antes de tiempo. Ajustar la revisión de llegada lo arregló.",
+                },
+              },
+            ],
+          },
+          {
+            type: "steps",
+            items: {
+              en: ["Mesh builders", "Shared mesh format", "A* graphs", "Funnel", "Height map", "Benchmarks", "Presentation", "Paper"],
+              es: ["Constructores de mallas", "Formato compartido", "Grafos de A*", "Embudo", "Mapa de alturas", "Benchmarks", "Presentación", "Artículo"],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "outcome", es: "resultado" },
+        headline: { en: "Presented, Now a Paper", es: "Presentado, Ahora un Artículo" },
+        panel: true,
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "We presented it in December 2026 with a live demo in the engine, and we're waiting on our scores. Next up, we're writing it up as a research paper.\nThe funnel made a real difference: on our big maps, triangulation paths came out 21% shorter than going through portal midpoints, and all three meshes ended up within about 5% of the grid's path length. Across 6,000 benchmark paths, it never made one longer.",
+              es: "Lo presentamos en diciembre de 2026 con una demo en vivo en el motor, y estamos esperando la calificación. Lo siguiente es escribirlo como artículo de investigación.\nEl embudo hizo una diferencia real: en nuestros mapas grandes, las rutas de la triangulación salieron 21% más cortas que pasando por el centro de los portales, y las tres mallas quedaron a menos de 5% de la longitud de ruta de la cuadrícula. En 6,000 rutas de benchmark, nunca alargó ninguna.",
+            },
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "3", label: { en: "Navmesh builders compared", es: "Constructores de navmesh comparados" } },
+              { value: "6,000", label: { en: "Benchmark paths, none made longer by the funnel", es: "Rutas de benchmark, ninguna alargada por el embudo" } },
+              { value: "21%", label: { en: "Shorter triangulation paths after the funnel", es: "Rutas de triangulación más cortas con el embudo" } },
+              { value: "1–3 µs", label: { en: "Funnel cost per path", es: "Costo del embudo por ruta" } },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  {
     slug: "web-portfolio",
     category: "personal",
     featured: true,
@@ -457,7 +667,7 @@ const ALL_PROJECTS: Project[] = [
   {
     slug: "aws-rsh",
     category: "academic",
-    featured: true,
+    featured: false,
     heroImage: "/work/aws-rsh-cover.webp",
     tags: ["React", "Material UI", "Java", "Spring", "Docker"],
     title: { en: "Amazon Recorder System Helper", es: "Amazon Recorder System Helper" },
@@ -652,7 +862,7 @@ const ALL_PROJECTS: Project[] = [
   {
     slug: "sentiment-analysis",
     category: "academic",
-    featured: true,
+    featured: false,
     heroImage: "/work/sentiment-analysis-cover.webp",
     tags: ["Python", "NLTK", "NLP", "Bag of Words"],
     title: { en: "ML Sentiment Analysis", es: "Análisis de Sentimiento con ML" },
@@ -1032,7 +1242,7 @@ const ALL_PROJECTS: Project[] = [
     slug: "steam-dataset-project",
     category: "academic",
     featured: false,
-    hidden: true,
+    hidden: false,
     heroImage: "/work/steam-dataset-cover.webp",
     tags: ["Python", "Polars", "Numpy", "Data Analysis"],
     title: { en: "Steam Data Set Project", es: "Proyecto Dataset de Steam" },
@@ -1173,122 +1383,169 @@ const ALL_PROJECTS: Project[] = [
   },
 
   {
-    slug: "ufc-mma-prediction-in-progress",
-    category: "academic",
-    featured: false,
-    hidden: true,
-    heroImage: "/work/ufc-mma-prediction-cover.webp",
-    tags: ["Python", "Numpy", "Data Science"],
-    title: { en: "UFC MMA Prediction", es: "Predicción de UFC MMA" },
-    kindLabel: { en: "Master's Project", es: "Proyecto de Maestría" },
+    slug: "how-predictable-is-mma",
+    category: "academic", // swap for whatever your school/coursework category is called
+    featured: true,
+    title: { en: "How Predictable Is MMA?", es: "¿Qué tan predecible es el MMA?" },
+    kindLabel: { en: "Data Science", es: "Ciencia de Datos" },
+    // url: "https://github.com/MarcoBosglez/...", // add if you push the notebook
     years: "2026",
     startYear: 2026,
+    heroImage: "/work/ufc-mma-prediction-cover.webp", // e.g. the results bar chart or the title slide
+    tags: ["Python", "pandas", "scikit-learn", "matplotlib", "Jupyter", "Markov Chains"],
     pitch: {
-      en: "An ongoing academic data-science project using historical UFC bout data to model and predict fight outcomes.",
-      es: "Un proyecto académico en curso de ciencia de datos que usa historial de combates de UFC para predecir resultados de peleas.",
+      en: "Comparing machine learning models to betting odds in UFC fight prediction",
+      es: "Comparando modelos de machine learning contra las apuestas para predecir peleas de UFC",
     },
     tldr: {
       problem: {
-        en: "Trying to predict winners of MMA contests",
-        es: "[TODO: indica el reto de predicción o problema de datos que estás investigando]",
+        en: "Can pre-fight stats predict who wins a UFC fight, and can they beat the betting market?",
+        es: "¿Pueden las estadísticas antes de una pelea predecir quién gana en UFC, y pueden ganarle al mercado de apuestas?",
       },
       built: {
-        en: "A Python and NumPy data-analysis workflow built on historical UFC fight records.",
-        es: "Un flujo de análisis en Python y NumPy basado en registros históricos de peleas de UFC.",
+        en: "Logistic regression, a decision tree and a Markov chain fight simulator, tested on 1,412 fights from 2023 to 2026.",
+        es: "Regresión logística, un árbol de decisión y un simulador de peleas con cadenas de Markov, probados en 1,412 peleas de 2023 a 2026.",
       },
       result: {
-        en: "In Progress",
-        es: "[TODO: agrega métricas actuales del modelo, línea base o siguiente hito]",
+        en: "Stats alone reached 65%. The betting favorite won 69%. Stats plus odds reached 71%.",
+        es: "Las estadísticas solas llegaron a 65%. El favorito de las apuestas ganó 69%. Estadísticas más momios llegaron a 71%.",
       },
     },
-    role: { en: "researcher + developer", es: "investigador + desarrollador" },
-    timeline: { en: "2026", es: "2026" },
-    team: { en: "solo", es: "en solitario" },
-    status: { en: "in progress", es: "en progreso" },
+    role: { en: "data analysis, modeling, presenter", es: "análisis de datos, modelado, presentador" },
+    timeline: { en: "Fall 2026", es: "Otoño 2026" },
+    team: { en: "solo", es: "solo" },
+    status: { en: "completed + presented", es: "terminado + presentado" },
     sections: [
       {
-        label: { en: "why it existed", es: "por qué existió" },
-        headline: {
-          en: "Exploring fight outcome prediction from historical MMA matchup data.",
-          es: "Explorar la predicción de resultados en MMA a partir de datos históricos de combates.",
-        },
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Is MMA as random as it feels?", es: "¿El MMA es tan aleatorio como parece?" },
         blocks: [
           {
             type: "text",
             text: {
-              en: "Project In Progress",
-              es: "[TODO: explica qué te motivó a predecir peleas de MMA y cómo planteaste el problema]",
+              en: "This was my graduate mini-project for CS-545 Data Science at DigiPen. I train Muay Thai and MMA, and as a fan I've seen plenty of \"sure thing\" favorites get knocked out. I wanted to put a number on it: how predictable is a UFC fight, really?\nThe assignment was to implement an idea from a published paper, build a demo and present it to the class.",
+              es: "Este fue mi mini proyecto de posgrado para CS-545 Data Science en DigiPen. Entreno Muay Thai y MMA, y como fan he visto a muchos favoritos \"seguros\" caer por nocaut. Quería ponerle un número: ¿qué tan predecible es realmente una pelea de UFC?\nLa tarea era implementar una idea de un artículo publicado, hacer una demo y presentarla a la clase.",
+            },
+          },
+          {
+            type: "beforeAfter",
+            goal: {
+              en: [
+                "Implement an idea from a published forecasting paper",
+                "Compare simple models against the betting market",
+                "Test everything on fights the models had never seen",
+                "Explain it clearly in a 20–25 minute talk",
+              ],
+              es: [
+                "Implementar una idea de un artículo de pronósticos publicado",
+                "Comparar modelos sencillos contra el mercado de apuestas",
+                "Probar todo con peleas que los modelos nunca habían visto",
+                "Explicarlo claramente en una presentación de 20–25 minutos",
+              ],
             },
           },
         ],
       },
       {
-        label: { en: "what i did", es: "qué hice" },
-        headline: {
-          en: "Prepping UFC bout data and building feature/prediction experiments in Python.",
-          es: "Preparando datos de peleas de UFC y armando experimentos de variables y predicción en Python.",
-        },
+        label: { en: "Idea", es: "Idea" },
+        headline: { en: "Fight Simulation for Prediction Outcome", es: "Simular la pelea para predecir el resultado" },
         blocks: [
           {
-            type: "bullets",
-            items: {
-              en: ["Project In Progress"],
-              es: ["[TODO: anota limpieza de datos, variables creadas y pasos de modelado realizados]"],
+            type: "text",
+            text: {
+              en: "The project builds on [Holmes, McHale & Żychaluk (2023)](https://doi.org/10.1016/j.ijforecast.2022.01.007), \"A Markov chain model for forecasting results of mixed martial arts contests\" (International Journal of Forecasting). Instead of only guessing who wins, they model the fight as a Markov chain that moves between positions second by second until someone gets a knockout, a submission or the fight goes to a decision. On 327 fights from 2018 their model got 61.8%, about the same as the bookmakers' 61.2%.",
+              es: "El proyecto parte de [Holmes, McHale y Żychaluk (2023)](https://doi.org/10.1016/j.ijforecast.2022.01.007), \"A Markov chain model for forecasting results of mixed martial arts contests\" (International Journal of Forecasting). En lugar de solo adivinar quién gana, modelan la pelea como una cadena de Markov que se mueve entre posiciones segundo a segundo hasta que hay un nocaut, una sumisión o se va a decisión. En 327 peleas de 2018 su modelo acertó 61.8%, casi lo mismo que las casas de apuestas con 61.2%.",
+            },
+          },
+          {
+            type: "callout",
+            tone: "note",
+            title: { en: "The benchmark", es: "La referencia" },
+            text: {
+              en: "Betting odds are the number to beat. They already include things a dataset can't see, like injuries, training camps and late news. In my data the betting favorite wins about two out of three fights.",
+              es: "Los momios son el número a vencer. Ya incluyen cosas que un dataset no ve, como lesiones, campamentos de entrenamiento y noticias de último momento. En mis datos el favorito gana alrededor de dos de cada tres peleas.",
             },
           },
         ],
       },
       {
-        label: { en: "how", es: "cómo" },
-        headline: {
-          en: "Historical fighter and bout features processed in Python/NumPy for outcome modeling.",
-          es: "Variables históricas de peleadores y combates procesadas en Python/NumPy para modelar resultados.",
-        },
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Data, models & one real fight", es: "Datos, modelos y una pelea real" },
         blocks: [
           {
-            type: "steps",
-            items: {
-              en: ["Project In Progress"],
-              es: ["[TODO: resume los pasos del pipeline: preparación de datos, features, entrenamiento/validación]"],
+            type: "text",
+            text: {
+              en: "**1. Data**\n - I used the Ultimate UFC Dataset from Kaggle (7,177 fights, 2010–2026) and loaded it with kagglehub and pandas.\n - After removing fighters making their UFC debut and fights without odds, 5,875 fights were left.\n - I split by time, not randomly: models learn from 2010–2022 (4,463 fights) and are tested on 2023–2026 (1,412 fights), so they never see the future.",
+              es: "**1. Datos**\n - Usé el Ultimate UFC Dataset de Kaggle (7,177 peleas, 2010–2026) y lo cargué con kagglehub y pandas.\n - Después de quitar a peleadores en su debut en UFC y peleas sin momios, quedaron 5,875 peleas.\n - Separé por tiempo, no al azar: los modelos aprenden de 2010–2022 (4,463 peleas) y se prueban en 2023–2026 (1,412 peleas), así nunca ven el futuro.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**2. Models**\n - **Logistic regression** and a **decision tree** with scikit-learn, trained on the differences between the two fighters (age, reach, record, strikes, takedowns). Both found that age matters most: about 5 years younger means roughly 1.4× the odds of winning.\n - A **Markov chain simulator** I wrote by hand, based on the paper's idea. Each fight moves between standing, red on top and blue on top, minute by minute, using each fighter's knockout, submission and takedown rates. Every fight is simulated 1,000 times and the share of wins becomes the win chance.",
+              es: "**2. Modelos**\n - **Regresión logística** y un **árbol de decisión** con scikit-learn, entrenados con las diferencias entre los dos peleadores (edad, alcance, récord, golpes, derribos). Ambos encontraron que la edad es lo que más pesa: ser unos 5 años más joven da aproximadamente 1.4× las probabilidades de ganar.\n - Un **simulador con cadena de Markov** que escribí a mano, basado en la idea del artículo. Cada pelea se mueve entre de pie, rojo arriba y azul arriba, minuto a minuto, usando las tasas de nocaut, sumisión y derribo de cada peleador. Cada pelea se simula 1,000 veces y la proporción de victorias es la probabilidad de ganar.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/mma-markov.png",
+            caption: {
+              en: "The simulator's states: the fight moves between positions until it ends in a knockout, a submission or a decision.",
+              es: "Los estados del simulador: la pelea se mueve entre posiciones hasta terminar en nocaut, sumisión o decisión.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**3. A real test fight**\n - For the demo I ran Alexa Grasso vs. Maycee Barber (UFC Seattle, March 2026) through every model. All of them picked Barber, who was on a 7-fight win streak. The odds gave her 58%, logistic regression 69% and my simulator 87%.\n - Grasso won by knockout in the first round. My simulator had given that exact outcome 0%, because she had no UFC knockouts in her record. It turned into the best example of what the stats can't see.",
+              es: "**3. Una pelea real de prueba**\n - Para la demo pasé Alexa Grasso vs. Maycee Barber (UFC Seattle, marzo 2026) por todos los modelos. Todos eligieron a Barber, que venía de 7 victorias seguidas. Los momios le daban 58%, la regresión logística 69% y mi simulador 87%.\n - Grasso ganó por nocaut en el primer round. Mi simulador le había dado 0% a ese resultado, porque no tenía nocauts en UFC. Terminó siendo el mejor ejemplo de lo que las estadísticas no pueden ver.",
             },
           },
         ],
       },
       {
-        label: { en: "hard parts", es: "lo difícil" },
-        headline: {
-          en: "Handling noisy fight records and avoiding data leakage.",
-          es: "Lidiar con registros ruidosos de peleas y evitar fuga de datos (data leakage).",
-        },
+        label: { en: "Presentation", es: "Presentación" },
+        headline: { en: "Presenting it to the class", es: "Presentándolo a la clase" },
         blocks: [
           {
-            type: "challenges",
-            items: [
-              {
-                problem: {
-                  en: "[TODO: describe a specific data/modeling issue, e.g., missing stats, time ordering, or class imbalance]",
-                  es: "[TODO: describe un problema real de datos o modelado, p. ej., datos faltantes, orden temporal o desbalance]",
-                },
-                fix: {
-                  en: "[TODO: describe how you handled or tested a fix for it]",
-                  es: "[TODO: describe cómo lo resolviste o probaste]",
-                },
-              },
-            ],
+            type: "text",
+            text: {
+              en: "I closed the semester with a 20–25 minute presentation, followed by questions from the professor and class. I designed the deck around a few rules: one idea per slide, titles that say why the slide matters, big numbers instead of paragraphs, and orange and blue only for highlights. I walked through the paper, the three models, the Grasso vs. Barber demo and the final results, and ended on the main takeaway.",
+              es: "Cerré el semestre con una presentación de 20–25 minutos, seguida de preguntas del profesor y la clase. Diseñé las diapositivas con algunas reglas: una idea por diapositiva, títulos que dicen por qué importa la diapositiva, números grandes en lugar de párrafos, y naranja y azul solo para resaltar. Expliqué el artículo, los tres modelos, la demo de Grasso vs. Barber y los resultados finales, y terminé con la conclusión principal.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/mma-slides.png",
+            caption: {
+              en: "A few slides from the final deck.",
+              es: "Algunas diapositivas de la presentación final.",
+            },
           },
         ],
       },
       {
         label: { en: "outcome", es: "resultado" },
-        headline: { en: "Work in progress—updating results as experiments mature.", es: "En progreso; actualizando resultados conforme avanzan los experimentos." },
+        headline: {
+          en: "MMA is about 70% predictable",
+          es: "El MMA es predecible alrededor de 70%",
+        },
         panel: true,
         blocks: [
           {
             type: "text",
             text: {
-              en: "[TODO: add current accuracy/evaluation summary and what you plan to test next]",
-              es: "[TODO: agrega un resumen de precisión/evaluación actual y qué probarás enseguida]",
+              en: "Stats alone beat always picking the red corner, but not the betting favorite. Adding the odds to the stats gave the best result, and most of that came from the odds themselves. Even the favorite loses about 3 fights out of 10. Next, I'd add fight history, defensive stats and fight-night weight, since fighters rehydrate differently after weigh-ins.",
+              es: "Las estadísticas solas le ganan a siempre elegir la esquina roja, pero no al favorito de las apuestas. Agregar los momios a las estadísticas dio el mejor resultado, y la mayor parte vino de los momios. Incluso el favorito pierde alrededor de 3 de cada 10 peleas. Lo siguiente sería agregar historial de peleas, estadísticas defensivas y el peso real en la noche de la pelea, ya que los peleadores se rehidratan distinto después del pesaje.",
             },
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "65%", label: { en: "Stats alone", es: "Solo estadísticas" } },
+              { value: "69%", label: { en: "Betting favorite", es: "Favorito de apuestas" } },
+              { value: "71%", label: { en: "Stats + odds", es: "Estadísticas + momios" } },
+            ],
           },
         ],
       },

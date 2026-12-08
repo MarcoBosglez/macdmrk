@@ -81,7 +81,7 @@
   height: 38px;
   border-radius: 11px;
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--bg);
   color: var(--ink);
   display: inline-flex;
   align-items: center;

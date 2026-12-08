@@ -129,7 +129,7 @@ function LeadCard({ project, locale, t, onNav }: { project: Project; locale: Loc
   return (
     <article
       data-sound-hover="projectHover"
-      className="group relative flex min-w-0 flex-col gap-3 rounded-[24px] border border-line bg-panel p-2.5 transition-colors hover:border-line-hot md:flex-[2_1_0] md:flex-row md:gap-4"
+      className="group relative flex min-w-0 flex-col gap-3 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot md:flex-[2_1_0] md:flex-row md:gap-4"
     >
       <Link
         href={`/work/${project.slug}`}
@@ -181,7 +181,7 @@ function SideCard({ project, locale, t, onNav }: { project: Project; locale: Loc
   return (
     <article
       data-sound-hover="projectHover"
-      className="group relative flex min-h-0 flex-1 flex-col gap-2 rounded-[24px] border border-line bg-panel p-2.5 transition-colors hover:border-line-hot md:flex-row md:gap-3"
+      className="group relative flex min-h-0 flex-1 flex-col gap-2 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot md:flex-row md:gap-3"
     >
       <Link
         href={`/work/${project.slug}`}
@@ -218,7 +218,7 @@ function GridCard({ project, locale, t, onNav }: { project: Project; locale: Loc
   return (
     <article
       data-sound-hover="projectHover"
-      className="group relative flex flex-col gap-1.5 rounded-[24px] border border-line bg-panel p-2.5 transition-colors hover:border-line-hot"
+      className="group relative flex flex-col gap-1.5 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot"
     >
       <Link
         href={`/work/${project.slug}`}

@@ -25,6 +25,11 @@
     linear-gradient(90deg, rgba(125, 255, 168, 0.08) 1px, transparent 1px);
   --bgsize: auto, 56px 56px, 56px 56px;
   --card: linear-gradient(160deg, #183a29, #10261b);
+  /* A darker, see-through card for surfaces that sit straight on the
+     aurora (project pages, home featured cards). It reads like the
+     /work cards, which show the background through, instead of the
+     lighter green --card gradient. Light themes keep --card. */
+  --card-deep: color-mix(in srgb, #06140c 45%, transparent);
   --line: #2b5a3f;
   --ink: #e3f5ea;
   --ink2: #8fb7a0;
@@ -63,6 +68,7 @@
     linear-gradient(90deg, rgba(20, 20, 20, 0.07) 1px, transparent 1px);
   --bgsize: 56px 56px, 56px 56px;
   --card: #acfdaa;
+  --card-deep: var(--card);
   --line: #141414;
   --ink: #141414;
   --ink2: #2c4a2d;
@@ -100,6 +106,7 @@
   --bgimg: radial-gradient(#cfcdc5 1.2px, transparent 1.2px);
   --bgsize: 22px 22px;
   --card: #ffffff;
+  --card-deep: var(--card);
   --line: #e1dfd7;
   --ink: #111111;
   --ink2: #6b6a64;

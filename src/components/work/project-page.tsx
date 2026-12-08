@@ -20,6 +20,7 @@ import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { isGithubUrl } from "@/components/work/work-view";
 import { GhIcon } from "@/components/chrome/link-icons";
+import { BackdropDim } from "@/components/chrome/backdrop-dim";
 import { CaseNav } from "@/components/case-nav/CaseNav";
 import caseNavStyles from "@/components/case-nav/case-nav.module.css";
 import { Enlargeable } from "@/components/work/project-figure";
@@ -33,7 +34,7 @@ import type { Project } from "@/lib/data/projects";
 // fixed: they're semantic (category identity / problem callouts), not
 // part of the per-theme token set.
 const BG = "var(--bg)";
-const PANEL = "var(--card)";
+const PANEL = "var(--card-deep)";
 const BORDER = "var(--line)";
 const INK = "var(--ink)";
 const DIM = "var(--ink2)";
@@ -144,6 +145,7 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
 
   return (
     <article className="relative flex h-full min-h-0 w-full justify-center overflow-hidden" style={{ color: INK }}>
+      <BackdropDim />
       <CaseNav project={project} projects={projects} index={index} sections={navSections} locale={locale} t={t} onNav={onNav}>
       <div
         data-project-scroll

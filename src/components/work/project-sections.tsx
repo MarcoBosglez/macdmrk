@@ -14,7 +14,7 @@ import { ProjectFigure } from "@/components/work/project-figure";
 // Same theme tokens as project-page.tsx. BLUE/RED stay fixed: they're
 // semantic (category identity / problem-fix callouts), not part of the
 // per-theme token set.
-const PANEL = "var(--card)";
+const PANEL = "var(--card-deep)";
 const BORDER = "var(--line)";
 const INK = "var(--ink)";
 const DIM = "var(--ink2)";

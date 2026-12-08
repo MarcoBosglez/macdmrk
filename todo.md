@@ -9,12 +9,14 @@ Still in the list:
 
 key chain hanging in one of the sections
 
+3d models flying around
+
 I need to draw over my page for stuff I want thatd be fun
 stars around too would look cool
-
-Do something about 2026 Marco Bosquez being too present in project work
 
 Add UFC prediction project to my website and usign an API pull the most recent fights and try to predict them based on the trained data and add checks to which predictions the model got right -> Might publish
 -> Add to kaggle or publish the research project
 
 Add it to macdmrk and build a new website hosted in vercel for people to visit
+
+MAKE CHATBOT WITH AI Pingu AI assistant in ask_marco.sh how do I go about it?
