@@ -52,8 +52,8 @@ const silkscreen = Silkscreen({
 });
 
 export const metadata: Metadata = {
-  title: "Marco Bosquez",
-  description: "Marco Bosquez — software developer & digital artist.",
+  title: "MACDMRK",
+  description: "Marco Bosquez — Software Enginner & Hobbyist Artist.",
   icons: {
     // Per-theme favicon swap (see chrome-bar.tsx) overrides this at
     // runtime — this is just the SSR default, matching defaultTheme.

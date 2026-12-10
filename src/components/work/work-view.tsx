@@ -78,12 +78,21 @@ function Cover({
       }}
     >
       {project.heroImage ? (
+        // object-contain, not object-cover: every cover is the same
+        // 2080×1280 illustration, but this component sizes the image
+        // box very differently depending on which card it's in (a
+        // near-square side card vs. a wide grid tile) — cover crops each
+        // one to whatever shape that box happens to be, which can chop
+        // off most of the scene in a narrower box. Containing it always
+        // shows the whole piece instead, letterboxed on `bg-bg` (the
+        // wrapper's own background), which matches these illustrations'
+        // own near-black/white background closely enough to disappear.
         <ThemeCoverImage
           srcDark={project.heroImage}
           srcLight={project.heroImageLight}
           alt=""
           sizes={sizes}
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
           priority={priority}
         />
       ) : (
@@ -140,7 +149,12 @@ function LeadCard({ project, locale, t, onNav }: { project: Project; locale: Loc
       <div className="pointer-events-none contents">
         <Cover
           project={project}
-          className="aspect-[16/9] w-full md:aspect-auto md:w-auto md:flex-[1.25_1_0]"
+          // The featured row already sets its own height (the
+          // clamp(...) on the row below) — matching that with h-full
+          // and deriving width from the aspect-ratio (w-auto) fits the
+          // image into whatever height the row already provides,
+          // instead of a second, disconnected size rule fighting it.
+          className="aspect-[2080/1280] w-full md:h-full md:w-auto"
           sizes="(max-width: 900px) 100vw, 420px"
           priority
         >
@@ -192,7 +206,7 @@ function SideCard({ project, locale, t, onNav }: { project: Project; locale: Loc
       <div className="pointer-events-none contents">
         <Cover
           project={project}
-          className="aspect-[3/1] w-full md:aspect-auto md:w-[40%] md:shrink-0"
+          className="aspect-[2080/1280] w-full md:w-[40%] md:shrink-0"
           sizes="(max-width: 900px) 100vw, 160px"
         >
           <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
@@ -229,7 +243,7 @@ function GridCard({ project, locale, t, onNav }: { project: Project; locale: Loc
       <div className="pointer-events-none contents">
         <Cover
           project={project}
-          className="aspect-[16/8] w-full md:aspect-auto md:h-[clamp(72px,calc(100dvh-640px),132px)]"
+          className="aspect-[2080/1280] w-full"
           sizes="(max-width: 700px) 100vw, 340px"
         >
           <CodeLink project={project} onClick={onNav} className={COVER_LINK} />

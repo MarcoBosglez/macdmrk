@@ -7,6 +7,12 @@ Still in the list:
 7. Modify site logo
 8. Update mobile menu buttons
 
+adjust pictures or projects
+
+add an image to metadata for when i share the website through discord an image shows up lol
+
+image of web portfolio project should change to current
+
 key chain hanging in one of the sections
 
 3d models flying around

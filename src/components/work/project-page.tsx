@@ -205,7 +205,12 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
                 enlargeLabel={t.work.enlargeLabel}
                 closeLabel={t.work.closeLabel}
                 className="rounded-[20px]"
-                style={{ aspectRatio: "4 / 3", borderColor: BORDER, background: PANEL }}
+                // Matches the cover art's own 2080×1280 shape exactly,
+                // instead of a fixed 4:3 that didn't — that mismatch is
+                // what forced a crop (object-cover) or letterboxing
+                // (object-contain) in the first place; sizing the box
+                // itself to the image needs neither.
+                style={{ aspectRatio: "2080 / 1280", borderColor: BORDER, background: BG }}
               >
                 <ThemeCoverImage
                   srcDark={project.heroImage}
