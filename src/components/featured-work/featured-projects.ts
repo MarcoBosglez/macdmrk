@@ -19,7 +19,7 @@ export interface FeaturedProject {
   /** Where the (fully clickable) card links to. */
   href: string;
   /** Path under /public. Omit to show a placeholder box. */
-  image?: { src: string; alt: string };
+  image?: { src: string; srcLight?: string; alt: string };
 }
 
 export const featuredProjects: FeaturedProject[] = PROJECTS.filter((p) => p.featured)
@@ -31,5 +31,5 @@ export const featuredProjects: FeaturedProject[] = PROJECTS.filter((p) => p.feat
     year: p.years,
     description: { en: p.pitch?.en ?? "", es: p.pitch?.es || p.pitch?.en || "" },
     href: `/work/${p.slug}`,
-    image: p.heroImage ? { src: p.heroImage, alt: p.title.en } : undefined,
+    image: p.heroImage ? { src: p.heroImage, srcLight: p.heroImageLight, alt: p.title.en } : undefined,
   }));

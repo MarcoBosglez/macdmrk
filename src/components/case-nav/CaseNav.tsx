@@ -11,15 +11,29 @@
 // Below 900px neither the rail nor the tab show — a slim top bar
 // replaces them, and the sidebar becomes a full-height drawer.
 //
-// The chosen mode is remembered (localStorage, try/catched) and
-// written to <html data-case-nav> by a blocking inline script so the
-// very first paint already reserves the right amount of content
-// padding (--case-pad-left, see case-nav.module.css) — no layout jump
-// even though the *rendered* nav shape (rail+tab vs sidebar) still
-// only settles in post-mount, same "mounted" gate pattern chrome-bar
-// already uses for theme-dependent icons.
+// The chosen mode is remembered (localStorage, try/catched). This is a
+// statically-generated page (no visitor-specific data at request time),
+// so the server-rendered markup is always the SSR-safe default ("open",
+// desktop) — the real, remembered mode is read in a useLayoutEffect, so
+// it settles in before the browser's first paint rather than one
+// visible tick after it (a plain useEffect runs after that paint).
+// data-mode on .root drives both the nav's own shape (rail+tab vs
+// sidebar, via conditional rendering below) and the content's left
+// padding (case-nav.module.css) off that same `mode` state, so the two
+// can only ever change together — they used to be driven by separate
+// mechanisms (a blocking pre-paint script for the padding, a post-mount
+// effect for the rendered shape) that could disagree for a few hundred
+// ms right after a fresh load, reserving room for the sidebar while the
+// rail/tab — the "closed" look — was still what was actually on screen.
+//
+// A lazy useState initializer (reading localStorage inline, during the
+// first render) looked like the more direct fix, but that makes the
+// client's first render disagree with the static server HTML, and React
+// discards and regenerates the whole subtree to recover from that — in
+// testing that was worse, not better: visibly slower to settle, and for
+// one render it showed the sidebar with the *old* "open"-mode padding.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/lib/i18n/dictionaries";
 import type { Project } from "@/lib/data/projects";
@@ -28,7 +42,6 @@ import { PrefsPill } from "./PrefsPill";
 import { SectionRail } from "./SectionRail";
 import { NextProjectTab } from "./NextProjectTab";
 import { ProjectSidebar } from "./ProjectSidebar";
-import "./case-nav-vars.css";
 import s from "./case-nav.module.css";
 
 export type NavSection = { anchor: string; num: string; label: string };
@@ -50,12 +63,6 @@ function writeMode(mode: Mode) {
     localStorage.setItem(STORAGE_KEY, mode);
   } catch {
     // Storage blocked (private mode, quota) — mode just won't persist.
-  }
-  try {
-    if (mode === "sidebar") document.documentElement.setAttribute("data-case-nav", "sidebar");
-    else document.documentElement.removeAttribute("data-case-nav");
-  } catch {
-    // Non-browser render (shouldn't happen — this is a client component).
   }
 }
 
@@ -85,7 +92,10 @@ function useActiveSection(sections: NavSection[]) {
 
 function useIsMobile() {
   const [mobile, setMobile] = useState(false);
-  useEffect(() => {
+  // useLayoutEffect, not useEffect: this needs to settle before the
+  // browser's first paint (see the big comment up top), not one visible
+  // tick after it.
+  useLayoutEffect(() => {
     const mq = window.matchMedia(MOBILE_QUERY);
     setMobile(mq.matches);
     const onChange = () => setMobile(mq.matches);
@@ -115,8 +125,11 @@ export function CaseNav({
   children: React.ReactNode;
 }) {
   const { playClick } = useSound();
-  const [mounted, setMounted] = useState(false);
   const [mode, setModeState] = useState<Mode>("open");
+  // Same useLayoutEffect reasoning as useIsMobile above.
+  useLayoutEffect(() => {
+    setModeState(readStoredMode());
+  }, []);
   // Whether the sidebar should play its slide-in entrance — only true
   // right after an explicit open click in THIS mount. Navigating to a
   // different project while the sidebar is already open fully remounts
@@ -129,11 +142,6 @@ export function CaseNav({
   const [justOpened, setJustOpened] = useState(false);
   const isMobile = useIsMobile();
   const active = useActiveSection(sections) ?? sections[0]?.anchor;
-
-  useEffect(() => {
-    setMounted(true);
-    setModeState(readStoredMode());
-  }, []);
 
   const setMode = useCallback((next: Mode) => {
     setModeState(next);
@@ -189,24 +197,11 @@ export function CaseNav({
     [t.work.allProjectsCount, total],
   );
 
-  // Before mount, render as desktop/open — matches the server-rendered
-  // markup and avoids a hydration mismatch; the real mode/breakpoint
-  // settle in one tick later (padding itself doesn't jump, see above).
-  const showMobile = mounted && isMobile;
-  const showSidebar = mounted && mode === "sidebar";
+  const showMobile = isMobile;
+  const showSidebar = mode === "sidebar";
 
   return (
-    <div className={s.root}>
-      <script
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{
-          __html:
-            "(function(){try{if(localStorage.getItem('" +
-            STORAGE_KEY +
-            "')==='sidebar'){document.documentElement.setAttribute('data-case-nav','sidebar');}}catch(e){}})();",
-        }}
-      />
-
+    <div className={s.root} data-mode={mode}>
       {!showMobile ? (
         <header className={s.header}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>

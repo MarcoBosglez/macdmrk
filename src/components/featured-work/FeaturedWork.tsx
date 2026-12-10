@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { localize } from "@/lib/i18n/dictionaries";
 import { useLocale } from "@/components/providers/locale-provider";
+import { ThemeCoverImage } from "@/components/work/theme-cover-image";
 import { featuredProjects, type FeaturedProject } from "./featured-projects";
 import s from "./featured-work.module.css";
 
@@ -57,10 +57,10 @@ function FeaturedCard({ project: p, index }: { project: FeaturedProject; index: 
     <Link href={p.href} className={s.card}>
       {p.image ? (
         <span className={s.thumb}>
-          <Image
-            src={p.image.src}
+          <ThemeCoverImage
+            srcDark={p.image.src}
+            srcLight={p.image.srcLight}
             alt={p.image.alt}
-            fill
             sizes="(max-width: 640px) 100vw, 340px"
             className={s.thumbImg}
           />
@@ -68,7 +68,10 @@ function FeaturedCard({ project: p, index }: { project: FeaturedProject; index: 
       ) : null}
       <div className={s.body}>
         <div className={s.meta}>
-          <span className={s.num}>{String(index + 1).padStart(2, "0")}</span>
+          <span className={s.num}>
+            <span className={s.star} aria-hidden="true">★</span>
+            {String(index + 1).padStart(2, "0")}
+          </span>
           <span className={`chip ${s[`cat_${p.category}`]}`}>
             <span className={s.dot} aria-hidden="true" />
             {t.work[CATEGORY_LABEL_KEY[p.category]]}

@@ -18,8 +18,8 @@ export const EXPERIENCE: Role[] = [
     org: "DigiPen Institute of Technology",
     dates: "2026–2027",
     notes: {
-      en: ["AI specialization", "[focus / key courses]"],
-      es: ["Especialización en IA", "[enfoque / materias clave]"],
+      en: ["AI specialization", "Agentic Engineering Course"],
+      es: ["Especialización en IA", "Curso de Ingeniería Agéntica"],
     },
   },
   {

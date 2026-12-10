@@ -132,7 +132,9 @@
   overflow: hidden;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-inner);
+  /* Flatter than --radius-inner (14px) — the art itself reads better
+     with corners that are barely rounded, not pill-ish. */
+  border-radius: 6px;
   background: var(--card);
 }
 
@@ -162,7 +164,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  border-radius: var(--radius-inner);
+  border-radius: 6px;
 }
 
 .caption {

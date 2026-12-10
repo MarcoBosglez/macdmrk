@@ -20,22 +20,37 @@
 }
 
 /* Content padding reserves room for the rail (open mode) or the
-   sidebar (sidebar mode). The --case-pad-* custom properties themselves
-   are defined globally in case-nav-vars.css (CSS Modules refuses a rule
-   that's nothing but a bare :global(:root) selector — "not pure") and
-   driven by an attribute on <html> (data-case-nav="sidebar"), written
-   by a blocking inline script before paint — so the very first paint
-   already has the right padding, with no post-hydration jump, even
-   though the mode *state* itself (which DOM — rail/tab vs sidebar —
-   actually renders) still only settles in after mount. See CaseNav.tsx. */
+   sidebar (sidebar mode) — keyed off data-mode on .root (set directly
+   from the `mode` state in CaseNav.tsx), not a separate CSS variable
+   fed by its own effect. The two used to be driven by different timing
+   sources (this one by a blocking pre-paint script, the actual
+   rail/tab-vs-sidebar markup by a post-mount effect), which could
+   disagree for a few hundred ms right after a fresh load — the padding
+   already reserving room for the sidebar while the rail/tab (the
+   "closed" look) was still what was actually on screen. Deriving both
+   from the same state means they can only ever change together. */
 .content {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
   transition: padding 0.3s;
-  padding-left: var(--case-pad-left);
-  padding-right: var(--case-pad-right);
+  padding-left: 120px;
+  /* Clears the fixed next-project tab (~40px rotated "next →" strip +
+     its 150px body = ~190px) plus a little breathing room for the
+     scroll container's own scrollbar. */
+  padding-right: 210px;
+}
+
+.root[data-mode="sidebar"] .content {
+  padding-left: 330px;
+}
+
+@media (max-width: 899px) {
+  .content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }
 
 /* A slim themed scrollbar for the project page's own scroll container
@@ -67,7 +82,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 28px 16px var(--case-head-pad);
+  padding: 16px 28px 16px 28px;
+}
+
+.root[data-mode="sidebar"] .header {
+  padding-left: 318px;
 }
 
 @media (max-width: 899px) {
@@ -342,6 +361,16 @@
   min-height: 0;
 }
 
+.yearHeader {
+  margin-top: 14px;
+  padding: 10px 10px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink2);
+  border-top: 1px dashed var(--line);
+}
+
 .pj {
   all: unset;
   box-sizing: border-box;
@@ -381,6 +410,11 @@
   text-align: left;
 }
 .pjWip {
+  font-size: 9.5px;
+  color: var(--amber);
+}
+
+.pjStar {
   font-size: 9.5px;
   color: var(--amber);
 }

@@ -4,8 +4,8 @@
 // opens sidebar mode (doesn't navigate) — the sidebar is where you
 // actually jump to that project.
 
-import Image from "next/image";
 import type { Project } from "@/lib/data/projects";
+import { ThemeCoverImage } from "@/components/work/theme-cover-image";
 import s from "./case-nav.module.css";
 
 export function NextProjectTab({
@@ -36,7 +36,13 @@ export function NextProjectTab({
       <span className={s.tabBody}>
         <span className={s.tabThumb} aria-hidden="true">
           {project.heroImage ? (
-            <Image src={project.heroImage} alt="" fill sizes="150px" className="object-cover" />
+            <ThemeCoverImage
+              srcDark={project.heroImage}
+              srcLight={project.heroImageLight}
+              alt=""
+              sizes="150px"
+              className="object-cover"
+            />
           ) : null}
         </span>
         <span className={s.k}>

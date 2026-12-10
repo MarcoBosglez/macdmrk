@@ -13,7 +13,6 @@
 // own content — it's CaseNav, wrapping everything below.
 
 import { useMemo } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { useLocale } from "@/components/providers/locale-provider";
@@ -22,6 +21,7 @@ import { isGithubUrl } from "@/components/work/work-view";
 import { GhIcon } from "@/components/chrome/link-icons";
 import { BackdropDim } from "@/components/chrome/backdrop-dim";
 import { CaseNav } from "@/components/case-nav/CaseNav";
+import { ThemeCoverImage } from "@/components/work/theme-cover-image";
 import caseNavStyles from "@/components/case-nav/case-nav.module.css";
 import { Enlargeable } from "@/components/work/project-figure";
 import { ProjectSections, pick, resolveSections } from "@/components/work/project-sections";
@@ -207,10 +207,10 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
                 className="rounded-[20px]"
                 style={{ aspectRatio: "4 / 3", borderColor: BORDER, background: PANEL }}
               >
-                <Image
-                  src={project.heroImage}
+                <ThemeCoverImage
+                  srcDark={project.heroImage}
+                  srcLight={project.heroImageLight}
                   alt={L(project.title)}
-                  fill
                   sizes="(max-width: 900px) 100vw, 480px"
                   className="object-cover"
                   priority

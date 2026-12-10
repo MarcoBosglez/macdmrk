@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
@@ -10,6 +9,7 @@ import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { localize, type Locale, type Dictionary } from "@/lib/i18n/dictionaries";
 import { ViewPane } from "@/components/chrome/view-pane";
+import { ThemeCoverImage } from "@/components/work/theme-cover-image";
 import type { Project, ProjectCategory } from "@/lib/data/projects";
 
 export function isGithubUrl(url: string) {
@@ -78,10 +78,10 @@ function Cover({
       }}
     >
       {project.heroImage ? (
-        <Image
-          src={project.heroImage}
+        <ThemeCoverImage
+          srcDark={project.heroImage}
+          srcLight={project.heroImageLight}
           alt=""
-          fill
           sizes={sizes}
           className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           priority={priority}

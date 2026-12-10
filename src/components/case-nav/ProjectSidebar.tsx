@@ -50,6 +50,25 @@ export function ProjectSidebar({
   const prev = projects[(currentIndex - 1 + total) % total];
   const next = projects[(currentIndex + 1) % total];
 
+  // Grouped by year, newest first, so it's obvious at a glance which
+  // projects are recent — a project's position in this list (the index
+  // used for its "01"-style number, and for prev/next) still comes from
+  // `projects`' own order, this only changes how they're *bucketed* for
+  // display. Years aren't necessarily contiguous in `projects` (that
+  // order is curated by hand, not sorted), so grouping has to scan the
+  // whole list and collect every project for a year rather than just
+  // watching for the value to change between neighbors.
+  const yearGroups: [number, { p: Project; i: number }[]][] = [];
+  {
+    const byYear = new Map<number, { p: Project; i: number }[]>();
+    projects.forEach((p, i) => {
+      const list = byYear.get(p.startYear);
+      if (list) list.push({ p, i });
+      else byYear.set(p.startYear, [{ p, i }]);
+    });
+    yearGroups.push(...[...byYear.entries()].sort(([a], [b]) => b - a));
+  }
+
   return (
     <>
       {/* Only visible (and interactive) below 900px — see .backdrop's
@@ -83,55 +102,62 @@ export function ProjectSidebar({
           <div className={s.k} style={{ padding: "0 10px 8px" }}>
             {projectsLabel} · {String(total).padStart(2, "0")}
           </div>
-          {projects.map((p, i) => {
-            const isCurrent = i === currentIndex;
-            const wip = p.status?.en === "in progress";
-            const title = pick(p.title, locale);
-            return (
-              <div key={p.slug}>
-                {isCurrent ? (
-                  <div className={`${s.pj} ${s.pjOn}`} aria-current="page" aria-expanded="true">
-                    <span className={s.pjNum}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={s.pjSlug}>{title}</span>
-                    {wip ? <span className={s.pjWip}>wip</span> : null}
-                    <span aria-hidden="true" style={{ fontSize: 10 }}>▾</span>
-                  </div>
-                ) : (
-                  <Link
-                    href={`/work/${p.slug}`}
-                    onClick={onNav}
-                    className={s.pj}
-                    aria-expanded="false"
-                  >
-                    <span className={s.pjNum}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={s.pjSlug}>{title}</span>
-                    {wip ? <span className={s.pjWip}>wip</span> : null}
-                    <span aria-hidden="true" style={{ fontSize: 10 }}>▸</span>
-                  </Link>
-                )}
+          {yearGroups.map(([year, items]) => (
+            <div key={year}>
+              <div className={s.yearHeader}>{year}</div>
+              {items.map(({ p, i }) => {
+                const isCurrent = i === currentIndex;
+                const wip = p.status?.en === "in progress";
+                const title = pick(p.title, locale);
+                return (
+                  <div key={p.slug}>
+                    {isCurrent ? (
+                      <div className={`${s.pj} ${s.pjOn}`} aria-current="page" aria-expanded="true">
+                        <span className={s.pjNum}>{String(i + 1).padStart(2, "0")}</span>
+                        <span className={s.pjSlug}>{title}</span>
+                        {p.featured ? <span className={s.pjStar} aria-hidden="true">★</span> : null}
+                        {wip ? <span className={s.pjWip}>wip</span> : null}
+                        <span aria-hidden="true" style={{ fontSize: 10 }}>▾</span>
+                      </div>
+                    ) : (
+                      <Link
+                        href={`/work/${p.slug}`}
+                        onClick={onNav}
+                        className={s.pj}
+                        aria-expanded="false"
+                      >
+                        <span className={s.pjNum}>{String(i + 1).padStart(2, "0")}</span>
+                        <span className={s.pjSlug}>{title}</span>
+                        {p.featured ? <span className={s.pjStar} aria-hidden="true">★</span> : null}
+                        {wip ? <span className={s.pjWip}>wip</span> : null}
+                        <span aria-hidden="true" style={{ fontSize: 10 }}>▸</span>
+                      </Link>
+                    )}
 
-                {isCurrent && sections.length > 1 ? (
-                  <div className={s.secList}>
-                    {sections.map((sec) => {
-                      const isActive = sec.anchor === activeSection;
-                      return (
-                        <button
-                          key={sec.anchor}
-                          type="button"
-                          className={isActive ? `${s.sec} ${s.secOn}` : s.sec}
-                          onClick={() => onSelectSection(sec.anchor)}
-                          aria-current={isActive ? "location" : undefined}
-                        >
-                          <span className={s.secNum}>{sec.num}</span>
-                          {sec.label}
-                        </button>
-                      );
-                    })}
+                    {isCurrent && sections.length > 1 ? (
+                      <div className={s.secList}>
+                        {sections.map((sec) => {
+                          const isActive = sec.anchor === activeSection;
+                          return (
+                            <button
+                              key={sec.anchor}
+                              type="button"
+                              className={isActive ? `${s.sec} ${s.secOn}` : s.sec}
+                              onClick={() => onSelectSection(sec.anchor)}
+                              aria-current={isActive ? "location" : undefined}
+                            >
+                              <span className={s.secNum}>{sec.num}</span>
+                              {sec.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : null}
                   </div>
-                ) : null}
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
         <div className={s.sideBottom}>

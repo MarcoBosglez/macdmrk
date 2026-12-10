@@ -117,6 +117,9 @@ export type Project = {
   // have one of `url`/`demoUrl` or neither, and that's fine.
   demoUrl?: string;
   heroImage?: string;
+  /** Light-mode art for the same cover — see ThemeCoverImage. Falls
+   *  back to `heroImage` everywhere if a project doesn't have one. */
+  heroImageLight?: string;
   /** Stack/theme chips — shown in the facts row and as "#tag" chips. */
   tags: string[];
 
@@ -147,7 +150,8 @@ const ALL_PROJECTS: Project[] = [
     // url: "https://github.com/dgkim16/ResearchProject-AI-in-Games", // uncomment if the repo is public
     years: "2026",
     startYear: 2026,
-    heroImage: "/work/navmesh-2-5d-cover.webp",
+    heroImage: "/work/navmesh-2-5d-window.webp",
+    heroImageLight: "/work/navmesh-2-5d-window-light.webp",
     tags: ["Game AI", "NavMesh", "A* Pathfinding", "Delaunay Triangulation", "Perlin Noise", "C++"],
     pitch: {
       en: "Three ways to build a navigation mesh, A* with funnel smoothing, and Perlin-noise hills in a C++ game engine. Now being written up as a research paper.",
@@ -346,7 +350,7 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
     ],
-  },
+  }, // 2.5D MESH
 
   {
     slug: "web-portfolio",
@@ -357,8 +361,9 @@ const ALL_PROJECTS: Project[] = [
     url: "https://github.com/MarcoBosglez/macdmrk",
     demoUrl: "https://macdmrk.vercel.app",
     years: "2026",
-    startYear: 2024,
-    heroImage: "/work/web-portfolio.webp",
+    startYear: 2026,
+    heroImage: "/work/web-portfolio-window.webp",
+    heroImageLight: "/work/web-portfolio-window-light.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
     pitch: {
       en: "An interactive web-portfolio and personal hub made with Next.js",
@@ -535,852 +540,7 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
     ],
-  },
-
-  {
-    slug: "spotify-banner",
-    category: "professional",
-    heroImage: "/work/spotify-banner.webp",
-    tags: ["HTML", "CSS", "JavaScript", "GitHub"],
-    title: { en: "Spotify Banner for ONErpm", es: "Banner de Spotify para ONErpm" },
-    kindLabel: { en: "Banner Design", es: "Diseño de Banner" },
-    url: "https://github.com/MarcoBosglez/banner-interactivo",
-    demoUrl: "https://marcobosglez.github.io/banner-interactivo/",
-    years: "2025",
-    startYear: 2025,
-    pitch: {
-      en: "High-visibility Spotify promotional banners for music distribution campaigns, with repeatable release assets.",
-      es: "Banners promocionales de alta visibilidad en Spotify para campañas de distribución musical, con assets reutilizables por lanzamiento.",
-    },
-    tldr: {
-      problem: {
-        en: "Release campaigns needed pixel-perfect promo banners fast, and regenerating them by hand for every release didn't scale.",
-        es: "Las campañas de lanzamiento necesitaban banners promocionales al pixel y con rapidez, y regenerarlos a mano en cada lanzamiento no escalaba.",
-      },
-      built: {
-        en: "Hand-written HTML/CSS banner templates with helper scripts, so swapping artwork and copy per release didn't mean starting over.",
-        es: "Plantillas en HTML/CSS a mano con scripts de apoyo, para que cambiar arte y texto por lanzamiento no significara empezar de cero.",
-      },
-      result: {
-        en: "Reusable promo assets for the label — future releases could be regenerated without a redesign.",
-        es: "Assets promocionales reutilizables para el sello — los lanzamientos futuros podían regenerarse sin rediseñar.",
-      },
-    },
-    role: { en: "design + front-end", es: "diseño + front-end" },
-    timeline: { en: "2025", es: "2025" },
-    team: { en: "solo", es: "en solitario" },
-    status: { en: "shipped", es: "lanzado" },
-    sections: [
-      {
-        label: { en: "why it existed", es: "por qué existió" },
-        headline: {
-          en: "Client Contact",
-          es: "Contacto con el Cliente",
-        },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "Music Distribution company [OneRPM](https://onerpm.com/) approached me to work to design and implement an HTML/CSS/JS banner for one of their recent Spotify campagins. The purpose was to allow Spotify users to interact with the banner in a way they could select an optiom from the custom banner and redirect them to a Spotify custom playlist made by OneRPM.",
-              es: "La distribuidora musical [OneRPM](https://onerpm.com/) me contactó para diseñar e implementar un banner en HTML/CSS/JS para una de sus campañas recientes en Spotify. El objetivo era que los usuarios de Spotify pudieran interactuar con el banner, eligiendo una opción desde el banner personalizado, para ser redirigidos a una playlist personalizada de Spotify hecha por OneRPM.",
-            },
-          },
-          {
-            type: "beforeAfter",
-            before: {
-              en: "one-off banners, redone from scratch each time",
-              es: "banners aislados, rehechos desde cero cada vez",
-            },
-            goal: {
-              en: "reusable promo assets for the label",
-              es: "assets promocionales reutilizables para el sello",
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "what i did", es: "qué hice" },
-        headline: {
-          en: "Design & Implementation",
-          es: "Diseño e Implementación",
-        },
-        blocks: [
-          {
-            type: "bullets",
-            items: {
-              en: [
-                "Designed the banner layouts to campaign spec",
-                "Built them in hand-written HTML/CSS for pixel control",
-                "Wrote helper scripts so assets could be regenerated per release",
-              ],
-              es: [
-                "Diseñé la maquetación de los banners según el brief de campaña",
-                "Los construí en HTML/CSS a mano para control al pixel",
-                "Escribí scripts de apoyo para regenerar los assets por lanzamiento",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "how", es: "cómo" },
-        headline: {
-          en: "Shipped Product",
-          es: "Producto Entregado",
-        },
-        blocks: [
-          {
-            type: "steps",
-            items: {
-              en: [
-                "Layout conversations with client",
-                "Final banner tweaks and iterations",
-              ],
-              es: [
-                "Conversaciones de maquetación con el cliente",
-                "Ajustes e iteraciones finales del banner",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "outcome", es: "resultado" },
-        headline: {
-          en: "Reusable promo assets for the label.",
-          es: "Assets promocionales reutilizables para el sello.",
-        },
-        panel: true,
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "Reusable promo assets for the label — future releases could be regenerated without a redesign.",
-              es: "Assets promocionales reutilizables para el sello — los lanzamientos futuros podían regenerarse sin rediseñar.",
-            },
-          },
-        ],
-      },
-    ],
-  },
-
-  {
-    slug: "aws-rsh",
-    category: "academic",
-    featured: false,
-    heroImage: "/work/aws-rsh-cover.webp",
-    tags: ["React", "Material UI", "Java", "Spring", "Docker"],
-    title: { en: "Amazon Recorder System Helper", es: "Amazon Recorder System Helper" },
-    kindLabel: { en: "AWS Tooling", es: "Herramientas AWS" },
-    url: "https://www.linkedin.com/feed/update/urn:li:activity:6943381454940753920/",
-    years: "2022",
-    startYear: 2022,
-    pitch: {
-      en: "A full-stack Amazon Connect extension my whole class built for Amazon Mexico, so call centers could keep track of every call.",
-      es: "Una extensión full-stack de Amazon Connect que construyó toda mi clase para Amazon México, para que los call centers pudieran llevar registro de cada llamada.",
-    },
-    tldr: {
-      problem: {
-        en: "Amazon Mexico brought a real brief to our class: find new ideas for Amazon Connect, the platform call centers use to handle their calls.",
-        es: "Amazon México le trajo un brief real a nuestra clase: encontrar nuevas ideas para Amazon Connect, la plataforma que usan los call centers para manejar sus llamadas.",
-      },
-      built: {
-        en: "A full-stack extension to make, record and review calls, plus an FAQ that agents could check mid-call. I led the 5-person front-end team.",
-        es: "Una extensión full-stack para hacer, grabar y revisar llamadas, más una sección de preguntas frecuentes que los agentes podían consultar a media llamada. Lideré el equipo de front-end de 5 personas.",
-      },
-      result: {
-        en: "We delivered it, Amazon Mexico really liked it, and we filmed a commercial-style demo of the product.",
-        es: "Lo entregamos, a Amazon México le encantó, y grabamos una demo estilo comercial del producto.",
-      },
-    },
-    role: { en: "front-end team lead", es: "líder de equipo front-end" },
-    timeline: { en: "2022", es: "2022" },
-    team: { en: "~25-person class (5 on front-end)", es: "clase de ~25 personas (5 en front-end)" },
-    status: { en: "delivered", es: "entregado" },
-    sections: [
-      {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "A Real Client in a Classroom", es: "Un Cliente Real en un Salón de Clases" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "In 2022, during one of my last semesters of undergrad at **Tec de Monterrey (ITESM)** in Mexico City, people from Amazon Mexico came to one of my classes to assign us a project. They were looking for fresh ideas for **Amazon Connect**, the platform call centers use to handle all of their calls, recordings, etc.\nThe twist was that the whole class was the team. We simulated a real company: every group owned its own part of the product and we had to communicate constantly to deliver it. Looking back, it was pretty close to the project pipelines I later worked in on real teams.",
-              es: "En 2022, durante uno de mis últimos semestres de licenciatura en el **Tec de Monterrey (ITESM)** en la Ciudad de México, gente de Amazon México vino a una de mis clases a asignarnos un proyecto. Buscaban ideas frescas para **Amazon Connect**, la plataforma que usan los call centers para manejar todas sus llamadas, grabaciones, etc.\nLa particularidad fue que todo el salón era el equipo. Simulamos una empresa real: cada grupo era dueño de su parte del producto y teníamos que comunicarnos constantemente para entregarlo. Visto en retrospectiva, se parecía bastante a los flujos de proyecto en los que luego trabajé en equipos reales.",
-            },
-          },
-          {
-            type: "beforeAfter",
-            goal: {
-              en: [
-                "Give Amazon Mexico new ideas for Amazon Connect",
-                "Build a full-stack product as one class-sized company",
-                "Practice working across teams like on a real project",
-              ],
-              es: [
-                "Darle a Amazon México nuevas ideas para Amazon Connect",
-                "Construir un producto full-stack como una sola empresa del tamaño de la clase",
-                "Practicar el trabajo entre equipos como en un proyecto real",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Idea", es: "Idea" },
-        headline: { en: "Keeping Track of Every Call", es: "Llevando Registro de Cada Llamada" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "As a class, we decided to build a full-stack extension that captures call-center interactions, so a call center can actually keep track of its calls and use them for audits, coaching and performance reviews.\nWe looked at other products in the space for reference and pitched our own ideas on top. Basically: what features would a product like this need to feel complete?",
-              es: "Como clase, decidimos construir una extensión full-stack que capturara las interacciones del call center, para que de verdad pudiera llevar registro de sus llamadas y usarlas para auditorías, coaching y evaluaciones de desempeño.\nVimos otros productos del rubro como referencia y propusimos nuestras propias ideas encima. En resumen: ¿qué funciones necesitaría un producto así para sentirse completo?",
-            },
-          },
-          {
-            type: "bullets",
-            title: { en: "What it could do", es: "Qué podía hacer" },
-            style: "check",
-            items: {
-              en: [
-                "Make and record calls through an API",
-                "Keep a history of calls for audits, coaching and performance reviews",
-                "An FAQ section backed by a database, so agents could quickly answer the questions callers asked",
-              ],
-              es: [
-                "Hacer y grabar llamadas a través de una API",
-                "Mantener un historial de llamadas para auditorías, coaching y evaluaciones de desempeño",
-                "Una sección de preguntas frecuentes respaldada por una base de datos, para que los agentes pudieran responder rápido a lo que preguntaban quienes llamaban",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Team", es: "Equipo" },
-        headline: { en: "A Whole Class as One Company", es: "Un Salón Entero como una Sola Empresa" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "The class, about 25 of us, was split into a **database** team, a **backend** team and a **front-end** team. I was assigned to the front-end group, five of us, though in practice we worked as a front-end/back-end mix to get things connected.\nAlong the way my teammates agreed to make me the leader of the group. Being responsible came naturally to me and I had the skills to keep the team moving, so I took it on.",
-              es: "La clase, unos 25 de nosotros, se dividió en un equipo de **base de datos**, uno de **backend** y uno de **front-end**. A mí me tocó el grupo de front-end, cinco personas, aunque en la práctica trabajamos como una mezcla de front-end/backend para conectar todo.\nEn el camino, mis compañeros decidieron hacerme líder del grupo. Ser responsable me salía natural y tenía las habilidades para mantener al equipo avanzando, así que acepté.",
-            },
-          },
-          {
-            type: "callout",
-            tone: "note",
-            title: { en: "My role", es: "Mi rol" },
-            text: {
-              en: "Front-end team lead: assigning tasks and keeping our group in sync with the database and backend teams. On the code side, I personally built the app's layout and navigation, the main page and the FAQ page.",
-              es: "Líder del equipo de front-end: asignaba tareas y mantenía a nuestro grupo sincronizado con los equipos de base de datos y backend. Del lado del código, yo mismo construí el layout y la navegación de la app, la página principal y la página de preguntas frecuentes.",
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Execution & Teamwork", es: "Ejecución y Trabajo en Equipo" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "**1. Aligning With the Other Teams**\n - Worked with people from the database and backend groups to agree on what the project needed and to put together its architecture before building.",
-              es: "**1. Alineándonos con los Otros Equipos**\n - Trabajé con gente de los grupos de base de datos y backend para acordar qué necesitaba el proyecto y armar su arquitectura antes de construir.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**2. Picking the Layout**\n - We had a lot of ideas for how the app should be laid out. In the end I made the call to go forward with my design: the style that was popular at the time, a big navigation menu on the left, where clicking a section swaps the main panel on the right to that section.",
-              es: "**2. Eligiendo el Layout**\n - Teníamos muchas ideas de cómo debía verse la app. Al final tomé la decisión de avanzar con mi diseño: el estilo popular en ese momento, un menú de navegación grande a la izquierda, donde al hacer clic en una sección cambiaba el panel principal de la derecha a esa sección.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**3. Building the UI**\n - Used **Material UI** for **React** as our base of components, so we started from pieces that already worked and followed modern UI patterns.\n - I personally built that layout and its navigation, plus the **main page** and the **FAQ page**. The rest of the team built their sections on top of it.",
-              es: "**3. Construyendo la UI**\n - Usamos **Material UI** para **React** como base de componentes, así que partimos de piezas que ya funcionaban y seguían patrones modernos de UI.\n - Yo mismo construí ese layout y su navegación, más la **página principal** y la **página de preguntas frecuentes**. El resto del equipo construyó sus secciones encima.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**4. Leading the Front-end Team**\n - Split the work into tasks and assigned them across the five of us, then kept checking in until everything was connected to the backend and database.",
-              es: "**4. Liderando el Equipo de Front-end**\n - Dividí el trabajo en tareas y las repartí entre los cinco, y seguí dando seguimiento hasta que todo quedó conectado con el backend y la base de datos.",
-            },
-          },
-          {
-            type: "challenges",
-            items: [
-              {
-                problem: {
-                  en: "The hardest part wasn't the code. It was keeping a whole class aligned, and coming up with ideas that would actually give users a better experience.",
-                  es: "La parte más difícil no fue el código. Fue mantener a todo un salón alineado, y llegar a ideas que de verdad le dieran a los usuarios una mejor experiencia.",
-                },
-                fix: {
-                  en: "We kept talking with the other teams constantly and looked at how other products solved the same problems before deciding on our own approach.",
-                  es: "Hablamos constantemente con los otros equipos y vimos cómo otros productos resolvían los mismos problemas antes de decidir nuestro propio enfoque.",
-                },
-              },
-            ],
-          },
-          {
-            type: "steps",
-            items: {
-              en: ["Brief from Amazon Mexico", "Architecture across teams", "Layout & UI", "Demo"],
-              es: ["Brief de Amazon México", "Arquitectura entre equipos", "Layout y UI", "Demo"],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "Amazon Mexico Liked It!", es: "¡A Amazon México le gustó!" },
-        panel: true,
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "We finished it! The end product looked like a real, simple platform where users could make and record calls, with an FAQ for agents to lean on during calls. Amazon Mexico really liked it, and we filmed a demo that works like a commercial for the product. It's on my LinkedIn.",
-              es: "¡Lo terminamos! El producto final se veía como una plataforma real y sencilla donde los usuarios podían hacer y grabar llamadas, con una sección de preguntas frecuentes para que los agentes se apoyaran durante las llamadas. A Amazon México le encantó, y grabamos una demo que funciona como comercial del producto. Está en mi LinkedIn.",
-            },
-          },
-          {
-            type: "stats",
-            items: [
-              { value: "~25", label: { en: "Classmates working as one company", es: "Compañeros trabajando como una sola empresa" } },
-              { value: "3", label: { en: "Teams (database, backend, front-end)", es: "Equipos (base de datos, backend, front-end)" } },
-              { value: "5", label: { en: "Person front-end team I led", es: "Personas en el equipo de front-end que lideré" } },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-
-  {
-    slug: "sentiment-analysis",
-    category: "academic",
-    featured: false,
-    heroImage: "/work/sentiment-analysis-cover.webp",
-    tags: ["Python", "NLTK", "NLP", "Bag of Words"],
-    title: { en: "ML Sentiment Analysis", es: "Análisis de Sentimiento con ML" },
-    kindLabel: { en: "NLP Study", es: "Estudio de PLN" },
-    years: "2023",
-    startYear: 2023,
-    pitch: {
-      en: "A university NLP study on mental-health tweets: 625 hand-labeled tweets and a model trained to tell positive from negative.",
-      es: "Un estudio universitario de PLN sobre tweets de salud mental: 625 tweets etiquetados a mano y un modelo entrenado para distinguir lo positivo de lo negativo.",
-    },
-    tldr: {
-      problem: {
-        en: "How many people talk about mental health on social media, and is that conversation more positive or negative?",
-        es: "¿Cuánta gente habla de salud mental en redes sociales, y esa conversación es más positiva o negativa?",
-      },
-      built: {
-        en: "A hand-labeled set of 625 mental-health tweets and a bag-of-words model (Python/NLTK) trained to classify them, benchmarked against another model.",
-        es: "Un conjunto de 625 tweets de salud mental etiquetados a mano y un modelo bag-of-words (Python/NLTK) entrenado para clasificarlos, comparado contra otro modelo.",
-      },
-      result: {
-        en: "Roughly 70–80% accuracy for such a small dataset, and a clear lesson: more and better data would have made it better.",
-        es: "Una precisión de más o menos 70–80% para un dataset tan pequeño, y una lección clara: más y mejores datos lo habrían mejorado.",
-      },
-    },
-    role: { en: "developer + data collection", es: "desarrollador + recolección de datos" },
-    timeline: { en: "2023", es: "2023" },
-    team: { en: "5 people", es: "5 personas" },
-    status: { en: "completed", es: "completado" },
-    sections: [
-      {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Why Mental Health Tweets?", es: "¿Por Qué Tweets de Salud Mental?" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "This was one of the main projects from my time at university, and honestly a fun one. For our class we had to find a big dataset (or scrape one ourselves) and run an NLP study on it.\nWe landed on a dataset with a huge list of tweets from **2018–2019** about pretty much everything: football, news, whatever people were talking about. Out of all those topics, we decided to focus on mental health.",
-              es: "Este fue uno de los proyectos principales de mi época universitaria, y la verdad uno divertido. Para la clase teníamos que encontrar un dataset grande (o hacer scraping de uno nosotros mismos) y correr un estudio de PLN sobre él.\nTerminamos con un dataset con una lista enorme de tweets de **2018–2019** sobre prácticamente de todo: fútbol, noticias, lo que fuera que la gente estuviera comentando. De todos esos temas, decidimos enfocarnos en salud mental.",
-            },
-          },
-          {
-            type: "beforeAfter",
-            goalLabel: { en: "questions", es: "preguntas" },
-            goal: {
-              en: [
-                "How many people actually talk about mental health?",
-                "Is the sentiment around mental health more positive or negative?",
-                "Can a model detect these tweets and classify them as positive or negative?",
-              ],
-              es: [
-                "¿Cuánta gente realmente habla de salud mental?",
-                "¿El sentimiento alrededor de la salud mental es más positivo o negativo?",
-                "¿Puede un modelo detectar estos tweets y clasificarlos como positivos o negativos?",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Data", es: "Datos" },
-        headline: { en: "From Thousands of Tweets to 625", es: "De Miles de Tweets a 625" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "First we filtered the dataset for words we could tie to mental health, like **\"health\"**, **\"depression\"**, **\"happiness\"**, **\"meds\"** and others.\nThen came the slow part: we went through the results by hand and ended up with **625 tweets**, each one read and labeled by a person. I personally did a lot of this labeling.",
-              es: "Primero filtramos el dataset por palabras que pudiéramos asociar a salud mental, como **\"health\"**, **\"depression\"**, **\"happiness\"**, **\"meds\"** y otras.\nLuego vino la parte lenta: revisamos los resultados a mano y terminamos con **625 tweets**, cada uno leído y etiquetado por una persona. Yo hice personalmente gran parte de ese etiquetado.",
-            },
-          },
-          {
-            type: "bullets",
-            title: { en: "Labels we used", es: "Etiquetas que usamos" },
-            style: "dot",
-            items: {
-              en: ["Positive", "Negative", "Depressed", "Happy", "…plus a few other classification labels"],
-              es: ["Positivo", "Negativo", "Deprimido", "Feliz", "…más algunas otras etiquetas de clasificación"],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Building & Training the Model", es: "Construyendo y Entrenando el Modelo" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "**1. Filtering**\n - Narrowed the full tweet dataset down to tweets with mental-health keywords.",
-              es: "**1. Filtrado**\n - Redujimos el dataset completo de tweets a solo los que tenían palabras clave de salud mental.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**2. Hand-Labeling**\n - Read and labeled each of the 625 tweets, so the model had real human judgment to learn from.",
-              es: "**2. Etiquetado a Mano**\n - Leímos y etiquetamos cada uno de los 625 tweets, para que el modelo tuviera juicio humano real del cual aprender.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**3. Training the Model**\n - Used **Python** and **NLTK** with a **bag-of-words** approach: each tweet becomes a count of the words in it, and those words get identified as positive or negative.\n - On top of that, we built and trained a model to classify the tweets.",
-              es: "**3. Entrenando el Modelo**\n - Usamos **Python** y **NLTK** con un enfoque de **bag-of-words**: cada tweet se convierte en un conteo de las palabras que contiene, y esas palabras se identifican como positivas o negativas.\n - Sobre eso, construimos y entrenamos un modelo para clasificar los tweets.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**4. Benchmarking**\n - Compared our model against another model to see how it held up.",
-              es: "**4. Comparación**\n - Comparamos nuestro modelo contra otro modelo para ver cómo se sostenía.",
-            },
-          },
-          {
-            type: "callout",
-            tone: "note",
-            title: { en: "My role", es: "Mi rol" },
-            text: {
-              en: "One of the main developers and data collection people: I did a big part of the labeling and also worked on building and training the model.",
-              es: "Uno de los principales desarrolladores y encargados de recolección de datos: hice gran parte del etiquetado y también trabajé en construir y entrenar el modelo.",
-            },
-          },
-          {
-            type: "steps",
-            items: {
-              en: ["Find a dataset", "Filter", "Hand-label", "Train", "Benchmark"],
-              es: ["Encontrar un dataset", "Filtrar", "Etiquetar a mano", "Entrenar", "Comparar"],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Lessons", es: "Lecciones" },
-        headline: { en: "What Held the Model Back", es: "Qué Limitó al Modelo" },
-        blocks: [
-          {
-            type: "challenges",
-            items: [
-              {
-                problem: {
-                  en: "625 tweets was too little. With that few examples, further training didn't push the accuracy very far.",
-                  es: "625 tweets era muy poco. Con tan pocos ejemplos, seguir entrenando no mejoraba mucho la precisión.",
-                },
-                fix: {
-                  en: "Next time: a much larger set of tweets to train on.",
-                  es: "La próxima vez: un conjunto mucho más grande de tweets para entrenar.",
-                },
-              },
-              {
-                problem: {
-                  en: "Our data could have been better. Keyword filtering pulls in a lot of noise, and mental-health language is subtle.",
-                  es: "Nuestros datos pudieron ser mejores. Filtrar por palabras clave trae mucho ruido, y el lenguaje de salud mental es sutil.",
-                },
-                fix: {
-                  en: "Cleaner, more carefully selected data would likely matter as much as the model itself.",
-                  es: "Datos más limpios y mejor seleccionados probablemente importarían tanto como el modelo mismo.",
-                },
-              },
-            ],
-          },
-        ],
-      },
-      {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "A Nice Accuracy, With Room to Grow", es: "Una Buena Precisión, Con Espacio para Crecer" },
-        panel: true,
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "Even with a small dataset, we got a nice accuracy, somewhere around 70–80%. When we benchmarked it against another model, ours could have been better, but that comparison is exactly what showed us where the data was holding it back.",
-              es: "Incluso con un dataset pequeño, logramos una buena precisión, alrededor de 70–80%. Cuando lo comparamos contra otro modelo, el nuestro pudo haber sido mejor, pero esa comparación fue justo lo que nos mostró dónde nos estaban limitando los datos.",
-            },
-          },
-          {
-            type: "stats",
-            items: [
-              { value: "625", label: { en: "Tweets labeled by hand", es: "Tweets etiquetados a mano" } },
-              { value: "~70–80%", label: { en: "Model accuracy", es: "Precisión del modelo" } },
-              { value: "5", label: { en: "Person team", es: "Personas en el equipo" } },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-
-  {
-    slug: "rock-em",
-    category: "academic",
-    featured: false,
-    heroImage: "/work/rock-em-cover.webp",
-    tags: ["C++", "Behavior Trees", "Game AI", "DirectX", "Blender"],
-    title: { en: "Rock 'Em", es: "Rock 'Em" },
-    kindLabel: { en: "Master's Project", es: "Proyecto de Maestría" },
-    years: "2026",
-    startYear: 2026,
-    pitch: {
-      en: "A boxing match fought entirely by AI: two behavior-tree boxers, a crowd of 96 fans, moving spotlights and cartoon KO birds. Nothing is scripted.",
-      es: "Una pelea de box peleada enteramente por IA: dos boxeadores con árboles de comportamiento, una multitud de 96 fans, reflectores en movimiento y pájaros de KO estilo caricatura. Nada está guionado.",
-    },
-    tldr: {
-      problem: {
-        en: "Build a 3D simulation for DigiPen's AI for Games course that puts game AI techniques into practice.",
-        es: "Construir una simulación 3D para el curso de IA para Videojuegos de DigiPen que pusiera en práctica técnicas de IA de videojuegos.",
-      },
-      built: {
-        en: "A Rock 'Em Sock 'Em-inspired boxing match in C++ where 5 behavior trees drive the boxers, the crowd, the lights and the KO birds.",
-        es: "Una pelea de box inspirada en Rock 'Em Sock 'Em hecha en C++, donde 5 árboles de comportamiento manejan a los boxeadores, la multitud, las luces y los pájaros de KO.",
-      },
-      result: {
-        en: "Voted one of the top 4 most fun projects in the class, winning the extra credit contest.",
-        es: "Votado como uno de los 4 proyectos más divertidos de la clase, ganando el concurso de puntos extra.",
-      },
-    },
-    role: { en: "developer", es: "desarrollador" },
-    timeline: { en: "2026 · ~40 hours", es: "2026 · ~40 horas" },
-    team: { en: "solo", es: "solo" },
-    status: { en: "completed", es: "completado" },
-    sections: [
-      {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Boxing Robots, Run by AI", es: "Robots Boxeadores, Manejados por IA" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "This was a project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. The assignment: build a 3D simulation that shows off game AI techniques.\nI went with a boxing match inspired by the classic **Rock 'Em Sock 'Em Robots** toy. The catch I gave myself was that nothing is scripted. Every punch, block, retreat and victory dance had to come from the agents' own decisions.",
-              es: "Este fue un proyecto para el curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. La tarea: construir una simulación 3D que mostrara técnicas de IA de videojuegos.\nElegí una pelea de box inspirada en el clásico juguete **Rock 'Em Sock 'Em Robots**. La restricción que me puse fue que nada estuviera guionado. Cada golpe, bloqueo, retirada y baile de victoria tenía que venir de las decisiones propias de los agentes.",
-            },
-          },
-          {
-            type: "beforeAfter",
-            goal: {
-              en: [
-                "Put behavior trees and blackboards into practice",
-                "Make fights that play out differently every time",
-                "Have the whole arena react to the match, not just the boxers",
-              ],
-              es: [
-                "Poner en práctica árboles de comportamiento y blackboards",
-                "Lograr peleas que se desarrollen distinto cada vez",
-                "Que toda la arena reaccione a la pelea, no solo los boxeadores",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "The Match", es: "La Pelea" },
-        headline: { en: "Two Boxers, One Ring, ~100 Fans", es: "Dos Boxeadores, Un Ring, ~100 Fans" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "Two NPC boxers, Red and Blue, fight each other while the rest of the arena reacts to how the match is going.",
-              es: "Dos boxeadores NPC, Rojo y Azul, pelean entre sí mientras el resto de la arena reacciona a cómo va la pelea.",
-            },
-          },
-          {
-            type: "bullets",
-            style: "check",
-            items: {
-              en: [
-                "**Two AI boxers** that punch, block, step in and back off, and do a victory dance when they win",
-                "**96 spectators** on tiered red and blue bleachers. They wave during the fight, and at the end the winning side cheers while the losing side sits still",
-                "**115 ring lights** that follow a leader around a square path, then switch to the winner's color",
-                "**KO birds**: a V formation of birds that circles the knocked-out boxer, cartoon-style",
-              ],
-              es: [
-                "**Dos boxeadores con IA** que golpean, bloquean, avanzan y retroceden, y bailan de victoria cuando ganan",
-                "**96 espectadores** en gradas escalonadas rojas y azules. Agitan los brazos durante la pelea, y al final el lado ganador celebra mientras el lado perdedor se queda quieto",
-                "**115 luces del ring** que siguen a un líder por un camino cuadrado, y luego cambian al color del ganador",
-                "**Pájaros de KO**: una formación en V de pájaros que da vueltas alrededor del boxeador noqueado, estilo caricatura",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Building the Behavior Trees", es: "Construyendo los Árboles de Comportamiento" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "**1. Behavior Trees**\n - Built **5 trees** (Red Boxer, Blue Boxer, Boxing Crowd, Lights, KO Birds) out of about **25 custom nodes**.\n - **Control flow:** Selector, Sequencer, Parallel Sequencer, and a Random Selector that lets the boxers pick a different punch combo each time, so fights don't feel repetitive.\n - **Decorators:** health checks, enemy-health checks, win/lose/match-over checks, delays and repeaters.\n - **Leaf actions:** left/right punch, block, step forward/back, die, victory dance, cheer, wave and the light patterns.",
-              es: "**1. Árboles de Comportamiento**\n - Construí **5 árboles** (Boxeador Rojo, Boxeador Azul, Multitud, Luces, Pájaros de KO) con cerca de **25 nodos personalizados**.\n - **Flujo de control:** Selector, Secuenciador, Secuenciador Paralelo, y un Selector Aleatorio que deja a los boxeadores elegir una combinación de golpes distinta cada vez, para que las peleas no se sientan repetitivas.\n - **Decoradores:** chequeos de vida, chequeos de vida del rival, chequeos de victoria/derrota/fin de pelea, delays y repetidores.\n - **Acciones hoja:** golpe izquierdo/derecho, bloqueo, avanzar/retroceder, morir, baile de victoria, celebrar, saludar y los patrones de luces.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**2. Blackboard Data**\n - Each agent stores its own health, stamina, blocking state and formation slot.\n - Other agents can read that data, which is how a boxer knows its opponent is down.",
-              es: "**2. Datos en el Blackboard**\n - Cada agente guarda su propia vida, resistencia, estado de bloqueo y lugar en la formación.\n - Otros agentes pueden leer esos datos, que es como un boxeador sabe que su rival está noqueado.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**3. Combat Logic**\n - Punches check range against the closest opponent and cost stamina.\n - A blocked hit does a third of the damage, and hits and blocks play different sounds.\n - The boxer's model switches between idle, punch and block poses.",
-              es: "**3. Lógica de Combate**\n - Los golpes verifican el rango contra el rival más cercano y cuestan resistencia.\n - Un golpe bloqueado hace un tercio del daño, y los golpes y bloqueos reproducen sonidos distintos.\n - El modelo del boxeador cambia entre poses de reposo, golpe y bloqueo.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**4. Formation Movement (extra credit)**\n - The ring lights follow a leader around the ring, and the KO birds fly in a wedge formation around the fallen boxer.",
-              es: "**4. Movimiento en Formación (puntos extra)**\n - Las luces del ring siguen a un líder alrededor del ring, y los pájaros de KO vuelan en formación de cuña alrededor del boxeador caído.",
-            },
-          },
-          {
-            type: "steps",
-            items: {
-              en: ["Behavior trees", "Blackboard", "Combat", "Crowd & lights", "KO birds"],
-              es: ["Árboles de comportamiento", "Blackboard", "Combate", "Multitud y luces", "Pájaros de KO"],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Lessons", es: "Lecciones" },
-        headline: { en: "My First Custom Engine", es: "Mi Primer Engine Personalizado" },
-        blocks: [
-          {
-            type: "challenges",
-            items: [
-              {
-                problem: {
-                  en: "This was my first time working in a custom C++ engine (the course's Rabin Engine, built on DirectX) instead of Unity. No visual editor and no live debugging.",
-                  es: "Era la primera vez que trabajaba en un engine personalizado de C++ (el Rabin Engine del curso, construido sobre DirectX) en lugar de Unity. Sin editor visual y sin debugging en vivo.",
-                },
-                fix: {
-                  en: "I positioned models, tuned movement and converted assets by hand. I modeled the boxers myself in **Blender**, exported them to FBX and converted them into the engine's DirectX format, plus WAV audio for punches, blocks, swooshes and crowd ambience.",
-                  es: "Posicioné modelos, ajusté el movimiento y convertí assets a mano. Modelé los boxeadores yo mismo en **Blender**, los exporté a FBX y los convertí al formato DirectX del engine, además de audio WAV para golpes, bloqueos, swooshes y ambiente de multitud.",
-                },
-              },
-            ],
-          },
-          {
-            type: "callout",
-            tone: "win",
-            title: { en: "What I learned", es: "Lo que aprendí" },
-            text: {
-              en: "Doing everything by hand taught me a lot about how AI decision structures actually run under the hood.",
-              es: "Hacer todo a mano me enseñó mucho sobre cómo funcionan en realidad las estructuras de decisión de IA por dentro.",
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "Top 4 Most Fun in Class!", es: "¡Top 4 Más Divertido de la Clase!" },
-        panel: true,
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "The final match runs entirely on its own: the boxers fight, the crowd reacts, the lights crown the winner and the birds circle whoever got knocked out.\nThe class voted it one of the **top 4 most fun projects**, which won the extra credit contest.",
-              es: "La pelea final corre completamente sola: los boxeadores pelean, la multitud reacciona, las luces coronan al ganador y los pájaros rodean a quien haya sido noqueado.\nLa clase lo votó como uno de los **4 proyectos más divertidos**, lo que ganó el concurso de puntos extra.",
-            },
-          },
-          {
-            type: "stats",
-            items: [
-              { value: "Top 4", label: { en: "Most fun, by class vote", es: "Más divertido, según votación de la clase" } },
-              { value: "5", label: { en: "Behavior trees", es: "Árboles de comportamiento" } },
-              { value: "~25", label: { en: "Custom nodes", es: "Nodos personalizados" } },
-              { value: "96", label: { en: "Spectators reacting", es: "Espectadores reaccionando" } },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-
-  {
-    slug: "steam-dataset-project",
-    category: "academic",
-    featured: false,
-    hidden: false,
-    heroImage: "/work/steam-dataset-cover.webp",
-    tags: ["Python", "Polars", "Numpy", "Data Analysis"],
-    title: { en: "Steam Data Set Project", es: "Proyecto Dataset de Steam" },
-    kindLabel: { en: "Master's Project", es: "Proyecto de Maestría" },
-    years: "2026",
-    startYear: 2026,
-    pitch: {
-      en: "An ongoing group data-analysis project exploring a 100K+ Steam games dataset and 194K+ reviews to examine whether game support correlates with player reach and reviews.",
-      es: "Un proyecto grupal de análisis de datos sobre un dataset de 100K+ juegos de Steam y 194K+ reseñas para analizar si el soporte del juego se relaciona con alcance y reseñas.",
-    },
-    tldr: {
-      problem: {
-        en: "Game developers benefit from knowing whether investing in support features (languages, platforms, modding) actually matters to players.",
-        es: "A los desarrolladores les sirve saber si invertir en soporte (idiomas, plataformas, modding) realmente importa a los jugadores.",
-      },
-      built: {
-        en: "A Python/Polars analysis workflow across 100K+ games and 194K+ fetched Steam reviews to test support and review patterns.",
-        es: "Un flujo de análisis en Python y Polars sobre 100K+ juegos y 194K+ reseñas obtenidas de Steam para evaluar patrones de soporte y reseñas.",
-      },
-      result: {
-        en: "Found that players rarely mention support directly in reviews, leading us to measure reach across 10+ review thresholds instead.",
-        es: "Observamos que los jugadores casi no mencionan el soporte en reseñas, por lo que medimos alcance en juegos con 10+ reseñas frente a niveles de soporte.",
-      },
-    },
-    role: { en: "researcher + developer", es: "investigador + desarrollador" },
-    timeline: { en: "2026", es: "2026" },
-    team: { en: "4-person team", es: "equipo de 4 personas" },
-    status: { en: "in progress", es: "en progreso" },
-    sections: [
-      {
-        label: { en: "why it existed", es: "por qué existió" },
-        headline: {
-          en: "Built for DigiPen's MSCS Data Analysis course with a 100K+ entry dataset and a shared interest in games.",
-          es: "Realizado para el curso de Análisis de Datos en la maestría MSCS de DigiPen con un dataset de 100K+ registros e interés compartido en videojuegos.",
-        },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "Our four-person team needed a dataset of at least 100,000 rows to apply data-analysis techniques in class, and games were a natural fit for everyone.",
-              es: "Nuestro equipo de cuatro personas necesitaba un dataset de al menos 100,000 filas para aplicar técnicas del curso, y los videojuegos encajaban bien con el grupo.",
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "what i did", es: "qué hice" },
-        headline: {
-          en: "Used Jupyter Notebook and Polars in Python to explore 100K+ titles and 194K+ Steam reviews around game support.",
-          es: "Usé Jupyter Notebook y Polars en Python para analizar 100K+ títulos y 194K+ reseñas de Steam en torno al soporte de juegos.",
-        },
-        blocks: [
-          {
-            type: "bullets",
-            items: {
-              en: [
-                "Investigated whether broader support (languages, platforms, modding) aligns with stronger review outcomes",
-                "Collected over 194K reviews via Steam's public API to supplement the game catalog",
-                "Cleaned data, engineered features, and analyzed groups and sentiment in Python/Polars",
-              ],
-              es: [
-                "Analicé si un mayor soporte (idiomas, plataformas, modding) se relaciona con mejores reseñas",
-                "Obtuve más de 194K reseñas desde la API pública de Steam para complementar el catálogo",
-                "Limpié datos, creé variables útiles y analicé grupos y sentimiento con Python y Polars",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "how", es: "cómo" },
-        headline: {
-          en: "Structured across milestones from data collection and cleaning to feature engineering and analysis.",
-          es: "Organizado por hitos desde recolección y limpieza de datos hasta ingeniería de variables y análisis.",
-        },
-        blocks: [
-          {
-            type: "steps",
-            items: {
-              en: [
-                "Gathered the 100K+ game dataset and pulled 194K+ reviews from Steam's public API",
-                "Cleaned missing/inconsistent fields and prepared structured datasets in Polars",
-                "Engineered support and engagement features for group comparisons and sentiment checks",
-                "Running further modeling and milestone evaluations [TODO: update current milestone status]",
-              ],
-              es: [
-                "Reunimos el dataset de 100K+ juegos y extrajimos 194K+ reseñas de la API pública de Steam",
-                "Limpiamos campos inconsistentes y preparamos estructuras tabulares con Polars",
-                "Creamos variables de soporte y alcance para comparar grupos y revisar sentimiento",
-                "Continuamos con análisis y cierres de hitos [TODO: actualiza el estado actual del hito]",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "hard parts", es: "lo difícil" },
-        headline: {
-          en: "Players rarely write reviews about support—even when support matters.",
-          es: "Los jugadores rara vez escriben reseñas sobre soporte, incluso cuando importa.",
-        },
-        blocks: [
-          {
-            type: "challenges",
-            items: [
-              {
-                problem: {
-                  en: "Review text didn't directly talk about game support enough to rely on review mentions alone.",
-                  es: "El texto de las reseñas no mencionaba lo suficiente el soporte como para depender solo de menciones directas.",
-                },
-                fix: {
-                  en: "Used reach—specifically games hitting 10+ reviews—as a proxy metric compared across support levels.",
-                  es: "Usamos el alcance—juegos que superan las 10+ reseñas—como métrica comparativa entre niveles de soporte.",
-                },
-              },
-            ],
-          },
-        ],
-      },
-      {
-        label: { en: "outcome", es: "resultado" },
-        headline: {
-          en: "Ongoing analysis with early findings on reach and support.",
-          es: "Análisis en curso con primeros hallazgos sobre alcance y soporte.",
-        },
-        panel: true,
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "Active project—I'll update this section with final numbers and conclusions as we finish the remaining milestones.",
-              es: "Proyecto activo; actualizaré esta sección con métricas finales y conclusiones al cerrar los siguientes hitos.",
-            },
-          },
-        ],
-      },
-    ],
-  },
+  }, // WEB PORTFOLIO
 
   {
     slug: "how-predictable-is-mma",
@@ -1391,7 +551,8 @@ const ALL_PROJECTS: Project[] = [
     // url: "https://github.com/MarcoBosglez/...", // add if you push the notebook
     years: "2026",
     startYear: 2026,
-    heroImage: "/work/ufc-mma-prediction-cover.webp", // e.g. the results bar chart or the title slide
+    heroImage: "/work/mma-prediction-window.webp",
+    heroImageLight: "/work/mma-prediction-window-light.webp",
     tags: ["Python", "pandas", "scikit-learn", "matplotlib", "Jupyter", "Markov Chains"],
     pitch: {
       en: "Comparing machine learning models to betting odds in UFC fight prediction",
@@ -1550,13 +711,159 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
     ],
-  },
+  }, // MMA PREDICT
+
+  {
+    slug: "steam-dataset-project",
+    category: "academic",
+    featured: false,
+    hidden: false,
+    heroImage: "/work/steam-reviews-window.webp",
+    heroImageLight: "/work/steam-reviews-window-light.webp",
+    tags: ["Python", "Polars", "Numpy", "Data Analysis"],
+    title: { en: "Steam Data Set Project", es: "Proyecto Dataset de Steam" },
+    kindLabel: { en: "Master's Project", es: "Proyecto de Maestría" },
+    years: "2026",
+    startYear: 2026,
+    pitch: {
+      en: "An ongoing group data-analysis project exploring a 100K+ Steam games dataset and 194K+ reviews to examine whether game support correlates with player reach and reviews.",
+      es: "Un proyecto grupal de análisis de datos sobre un dataset de 100K+ juegos de Steam y 194K+ reseñas para analizar si el soporte del juego se relaciona con alcance y reseñas.",
+    },
+    tldr: {
+      problem: {
+        en: "Game developers benefit from knowing whether investing in support features (languages, platforms, modding) actually matters to players.",
+        es: "A los desarrolladores les sirve saber si invertir en soporte (idiomas, plataformas, modding) realmente importa a los jugadores.",
+      },
+      built: {
+        en: "A Python/Polars analysis workflow across 100K+ games and 194K+ fetched Steam reviews to test support and review patterns.",
+        es: "Un flujo de análisis en Python y Polars sobre 100K+ juegos y 194K+ reseñas obtenidas de Steam para evaluar patrones de soporte y reseñas.",
+      },
+      result: {
+        en: "Found that players rarely mention support directly in reviews, leading us to measure reach across 10+ review thresholds instead.",
+        es: "Observamos que los jugadores casi no mencionan el soporte en reseñas, por lo que medimos alcance en juegos con 10+ reseñas frente a niveles de soporte.",
+      },
+    },
+    role: { en: "researcher + developer", es: "investigador + desarrollador" },
+    timeline: { en: "2026", es: "2026" },
+    team: { en: "4-person team", es: "equipo de 4 personas" },
+    status: { en: "done", es: "acabado" },
+    sections: [
+      {
+        label: { en: "why it existed", es: "por qué existió" },
+        headline: {
+          en: "Built for DigiPen's MSCS Data Analysis course with a 100K+ entry dataset and a shared interest in games.",
+          es: "Realizado para el curso de Análisis de Datos en la maestría MSCS de DigiPen con un dataset de 100K+ registros e interés compartido en videojuegos.",
+        },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Our four-person team needed a dataset of at least 100,000 rows to apply data-analysis techniques in class, and games were a natural fit for everyone.",
+              es: "Nuestro equipo de cuatro personas necesitaba un dataset de al menos 100,000 filas para aplicar técnicas del curso, y los videojuegos encajaban bien con el grupo.",
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "what i did", es: "qué hice" },
+        headline: {
+          en: "Used Jupyter Notebook and Polars in Python to explore 100K+ titles and 194K+ Steam reviews around game support.",
+          es: "Usé Jupyter Notebook y Polars en Python para analizar 100K+ títulos y 194K+ reseñas de Steam en torno al soporte de juegos.",
+        },
+        blocks: [
+          {
+            type: "bullets",
+            items: {
+              en: [
+                "Investigated whether broader support (languages, platforms, modding) aligns with stronger review outcomes",
+                "Collected over 194K reviews via Steam's public API to supplement the game catalog",
+                "Cleaned data, engineered features, and analyzed groups and sentiment in Python/Polars",
+              ],
+              es: [
+                "Analicé si un mayor soporte (idiomas, plataformas, modding) se relaciona con mejores reseñas",
+                "Obtuve más de 194K reseñas desde la API pública de Steam para complementar el catálogo",
+                "Limpié datos, creé variables útiles y analicé grupos y sentimiento con Python y Polars",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "how", es: "cómo" },
+        headline: {
+          en: "Structured across milestones from data collection and cleaning to feature engineering and analysis.",
+          es: "Organizado por hitos desde recolección y limpieza de datos hasta ingeniería de variables y análisis.",
+        },
+        blocks: [
+          {
+            type: "steps",
+            items: {
+              en: [
+                "Gathered the 100K+ game dataset and pulled 194K+ reviews from Steam's public API",
+                "Cleaned missing/inconsistent fields and prepared structured datasets in Polars",
+                "Engineered support and engagement features for group comparisons and sentiment checks",
+                "Running further modeling and milestone evaluations [TODO: update current milestone status]",
+              ],
+              es: [
+                "Reunimos el dataset de 100K+ juegos y extrajimos 194K+ reseñas de la API pública de Steam",
+                "Limpiamos campos inconsistentes y preparamos estructuras tabulares con Polars",
+                "Creamos variables de soporte y alcance para comparar grupos y revisar sentimiento",
+                "Continuamos con análisis y cierres de hitos [TODO: actualiza el estado actual del hito]",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "hard parts", es: "lo difícil" },
+        headline: {
+          en: "Players rarely write reviews about support—even when support matters.",
+          es: "Los jugadores rara vez escriben reseñas sobre soporte, incluso cuando importa.",
+        },
+        blocks: [
+          {
+            type: "challenges",
+            items: [
+              {
+                problem: {
+                  en: "Review text didn't directly talk about game support enough to rely on review mentions alone.",
+                  es: "El texto de las reseñas no mencionaba lo suficiente el soporte como para depender solo de menciones directas.",
+                },
+                fix: {
+                  en: "Used reach—specifically games hitting 10+ reviews—as a proxy metric compared across support levels.",
+                  es: "Usamos el alcance—juegos que superan las 10+ reseñas—como métrica comparativa entre niveles de soporte.",
+                },
+              },
+            ],
+          },
+        ],
+      },
+      {
+        label: { en: "outcome", es: "resultado" },
+        headline: {
+          en: "Ongoing analysis with early findings on reach and support.",
+          es: "Análisis en curso con primeros hallazgos sobre alcance y soporte.",
+        },
+        panel: true,
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Active project—I'll update this section with final numbers and conclusions as we finish the remaining milestones.",
+              es: "Proyecto activo; actualizaré esta sección con métricas finales y conclusiones al cerrar los siguientes hitos.",
+            },
+          },
+        ],
+      },
+    ],
+  }, // STEAM DATASET
 
   {
     slug: "a-star-pathfinding",
     category: "academic",
     featured: false,
-    heroImage: "/work/pathfinding-cover.webp",
+    heroImage: "/work/astar-pathfinding-window.webp",
+    heroImageLight: "/work/astar-pathfinding-window-light.webp",
     tags: ["C++20", "A* Algorithm", "Pathfinding", "Game AI"],
     title: { en: "A* Pathfinding", es: "Pathfinding con A*" },
     kindLabel: { en: "Master's Project", es: "Proyecto de Maestría" },
@@ -1756,18 +1063,884 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
     ],
-  },
+  }, // A*
+
+  {
+    slug: "rock-em",
+    category: "academic",
+    featured: false,
+    heroImage: "/work/rock-em-robots-window.webp",
+    heroImageLight: "/work/rock-em-robots-window-light.webp",
+    tags: ["C++", "Behavior Trees", "Game AI", "DirectX", "Blender"],
+    title: { en: "Rock 'Em", es: "Rock 'Em" },
+    kindLabel: { en: "Master's Project", es: "Proyecto de Maestría" },
+    years: "2026",
+    startYear: 2026,
+    pitch: {
+      en: "A boxing match fought entirely by AI: two behavior-tree boxers, a crowd of 96 fans, moving spotlights and cartoon KO birds. Nothing is scripted.",
+      es: "Una pelea de box peleada enteramente por IA: dos boxeadores con árboles de comportamiento, una multitud de 96 fans, reflectores en movimiento y pájaros de KO estilo caricatura. Nada está guionado.",
+    },
+    tldr: {
+      problem: {
+        en: "Build a 3D simulation for DigiPen's AI for Games course that puts game AI techniques into practice.",
+        es: "Construir una simulación 3D para el curso de IA para Videojuegos de DigiPen que pusiera en práctica técnicas de IA de videojuegos.",
+      },
+      built: {
+        en: "A Rock 'Em Sock 'Em-inspired boxing match in C++ where 5 behavior trees drive the boxers, the crowd, the lights and the KO birds.",
+        es: "Una pelea de box inspirada en Rock 'Em Sock 'Em hecha en C++, donde 5 árboles de comportamiento manejan a los boxeadores, la multitud, las luces y los pájaros de KO.",
+      },
+      result: {
+        en: "Voted one of the top 4 most fun projects in the class, winning the extra credit contest.",
+        es: "Votado como uno de los 4 proyectos más divertidos de la clase, ganando el concurso de puntos extra.",
+      },
+    },
+    role: { en: "developer", es: "desarrollador" },
+    timeline: { en: "2026 · ~40 hours", es: "2026 · ~40 horas" },
+    team: { en: "solo", es: "solo" },
+    status: { en: "completed", es: "completado" },
+    sections: [
+      {
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Boxing Robots, Run by AI", es: "Robots Boxeadores, Manejados por IA" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "This was a project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. The assignment: build a 3D simulation that shows off game AI techniques.\nI went with a boxing match inspired by the classic **Rock 'Em Sock 'Em Robots** toy. The catch I gave myself was that nothing is scripted. Every punch, block, retreat and victory dance had to come from the agents' own decisions.",
+              es: "Este fue un proyecto para el curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. La tarea: construir una simulación 3D que mostrara técnicas de IA de videojuegos.\nElegí una pelea de box inspirada en el clásico juguete **Rock 'Em Sock 'Em Robots**. La restricción que me puse fue que nada estuviera guionado. Cada golpe, bloqueo, retirada y baile de victoria tenía que venir de las decisiones propias de los agentes.",
+            },
+          },
+          {
+            type: "beforeAfter",
+            goal: {
+              en: [
+                "Put behavior trees and blackboards into practice",
+                "Make fights that play out differently every time",
+                "Have the whole arena react to the match, not just the boxers",
+              ],
+              es: [
+                "Poner en práctica árboles de comportamiento y blackboards",
+                "Lograr peleas que se desarrollen distinto cada vez",
+                "Que toda la arena reaccione a la pelea, no solo los boxeadores",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "The Match", es: "La Pelea" },
+        headline: { en: "Two Boxers, One Ring, ~100 Fans", es: "Dos Boxeadores, Un Ring, ~100 Fans" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Two NPC boxers, Red and Blue, fight each other while the rest of the arena reacts to how the match is going.",
+              es: "Dos boxeadores NPC, Rojo y Azul, pelean entre sí mientras el resto de la arena reacciona a cómo va la pelea.",
+            },
+          },
+          {
+            type: "bullets",
+            style: "check",
+            items: {
+              en: [
+                "**Two AI boxers** that punch, block, step in and back off, and do a victory dance when they win",
+                "**96 spectators** on tiered red and blue bleachers. They wave during the fight, and at the end the winning side cheers while the losing side sits still",
+                "**115 ring lights** that follow a leader around a square path, then switch to the winner's color",
+                "**KO birds**: a V formation of birds that circles the knocked-out boxer, cartoon-style",
+              ],
+              es: [
+                "**Dos boxeadores con IA** que golpean, bloquean, avanzan y retroceden, y bailan de victoria cuando ganan",
+                "**96 espectadores** en gradas escalonadas rojas y azules. Agitan los brazos durante la pelea, y al final el lado ganador celebra mientras el lado perdedor se queda quieto",
+                "**115 luces del ring** que siguen a un líder por un camino cuadrado, y luego cambian al color del ganador",
+                "**Pájaros de KO**: una formación en V de pájaros que da vueltas alrededor del boxeador noqueado, estilo caricatura",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Building the Behavior Trees", es: "Construyendo los Árboles de Comportamiento" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "**1. Behavior Trees**\n - Built **5 trees** (Red Boxer, Blue Boxer, Boxing Crowd, Lights, KO Birds) out of about **25 custom nodes**.\n - **Control flow:** Selector, Sequencer, Parallel Sequencer, and a Random Selector that lets the boxers pick a different punch combo each time, so fights don't feel repetitive.\n - **Decorators:** health checks, enemy-health checks, win/lose/match-over checks, delays and repeaters.\n - **Leaf actions:** left/right punch, block, step forward/back, die, victory dance, cheer, wave and the light patterns.",
+              es: "**1. Árboles de Comportamiento**\n - Construí **5 árboles** (Boxeador Rojo, Boxeador Azul, Multitud, Luces, Pájaros de KO) con cerca de **25 nodos personalizados**.\n - **Flujo de control:** Selector, Secuenciador, Secuenciador Paralelo, y un Selector Aleatorio que deja a los boxeadores elegir una combinación de golpes distinta cada vez, para que las peleas no se sientan repetitivas.\n - **Decoradores:** chequeos de vida, chequeos de vida del rival, chequeos de victoria/derrota/fin de pelea, delays y repetidores.\n - **Acciones hoja:** golpe izquierdo/derecho, bloqueo, avanzar/retroceder, morir, baile de victoria, celebrar, saludar y los patrones de luces.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**2. Blackboard Data**\n - Each agent stores its own health, stamina, blocking state and formation slot.\n - Other agents can read that data, which is how a boxer knows its opponent is down.",
+              es: "**2. Datos en el Blackboard**\n - Cada agente guarda su propia vida, resistencia, estado de bloqueo y lugar en la formación.\n - Otros agentes pueden leer esos datos, que es como un boxeador sabe que su rival está noqueado.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**3. Combat Logic**\n - Punches check range against the closest opponent and cost stamina.\n - A blocked hit does a third of the damage, and hits and blocks play different sounds.\n - The boxer's model switches between idle, punch and block poses.",
+              es: "**3. Lógica de Combate**\n - Los golpes verifican el rango contra el rival más cercano y cuestan resistencia.\n - Un golpe bloqueado hace un tercio del daño, y los golpes y bloqueos reproducen sonidos distintos.\n - El modelo del boxeador cambia entre poses de reposo, golpe y bloqueo.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**4. Formation Movement (extra credit)**\n - The ring lights follow a leader around the ring, and the KO birds fly in a wedge formation around the fallen boxer.",
+              es: "**4. Movimiento en Formación (puntos extra)**\n - Las luces del ring siguen a un líder alrededor del ring, y los pájaros de KO vuelan en formación de cuña alrededor del boxeador caído.",
+            },
+          },
+          {
+            type: "steps",
+            items: {
+              en: ["Behavior trees", "Blackboard", "Combat", "Crowd & lights", "KO birds"],
+              es: ["Árboles de comportamiento", "Blackboard", "Combate", "Multitud y luces", "Pájaros de KO"],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Lessons", es: "Lecciones" },
+        headline: { en: "My First Custom Engine", es: "Mi Primer Engine Personalizado" },
+        blocks: [
+          {
+            type: "challenges",
+            items: [
+              {
+                problem: {
+                  en: "This was my first time working in a custom C++ engine (the course's Rabin Engine, built on DirectX) instead of Unity. No visual editor and no live debugging.",
+                  es: "Era la primera vez que trabajaba en un engine personalizado de C++ (el Rabin Engine del curso, construido sobre DirectX) en lugar de Unity. Sin editor visual y sin debugging en vivo.",
+                },
+                fix: {
+                  en: "I positioned models, tuned movement and converted assets by hand. I modeled the boxers myself in **Blender**, exported them to FBX and converted them into the engine's DirectX format, plus WAV audio for punches, blocks, swooshes and crowd ambience.",
+                  es: "Posicioné modelos, ajusté el movimiento y convertí assets a mano. Modelé los boxeadores yo mismo en **Blender**, los exporté a FBX y los convertí al formato DirectX del engine, además de audio WAV para golpes, bloqueos, swooshes y ambiente de multitud.",
+                },
+              },
+            ],
+          },
+          {
+            type: "callout",
+            tone: "win",
+            title: { en: "What I learned", es: "Lo que aprendí" },
+            text: {
+              en: "Doing everything by hand taught me a lot about how AI decision structures actually run under the hood.",
+              es: "Hacer todo a mano me enseñó mucho sobre cómo funcionan en realidad las estructuras de decisión de IA por dentro.",
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "outcome", es: "resultado" },
+        headline: { en: "Top 4 Most Fun in Class!", es: "¡Top 4 Más Divertido de la Clase!" },
+        panel: true,
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "The final match runs entirely on its own: the boxers fight, the crowd reacts, the lights crown the winner and the birds circle whoever got knocked out.\nThe class voted it one of the **top 4 most fun projects**, which won the extra credit contest.",
+              es: "La pelea final corre completamente sola: los boxeadores pelean, la multitud reacciona, las luces coronan al ganador y los pájaros rodean a quien haya sido noqueado.\nLa clase lo votó como uno de los **4 proyectos más divertidos**, lo que ganó el concurso de puntos extra.",
+            },
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "Top 4", label: { en: "Most fun, by class vote", es: "Más divertido, según votación de la clase" } },
+              { value: "5", label: { en: "Behavior trees", es: "Árboles de comportamiento" } },
+              { value: "~25", label: { en: "Custom nodes", es: "Nodos personalizados" } },
+              { value: "96", label: { en: "Spectators reacting", es: "Espectadores reaccionando" } },
+            ],
+          },
+        ],
+      },
+    ],
+  }, // ROCK EM
+
+  {
+    slug: "spotify-banner",
+    category: "professional",
+    heroImage: "/work/spotify-banner-window.webp",
+    heroImageLight: "/work/spotify-banner-window-light.webp",
+    tags: ["HTML", "CSS", "JavaScript", "GitHub"],
+    title: { en: "Spotify Banner for ONErpm", es: "Banner de Spotify para ONErpm" },
+    kindLabel: { en: "Banner Design", es: "Diseño de Banner" },
+    url: "https://github.com/MarcoBosglez/banner-interactivo",
+    demoUrl: "https://marcobosglez.github.io/banner-interactivo/",
+    years: "2025",
+    startYear: 2025,
+    pitch: {
+      en: "High-visibility Spotify promotional banners for music distribution campaigns, with repeatable release assets.",
+      es: "Banners promocionales de alta visibilidad en Spotify para campañas de distribución musical, con assets reutilizables por lanzamiento.",
+    },
+    tldr: {
+      problem: {
+        en: "Release campaigns needed pixel-perfect promo banners fast, and regenerating them by hand for every release didn't scale.",
+        es: "Las campañas de lanzamiento necesitaban banners promocionales al pixel y con rapidez, y regenerarlos a mano en cada lanzamiento no escalaba.",
+      },
+      built: {
+        en: "Hand-written HTML/CSS banner templates with helper scripts, so swapping artwork and copy per release didn't mean starting over.",
+        es: "Plantillas en HTML/CSS a mano con scripts de apoyo, para que cambiar arte y texto por lanzamiento no significara empezar de cero.",
+      },
+      result: {
+        en: "Reusable promo assets for the label — future releases could be regenerated without a redesign.",
+        es: "Assets promocionales reutilizables para el sello — los lanzamientos futuros podían regenerarse sin rediseñar.",
+      },
+    },
+    role: { en: "design + front-end", es: "diseño + front-end" },
+    timeline: { en: "2025", es: "2025" },
+    team: { en: "solo", es: "en solitario" },
+    status: { en: "shipped", es: "lanzado" },
+    sections: [
+      {
+        label: { en: "why it existed", es: "por qué existió" },
+        headline: {
+          en: "Client Contact",
+          es: "Contacto con el Cliente",
+        },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Music Distribution company [OneRPM](https://onerpm.com/) approached me to work to design and implement an HTML/CSS/JS banner for one of their recent Spotify campagins. The purpose was to allow Spotify users to interact with the banner in a way they could select an optiom from the custom banner and redirect them to a Spotify custom playlist made by OneRPM.",
+              es: "La distribuidora musical [OneRPM](https://onerpm.com/) me contactó para diseñar e implementar un banner en HTML/CSS/JS para una de sus campañas recientes en Spotify. El objetivo era que los usuarios de Spotify pudieran interactuar con el banner, eligiendo una opción desde el banner personalizado, para ser redirigidos a una playlist personalizada de Spotify hecha por OneRPM.",
+            },
+          },
+          {
+            type: "beforeAfter",
+            before: {
+              en: "one-off banners, redone from scratch each time",
+              es: "banners aislados, rehechos desde cero cada vez",
+            },
+            goal: {
+              en: "reusable promo assets for the label",
+              es: "assets promocionales reutilizables para el sello",
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "what i did", es: "qué hice" },
+        headline: {
+          en: "Design & Implementation",
+          es: "Diseño e Implementación",
+        },
+        blocks: [
+          {
+            type: "bullets",
+            items: {
+              en: [
+                "Designed the banner layouts to campaign spec",
+                "Built them in hand-written HTML/CSS for pixel control",
+                "Wrote helper scripts so assets could be regenerated per release",
+              ],
+              es: [
+                "Diseñé la maquetación de los banners según el brief de campaña",
+                "Los construí en HTML/CSS a mano para control al pixel",
+                "Escribí scripts de apoyo para regenerar los assets por lanzamiento",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "how", es: "cómo" },
+        headline: {
+          en: "Shipped Product",
+          es: "Producto Entregado",
+        },
+        blocks: [
+          {
+            type: "steps",
+            items: {
+              en: [
+                "Layout conversations with client",
+                "Final banner tweaks and iterations",
+              ],
+              es: [
+                "Conversaciones de maquetación con el cliente",
+                "Ajustes e iteraciones finales del banner",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "outcome", es: "resultado" },
+        headline: {
+          en: "Reusable promo assets for the label.",
+          es: "Assets promocionales reutilizables para el sello.",
+        },
+        panel: true,
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Reusable promo assets for the label — future releases could be regenerated without a redesign.",
+              es: "Assets promocionales reutilizables para el sello — los lanzamientos futuros podían regenerarse sin rediseñar.",
+            },
+          },
+        ],
+      },
+    ],
+  }, // SPOTIFY BANNER
+
+  {
+    slug: "aws-rsh",
+    category: "academic",
+    featured: false,
+    heroImage: "/work/amazon-recorder-window.webp",
+    heroImageLight: "/work/amazon-recorder-window-light.webp",
+    tags: ["React", "Material UI", "Java", "Spring", "Docker"],
+    title: { en: "Amazon Recorder System Helper", es: "Amazon Recorder System Helper" },
+    kindLabel: { en: "AWS Tooling", es: "Herramientas AWS" },
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:6943381454940753920/",
+    years: "2022",
+    startYear: 2022,
+    pitch: {
+      en: "A full-stack Amazon Connect extension my whole class built for Amazon Mexico, so call centers could keep track of every call.",
+      es: "Una extensión full-stack de Amazon Connect que construyó toda mi clase para Amazon México, para que los call centers pudieran llevar registro de cada llamada.",
+    },
+    tldr: {
+      problem: {
+        en: "Amazon Mexico brought a real brief to our class: find new ideas for Amazon Connect, the platform call centers use to handle their calls.",
+        es: "Amazon México le trajo un brief real a nuestra clase: encontrar nuevas ideas para Amazon Connect, la plataforma que usan los call centers para manejar sus llamadas.",
+      },
+      built: {
+        en: "A full-stack extension to make, record and review calls, plus an FAQ that agents could check mid-call. I led the 5-person front-end team.",
+        es: "Una extensión full-stack para hacer, grabar y revisar llamadas, más una sección de preguntas frecuentes que los agentes podían consultar a media llamada. Lideré el equipo de front-end de 5 personas.",
+      },
+      result: {
+        en: "We delivered it, Amazon Mexico really liked it, and we filmed a commercial-style demo of the product.",
+        es: "Lo entregamos, a Amazon México le encantó, y grabamos una demo estilo comercial del producto.",
+      },
+    },
+    role: { en: "front-end team lead", es: "líder de equipo front-end" },
+    timeline: { en: "2022", es: "2022" },
+    team: { en: "~25-person class (5 on front-end)", es: "clase de ~25 personas (5 en front-end)" },
+    status: { en: "delivered", es: "entregado" },
+    sections: [
+      {
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "A Real Client in a Classroom", es: "Un Cliente Real en un Salón de Clases" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "In 2022, during one of my last semesters of undergrad at **Tec de Monterrey (ITESM)** in Mexico City, people from Amazon Mexico came to one of my classes to assign us a project. They were looking for fresh ideas for **Amazon Connect**, the platform call centers use to handle all of their calls, recordings, etc.\nThe twist was that the whole class was the team. We simulated a real company: every group owned its own part of the product and we had to communicate constantly to deliver it. Looking back, it was pretty close to the project pipelines I later worked in on real teams.",
+              es: "En 2022, durante uno de mis últimos semestres de licenciatura en el **Tec de Monterrey (ITESM)** en la Ciudad de México, gente de Amazon México vino a una de mis clases a asignarnos un proyecto. Buscaban ideas frescas para **Amazon Connect**, la plataforma que usan los call centers para manejar todas sus llamadas, grabaciones, etc.\nLa particularidad fue que todo el salón era el equipo. Simulamos una empresa real: cada grupo era dueño de su parte del producto y teníamos que comunicarnos constantemente para entregarlo. Visto en retrospectiva, se parecía bastante a los flujos de proyecto en los que luego trabajé en equipos reales.",
+            },
+          },
+          {
+            type: "beforeAfter",
+            goal: {
+              en: [
+                "Give Amazon Mexico new ideas for Amazon Connect",
+                "Build a full-stack product as one class-sized company",
+                "Practice working across teams like on a real project",
+              ],
+              es: [
+                "Darle a Amazon México nuevas ideas para Amazon Connect",
+                "Construir un producto full-stack como una sola empresa del tamaño de la clase",
+                "Practicar el trabajo entre equipos como en un proyecto real",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Idea", es: "Idea" },
+        headline: { en: "Keeping Track of Every Call", es: "Llevando Registro de Cada Llamada" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "As a class, we decided to build a full-stack extension that captures call-center interactions, so a call center can actually keep track of its calls and use them for audits, coaching and performance reviews.\nWe looked at other products in the space for reference and pitched our own ideas on top. Basically: what features would a product like this need to feel complete?",
+              es: "Como clase, decidimos construir una extensión full-stack que capturara las interacciones del call center, para que de verdad pudiera llevar registro de sus llamadas y usarlas para auditorías, coaching y evaluaciones de desempeño.\nVimos otros productos del rubro como referencia y propusimos nuestras propias ideas encima. En resumen: ¿qué funciones necesitaría un producto así para sentirse completo?",
+            },
+          },
+          {
+            type: "bullets",
+            title: { en: "What it could do", es: "Qué podía hacer" },
+            style: "check",
+            items: {
+              en: [
+                "Make and record calls through an API",
+                "Keep a history of calls for audits, coaching and performance reviews",
+                "An FAQ section backed by a database, so agents could quickly answer the questions callers asked",
+              ],
+              es: [
+                "Hacer y grabar llamadas a través de una API",
+                "Mantener un historial de llamadas para auditorías, coaching y evaluaciones de desempeño",
+                "Una sección de preguntas frecuentes respaldada por una base de datos, para que los agentes pudieran responder rápido a lo que preguntaban quienes llamaban",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Team", es: "Equipo" },
+        headline: { en: "A Whole Class as One Company", es: "Un Salón Entero como una Sola Empresa" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "The class, about 25 of us, was split into a **database** team, a **backend** team and a **front-end** team. I was assigned to the front-end group, five of us, though in practice we worked as a front-end/back-end mix to get things connected.\nAlong the way my teammates agreed to make me the leader of the group. Being responsible came naturally to me and I had the skills to keep the team moving, so I took it on.",
+              es: "La clase, unos 25 de nosotros, se dividió en un equipo de **base de datos**, uno de **backend** y uno de **front-end**. A mí me tocó el grupo de front-end, cinco personas, aunque en la práctica trabajamos como una mezcla de front-end/backend para conectar todo.\nEn el camino, mis compañeros decidieron hacerme líder del grupo. Ser responsable me salía natural y tenía las habilidades para mantener al equipo avanzando, así que acepté.",
+            },
+          },
+          {
+            type: "callout",
+            tone: "note",
+            title: { en: "My role", es: "Mi rol" },
+            text: {
+              en: "Front-end team lead: assigning tasks and keeping our group in sync with the database and backend teams. On the code side, I personally built the app's layout and navigation, the main page and the FAQ page.",
+              es: "Líder del equipo de front-end: asignaba tareas y mantenía a nuestro grupo sincronizado con los equipos de base de datos y backend. Del lado del código, yo mismo construí el layout y la navegación de la app, la página principal y la página de preguntas frecuentes.",
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Execution & Teamwork", es: "Ejecución y Trabajo en Equipo" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "**1. Aligning With the Other Teams**\n - Worked with people from the database and backend groups to agree on what the project needed and to put together its architecture before building.",
+              es: "**1. Alineándonos con los Otros Equipos**\n - Trabajé con gente de los grupos de base de datos y backend para acordar qué necesitaba el proyecto y armar su arquitectura antes de construir.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**2. Picking the Layout**\n - We had a lot of ideas for how the app should be laid out. In the end I made the call to go forward with my design: the style that was popular at the time, a big navigation menu on the left, where clicking a section swaps the main panel on the right to that section.",
+              es: "**2. Eligiendo el Layout**\n - Teníamos muchas ideas de cómo debía verse la app. Al final tomé la decisión de avanzar con mi diseño: el estilo popular en ese momento, un menú de navegación grande a la izquierda, donde al hacer clic en una sección cambiaba el panel principal de la derecha a esa sección.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**3. Building the UI**\n - Used **Material UI** for **React** as our base of components, so we started from pieces that already worked and followed modern UI patterns.\n - I personally built that layout and its navigation, plus the **main page** and the **FAQ page**. The rest of the team built their sections on top of it.",
+              es: "**3. Construyendo la UI**\n - Usamos **Material UI** para **React** como base de componentes, así que partimos de piezas que ya funcionaban y seguían patrones modernos de UI.\n - Yo mismo construí ese layout y su navegación, más la **página principal** y la **página de preguntas frecuentes**. El resto del equipo construyó sus secciones encima.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**4. Leading the Front-end Team**\n - Split the work into tasks and assigned them across the five of us, then kept checking in until everything was connected to the backend and database.",
+              es: "**4. Liderando el Equipo de Front-end**\n - Dividí el trabajo en tareas y las repartí entre los cinco, y seguí dando seguimiento hasta que todo quedó conectado con el backend y la base de datos.",
+            },
+          },
+          {
+            type: "challenges",
+            items: [
+              {
+                problem: {
+                  en: "The hardest part wasn't the code. It was keeping a whole class aligned, and coming up with ideas that would actually give users a better experience.",
+                  es: "La parte más difícil no fue el código. Fue mantener a todo un salón alineado, y llegar a ideas que de verdad le dieran a los usuarios una mejor experiencia.",
+                },
+                fix: {
+                  en: "We kept talking with the other teams constantly and looked at how other products solved the same problems before deciding on our own approach.",
+                  es: "Hablamos constantemente con los otros equipos y vimos cómo otros productos resolvían los mismos problemas antes de decidir nuestro propio enfoque.",
+                },
+              },
+            ],
+          },
+          {
+            type: "steps",
+            items: {
+              en: ["Brief from Amazon Mexico", "Architecture across teams", "Layout & UI", "Demo"],
+              es: ["Brief de Amazon México", "Arquitectura entre equipos", "Layout y UI", "Demo"],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "outcome", es: "resultado" },
+        headline: { en: "Amazon Mexico Liked It!", es: "¡A Amazon México le gustó!" },
+        panel: true,
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "We finished it! The end product looked like a real, simple platform where users could make and record calls, with an FAQ for agents to lean on during calls. Amazon Mexico really liked it, and we filmed a demo that works like a commercial for the product. It's on my LinkedIn.",
+              es: "¡Lo terminamos! El producto final se veía como una plataforma real y sencilla donde los usuarios podían hacer y grabar llamadas, con una sección de preguntas frecuentes para que los agentes se apoyaran durante las llamadas. A Amazon México le encantó, y grabamos una demo que funciona como comercial del producto. Está en mi LinkedIn.",
+            },
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "~25", label: { en: "Classmates working as one company", es: "Compañeros trabajando como una sola empresa" } },
+              { value: "3", label: { en: "Teams (database, backend, front-end)", es: "Equipos (base de datos, backend, front-end)" } },
+              { value: "5", label: { en: "Person front-end team I led", es: "Personas en el equipo de front-end que lideré" } },
+            ],
+          },
+        ],
+      },
+    ],
+  }, // AWS RSH
+
+  {
+    slug: "sentiment-analysis",
+    category: "academic",
+    featured: false,
+    heroImage: "/work/ml-sentiment-window.webp",
+    heroImageLight: "/work/ml-sentiment-window-light.webp",
+    tags: ["Python", "NLTK", "NLP", "Bag of Words"],
+    title: { en: "ML Sentiment Analysis", es: "Análisis de Sentimiento con ML" },
+    kindLabel: { en: "NLP Study", es: "Estudio de PLN" },
+    years: "2023",
+    startYear: 2023,
+    pitch: {
+      en: "A university NLP study on mental-health tweets: 625 hand-labeled tweets and a model trained to tell positive from negative.",
+      es: "Un estudio universitario de PLN sobre tweets de salud mental: 625 tweets etiquetados a mano y un modelo entrenado para distinguir lo positivo de lo negativo.",
+    },
+    tldr: {
+      problem: {
+        en: "How many people talk about mental health on social media, and is that conversation more positive or negative?",
+        es: "¿Cuánta gente habla de salud mental en redes sociales, y esa conversación es más positiva o negativa?",
+      },
+      built: {
+        en: "A hand-labeled set of 625 mental-health tweets and a bag-of-words model (Python/NLTK) trained to classify them, benchmarked against another model.",
+        es: "Un conjunto de 625 tweets de salud mental etiquetados a mano y un modelo bag-of-words (Python/NLTK) entrenado para clasificarlos, comparado contra otro modelo.",
+      },
+      result: {
+        en: "Roughly 70–80% accuracy for such a small dataset, and a clear lesson: more and better data would have made it better.",
+        es: "Una precisión de más o menos 70–80% para un dataset tan pequeño, y una lección clara: más y mejores datos lo habrían mejorado.",
+      },
+    },
+    role: { en: "developer + data collection", es: "desarrollador + recolección de datos" },
+    timeline: { en: "2023", es: "2023" },
+    team: { en: "5 people", es: "5 personas" },
+    status: { en: "completed", es: "completado" },
+    sections: [
+      {
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "Why Mental Health Tweets?", es: "¿Por Qué Tweets de Salud Mental?" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "This was one of the main projects from my time at university, and honestly a fun one. For our class we had to find a big dataset (or scrape one ourselves) and run an NLP study on it.\nWe landed on a dataset with a huge list of tweets from **2018–2019** about pretty much everything: football, news, whatever people were talking about. Out of all those topics, we decided to focus on mental health.",
+              es: "Este fue uno de los proyectos principales de mi época universitaria, y la verdad uno divertido. Para la clase teníamos que encontrar un dataset grande (o hacer scraping de uno nosotros mismos) y correr un estudio de PLN sobre él.\nTerminamos con un dataset con una lista enorme de tweets de **2018–2019** sobre prácticamente de todo: fútbol, noticias, lo que fuera que la gente estuviera comentando. De todos esos temas, decidimos enfocarnos en salud mental.",
+            },
+          },
+          {
+            type: "beforeAfter",
+            goalLabel: { en: "questions", es: "preguntas" },
+            goal: {
+              en: [
+                "How many people actually talk about mental health?",
+                "Is the sentiment around mental health more positive or negative?",
+                "Can a model detect these tweets and classify them as positive or negative?",
+              ],
+              es: [
+                "¿Cuánta gente realmente habla de salud mental?",
+                "¿El sentimiento alrededor de la salud mental es más positivo o negativo?",
+                "¿Puede un modelo detectar estos tweets y clasificarlos como positivos o negativos?",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Data", es: "Datos" },
+        headline: { en: "From Thousands of Tweets to 625", es: "De Miles de Tweets a 625" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "First we filtered the dataset for words we could tie to mental health, like **\"health\"**, **\"depression\"**, **\"happiness\"**, **\"meds\"** and others.\nThen came the slow part: we went through the results by hand and ended up with **625 tweets**, each one read and labeled by a person. I personally did a lot of this labeling.",
+              es: "Primero filtramos el dataset por palabras que pudiéramos asociar a salud mental, como **\"health\"**, **\"depression\"**, **\"happiness\"**, **\"meds\"** y otras.\nLuego vino la parte lenta: revisamos los resultados a mano y terminamos con **625 tweets**, cada uno leído y etiquetado por una persona. Yo hice personalmente gran parte de ese etiquetado.",
+            },
+          },
+          {
+            type: "bullets",
+            title: { en: "Labels we used", es: "Etiquetas que usamos" },
+            style: "dot",
+            items: {
+              en: ["Positive", "Negative", "Depressed", "Happy", "…plus a few other classification labels"],
+              es: ["Positivo", "Negativo", "Deprimido", "Feliz", "…más algunas otras etiquetas de clasificación"],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Building & Training the Model", es: "Construyendo y Entrenando el Modelo" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "**1. Filtering**\n - Narrowed the full tweet dataset down to tweets with mental-health keywords.",
+              es: "**1. Filtrado**\n - Redujimos el dataset completo de tweets a solo los que tenían palabras clave de salud mental.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**2. Hand-Labeling**\n - Read and labeled each of the 625 tweets, so the model had real human judgment to learn from.",
+              es: "**2. Etiquetado a Mano**\n - Leímos y etiquetamos cada uno de los 625 tweets, para que el modelo tuviera juicio humano real del cual aprender.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**3. Training the Model**\n - Used **Python** and **NLTK** with a **bag-of-words** approach: each tweet becomes a count of the words in it, and those words get identified as positive or negative.\n - On top of that, we built and trained a model to classify the tweets.",
+              es: "**3. Entrenando el Modelo**\n - Usamos **Python** y **NLTK** con un enfoque de **bag-of-words**: cada tweet se convierte en un conteo de las palabras que contiene, y esas palabras se identifican como positivas o negativas.\n - Sobre eso, construimos y entrenamos un modelo para clasificar los tweets.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**4. Benchmarking**\n - Compared our model against another model to see how it held up.",
+              es: "**4. Comparación**\n - Comparamos nuestro modelo contra otro modelo para ver cómo se sostenía.",
+            },
+          },
+          {
+            type: "callout",
+            tone: "note",
+            title: { en: "My role", es: "Mi rol" },
+            text: {
+              en: "One of the main developers and data collection people: I did a big part of the labeling and also worked on building and training the model.",
+              es: "Uno de los principales desarrolladores y encargados de recolección de datos: hice gran parte del etiquetado y también trabajé en construir y entrenar el modelo.",
+            },
+          },
+          {
+            type: "steps",
+            items: {
+              en: ["Find a dataset", "Filter", "Hand-label", "Train", "Benchmark"],
+              es: ["Encontrar un dataset", "Filtrar", "Etiquetar a mano", "Entrenar", "Comparar"],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Lessons", es: "Lecciones" },
+        headline: { en: "What Held the Model Back", es: "Qué Limitó al Modelo" },
+        blocks: [
+          {
+            type: "challenges",
+            items: [
+              {
+                problem: {
+                  en: "625 tweets was too little. With that few examples, further training didn't push the accuracy very far.",
+                  es: "625 tweets era muy poco. Con tan pocos ejemplos, seguir entrenando no mejoraba mucho la precisión.",
+                },
+                fix: {
+                  en: "Next time: a much larger set of tweets to train on.",
+                  es: "La próxima vez: un conjunto mucho más grande de tweets para entrenar.",
+                },
+              },
+              {
+                problem: {
+                  en: "Our data could have been better. Keyword filtering pulls in a lot of noise, and mental-health language is subtle.",
+                  es: "Nuestros datos pudieron ser mejores. Filtrar por palabras clave trae mucho ruido, y el lenguaje de salud mental es sutil.",
+                },
+                fix: {
+                  en: "Cleaner, more carefully selected data would likely matter as much as the model itself.",
+                  es: "Datos más limpios y mejor seleccionados probablemente importarían tanto como el modelo mismo.",
+                },
+              },
+            ],
+          },
+        ],
+      },
+      {
+        label: { en: "outcome", es: "resultado" },
+        headline: { en: "A Nice Accuracy, With Room to Grow", es: "Una Buena Precisión, Con Espacio para Crecer" },
+        panel: true,
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Even with a small dataset, we got a nice accuracy, somewhere around 70–80%. When we benchmarked it against another model, ours could have been better, but that comparison is exactly what showed us where the data was holding it back.",
+              es: "Incluso con un dataset pequeño, logramos una buena precisión, alrededor de 70–80%. Cuando lo comparamos contra otro modelo, el nuestro pudo haber sido mejor, pero esa comparación fue justo lo que nos mostró dónde nos estaban limitando los datos.",
+            },
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "625", label: { en: "Tweets labeled by hand", es: "Tweets etiquetados a mano" } },
+              { value: "~70–80%", label: { en: "Model accuracy", es: "Precisión del modelo" } },
+              { value: "5", label: { en: "Person team", es: "Personas en el equipo" } },
+            ],
+          },
+        ],
+      },
+    ],
+  }, // SENTIMENT ANALYSIS
+
+  {
+    slug: "nds-cognitive-labs-journal-publication",
+    category: "professional",
+    featured: false,
+    heroImage: "/work/magnifier-purple-window.webp",
+    heroImageLight: "/work/magnifier-purple-window-light.webp",
+    tags: ["React", "Material UI", "Axios", "MongoDB", "IBM Watson"],
+    title: { en: "Chatbot Retraining Platform", es: "Plataforma de Reentrenamiento de Chatbots" },
+    kindLabel: { en: "Journal Publication", es: "Publicación en Revista" },
+    url: "https://rcs.cic.ipn.mx/2023_152_12/Development%20of%20a%20Front-End%20with%20Dynamic%20Searches%20for%20Chatbot%20Retraining%20Using%20ReactJS.pdf",
+    years: "2022",
+    startYear: 2022,
+    pitch: {
+      en: "A React front-end with dynamic search for retraining an IBM Watson chatbot, built during my internship at NDS Cognitive Labs and published in a journal.",
+      es: "Un front-end en React con búsqueda dinámica para reentrenar un chatbot de IBM Watson, construido durante mi pasantía en NDS Cognitive Labs y publicado en una revista.",
+    },
+    tldr: {
+      problem: {
+        en: "Retraining a chatbot means managing hundreds of intents and entities, and finding the right one quickly.",
+        es: "Reentrenar un chatbot implica gestionar cientos de intents y entities, y encontrar el correcto rápidamente.",
+      },
+      built: {
+        en: "A ReactJS web app with dynamic search for intents, entities and suggestions, connected to MongoDB and IBM Watson.",
+        es: "Una aplicación web en ReactJS con búsqueda dinámica de intents, entities y sugerencias, conectada a MongoDB e IBM Watson.",
+      },
+      result: {
+        en: "Co-authored a journal publication about it in Research in Computing Science (2023).",
+        es: "Coautor de una publicación sobre esto en Research in Computing Science (2023).",
+      },
+    },
+    role: { en: "front-end developer + co-author", es: "desarrollador front-end + coautor" },
+    timeline: { en: "Aug – Dec 2022", es: "ago – dic 2022" },
+    team: { en: "7 students (2 on front-end)", es: "7 estudiantes (2 en front-end)" },
+    status: { en: "published", es: "publicado" },
+    sections: [
+      {
+        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        headline: { en: "A Real Internship, a Real Chatbot", es: "Una pasantía real, un chatbot real" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "In August 2022, Tec de Monterrey and **NDS Cognitive Labs** (a cognitive computing company in Mexico and the US) opened professional internships to give students real work experience. Each student was matched to an \"experience\" based on their profile, and I landed on **Experience 3: Virtual Assistant Management Platform**, a Natural Language Processing platform.\nThe idea: a chatbot built with **IBM Watson** answers customers' questions. To answer well, it needs to be trained on **intents** (the verbs and actions a user wants to do) and **entities** (the nouns: objects, places, things related to the business). Our job was the platform to manage all of that.",
+              es: "En agosto de 2022, el Tec de Monterrey y **NDS Cognitive Labs** (una empresa de cómputo cognitivo en México y EE.UU.) abrieron pasantías profesionales para darle a los estudiantes experiencia laboral real. A cada estudiante se le asignó una \"experiencia\" según su perfil, y a mí me tocó la **Experiencia 3: Plataforma de Gestión de Asistente Virtual**, una plataforma de Procesamiento de Lenguaje Natural.\nLa idea: un chatbot construido con **IBM Watson** responde las preguntas de los clientes. Para responder bien, necesita entrenarse con **intents** (los verbos y acciones que un usuario quiere realizar) y **entities** (los sustantivos: objetos, lugares, cosas relacionadas con el negocio). Nuestro trabajo era la plataforma para gestionar todo eso.",
+            },
+          },
+          {
+            type: "beforeAfter",
+            goal: {
+              en: [
+                "Create, edit, view, delete and search intents and entities in one place",
+                "Use that data to retrain the IBM Watson chatbot",
+                "Make it work from a computer or a phone",
+              ],
+              es: [
+                "Crear, editar, ver, eliminar y buscar intents y entities en un solo lugar",
+                "Usar esos datos para reentrenar el chatbot de IBM Watson",
+                "Hacer que funcione tanto en computadora como en celular",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Team", es: "Equipo" },
+        headline: { en: "7 Students, 2 on Front-End", es: "7 estudiantes, 2 en front-end" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Seven students from Tec took part. The work was split into a **back-end team** of 5 (Python, Flask and MongoDB) and a **front-end team** of 2 (ReactJS).\nI was on the front-end team with one teammate. We were picked because of our previous experience with **React**, and since we also knew Python and MongoDB, we got to collaborate with the back-end team too. Before building, the leaders had us take MongoDB's official courses to understand the database behind the platform.",
+              es: "Siete estudiantes del Tec participaron. El trabajo se dividió en un **equipo de back-end** de 5 (Python, Flask y MongoDB) y un **equipo de front-end** de 2 (ReactJS).\nYo estuve en el equipo de front-end con un compañero. Nos eligieron por nuestra experiencia previa con **React**, y como también sabíamos Python y MongoDB, también pudimos colaborar con el equipo de back-end. Antes de empezar a construir, los líderes nos hicieron tomar los cursos oficiales de MongoDB para entender la base de datos detrás de la plataforma.",
+            },
+          },
+          {
+            type: "callout",
+            tone: "note",
+            title: { en: "My role", es: "Mi rol" },
+            text: {
+              en: "Front-end developer: building the views for intents, entities and suggestions in React, and connecting them to the back-end's endpoints. Then co-author of the journal article about it.",
+              es: "Desarrollador front-end: construyendo las vistas de intents, entities y sugerencias en React, y conectándolas con los endpoints del back-end. Después, coautor del artículo de revista sobre esto.",
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Process (How)", es: "Proceso (Cómo)" },
+        headline: { en: "Building the Front-End", es: "Construyendo el front-end" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "**1. Starting From a Base Platform**\n - We got a base platform with the components already defined, ready to be made functional. We tested it first, simulating how end users would move through it.\n - Our work: the creation, editing, viewing and deletion screens, in ReactJS, using the endpoints the back-end team built to bring in the data.",
+              es: "**1. Partiendo de una plataforma base**\n - Nos dieron una plataforma base con los componentes ya definidos, lista para hacerse funcional. Primero la probamos, simulando cómo se moverían por ella los usuarios finales.\n - Nuestro trabajo: las pantallas de creación, edición, visualización y eliminación, en ReactJS, usando los endpoints que construyó el equipo de back-end para traer los datos.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**2. Working Like a Real Team**\n - Weekly meetings on Google Meet to show progress and plan the next features, plus weekly logs to keep a record of everything.\n - Our project leader reviewed our work, and we jumped on video calls whenever we needed help.\n - The front-end lived in a **GitLab** repo, and we worked on our own branch for the intents, entities and suggestions views.\n - To move fast, we each took different components so they'd get up and running quickly, and teamed up whenever a problem needed both of us.",
+              es: "**2. Trabajando como un equipo real**\n - Reuniones semanales en Google Meet para mostrar avances y planear las siguientes funciones, además de bitácoras semanales para llevar un registro de todo.\n - Nuestro líder de proyecto revisaba nuestro trabajo, y nos conectábamos por videollamada cuando necesitábamos ayuda.\n - El front-end vivía en un repositorio de **GitLab**, y trabajamos en nuestra propia rama para las vistas de intents, entities y sugerencias.\n - Para avanzar rápido, cada uno tomó distintos componentes para tenerlos funcionando pronto, y nos juntábamos cuando un problema necesitaba a los dos.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**3. The Dynamic Search Bar**\n - Built a search bar component that ended up in most of the platform's views: intents, entities, suggestions and requests.\n - It calls a **GET** endpoint in **Flask** with **Axios**, stores the list of intents or entities from **MongoDB** in **useState**, and filters it as you type with **useEffect**, using components from **Material UI**.\n - Pagination updates with every search, so only a limited number of results render at a time.\n - In the suggestions view, a dropdown lets you show only intents, only entities, or both.",
+              es: "**3. La barra de búsqueda dinámica**\n - Construí un componente de barra de búsqueda que terminó usándose en la mayoría de las vistas de la plataforma: intents, entities, sugerencias y solicitudes.\n - Llama a un endpoint **GET** en **Flask** con **Axios**, guarda la lista de intents o entities de **MongoDB** en **useState**, y la filtra mientras escribes con **useEffect**, usando componentes de **Material UI**.\n - La paginación se actualiza con cada búsqueda, así que solo se renderiza un número limitado de resultados a la vez.\n - En la vista de sugerencias, un menú desplegable permite mostrar solo intents, solo entities, o ambos.",
+            },
+          },
+          {
+            type: "steps",
+            items: {
+              en: ["MongoDB courses", "Base platform", "CRUD screens", "Dynamic search", "Journal article"],
+              es: ["Cursos de MongoDB", "Plataforma base", "Pantallas CRUD", "Búsqueda dinámica", "Artículo de revista"],
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "Lessons", es: "Lecciones" },
+        headline: { en: "From Data to a Better Chatbot", es: "De los datos a un mejor chatbot" },
+        blocks: [
+          {
+            type: "callout",
+            tone: "win",
+            title: { en: "Why the search mattered", es: "Por qué importaba la búsqueda" },
+            text: {
+              en: "Searching intents and entities by name means you get to the one you need fast, and from there you can do anything with it: edit it, view its details, create new ones or delete it from the database. Less time looking for information, more time actually improving the chatbot.",
+              es: "Buscar intents y entities por nombre significa llegar rápido al que necesitas, y desde ahí puedes hacer lo que sea con él: editarlo, ver sus detalles, crear nuevos o eliminarlo de la base de datos. Menos tiempo buscando información, más tiempo mejorando de verdad el chatbot.",
+            },
+          },
+        ],
+      },
+      {
+        label: { en: "outcome", es: "resultado" },
+        headline: { en: "Published in a Journal!", es: "¡Publicado en una revista!" },
+        panel: true,
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "We built a platform (still in progress when the internship ended) for creating, editing, viewing, linking and deleting intents, entities and suggestions, the data used to retrain the chatbot.\nI co-authored an article about it, **\"Development of a Front-End with Dynamic Searches for Chatbot Retraining Using ReactJS\"**, published in **Research in Computing Science** (vol. 152, no. 12, 2023). [Read the paper](https://rcs.cic.ipn.mx/2023_152_12/Development%20of%20a%20Front-End%20with%20Dynamic%20Searches%20for%20Chatbot%20Retraining%20Using%20ReactJS.pdf).",
+              es: "Construimos una plataforma (todavía en progreso cuando terminó la pasantía) para crear, editar, ver, vincular y eliminar intents, entities y sugerencias, los datos usados para reentrenar el chatbot.\nFui coautor de un artículo sobre esto, **\"Development of a Front-End with Dynamic Searches for Chatbot Retraining Using ReactJS\"**, publicado en **Research in Computing Science** (vol. 152, no. 12, 2023). [Lee el artículo](https://rcs.cic.ipn.mx/2023_152_12/Development%20of%20a%20Front-End%20with%20Dynamic%20Searches%20for%20Chatbot%20Retraining%20Using%20ReactJS.pdf).",
+            },
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "336", label: { en: "Intents in the workspace", es: "Intents en el workspace" } },
+              { value: "124", label: { en: "Entities in the workspace", es: "Entities en el workspace" } },
+              { value: "5", label: { en: "Co-authors", es: "Coautores" } },
+              { value: "2023", label: { en: "Published", es: "Publicado" } },
+            ],
+          },
+        ],
+      },
+    ],
+  }, // NDS
 
   {
     slug: "urban-mobility",
     category: "academic",
     featured: false,
-    heroImage: "/work/urban-mobility-cover.webp",
+    heroImage: "/work/traffic-light-window.webp",
+    heroImageLight: "/work/traffic-light-window-light.webp",
     tags: ["Python", "Mesa", "Unity", "C#", "IBM Cloud"],
     title: { en: "Urban Mobility", es: "Movilidad Urbana" },
     kindLabel: { en: "Multi-Agent Simulation", es: "Simulación Multiagente" },
-    years: "2021",
-    startYear: 2021,
+    years: "2022",
+    startYear: 2022,
     pitch: {
       en: "A Unity-based multi-agent simulation of an intersection, with smart traffic lights and autonomous cars looking for parking.",
       es: "Una simulación multiagente en Unity de una intersección, con semáforos inteligentes y autos autónomos buscando dónde estacionarse.",
@@ -2024,166 +2197,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
     ],
-  },
+  }, // URBAN MOB
 
-  {
-    slug: "nds-cognitive-labs-journal-publication",
-    category: "professional",
-    featured: false,
-    heroImage: "/work/journal-publication-cover.webp",
-    tags: ["React", "Material UI", "Axios", "MongoDB", "IBM Watson"],
-    title: { en: "Chatbot Retraining Platform", es: "Plataforma de Reentrenamiento de Chatbots" },
-    kindLabel: { en: "Journal Publication", es: "Publicación en Revista" },
-    url: "https://rcs.cic.ipn.mx/2023_152_12/Development%20of%20a%20Front-End%20with%20Dynamic%20Searches%20for%20Chatbot%20Retraining%20Using%20ReactJS.pdf",
-    years: "2022 – 2023",
-    startYear: 2022,
-    pitch: {
-      en: "A React front-end with dynamic search for retraining an IBM Watson chatbot, built during my internship at NDS Cognitive Labs and published in a journal.",
-      es: "Un front-end en React con búsqueda dinámica para reentrenar un chatbot de IBM Watson, construido durante mi pasantía en NDS Cognitive Labs y publicado en una revista.",
-    },
-    tldr: {
-      problem: {
-        en: "Retraining a chatbot means managing hundreds of intents and entities, and finding the right one quickly.",
-        es: "Reentrenar un chatbot implica gestionar cientos de intents y entities, y encontrar el correcto rápidamente.",
-      },
-      built: {
-        en: "A ReactJS web app with dynamic search for intents, entities and suggestions, connected to MongoDB and IBM Watson.",
-        es: "Una aplicación web en ReactJS con búsqueda dinámica de intents, entities y sugerencias, conectada a MongoDB e IBM Watson.",
-      },
-      result: {
-        en: "Co-authored a journal publication about it in Research in Computing Science (2023).",
-        es: "Coautor de una publicación sobre esto en Research in Computing Science (2023).",
-      },
-    },
-    role: { en: "front-end developer + co-author", es: "desarrollador front-end + coautor" },
-    timeline: { en: "Aug – Dec 2022", es: "ago – dic 2022" },
-    team: { en: "7 students (2 on front-end)", es: "7 estudiantes (2 en front-end)" },
-    status: { en: "published", es: "publicado" },
-    sections: [
-      {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "A Real Internship, a Real Chatbot", es: "Una pasantía real, un chatbot real" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "In August 2022, Tec de Monterrey and **NDS Cognitive Labs** (a cognitive computing company in Mexico and the US) opened professional internships to give students real work experience. Each student was matched to an \"experience\" based on their profile, and I landed on **Experience 3: Virtual Assistant Management Platform**, a Natural Language Processing platform.\nThe idea: a chatbot built with **IBM Watson** answers customers' questions. To answer well, it needs to be trained on **intents** (the verbs and actions a user wants to do) and **entities** (the nouns: objects, places, things related to the business). Our job was the platform to manage all of that.",
-              es: "En agosto de 2022, el Tec de Monterrey y **NDS Cognitive Labs** (una empresa de cómputo cognitivo en México y EE.UU.) abrieron pasantías profesionales para darle a los estudiantes experiencia laboral real. A cada estudiante se le asignó una \"experiencia\" según su perfil, y a mí me tocó la **Experiencia 3: Plataforma de Gestión de Asistente Virtual**, una plataforma de Procesamiento de Lenguaje Natural.\nLa idea: un chatbot construido con **IBM Watson** responde las preguntas de los clientes. Para responder bien, necesita entrenarse con **intents** (los verbos y acciones que un usuario quiere realizar) y **entities** (los sustantivos: objetos, lugares, cosas relacionadas con el negocio). Nuestro trabajo era la plataforma para gestionar todo eso.",
-            },
-          },
-          {
-            type: "beforeAfter",
-            goal: {
-              en: [
-                "Create, edit, view, delete and search intents and entities in one place",
-                "Use that data to retrain the IBM Watson chatbot",
-                "Make it work from a computer or a phone",
-              ],
-              es: [
-                "Crear, editar, ver, eliminar y buscar intents y entities en un solo lugar",
-                "Usar esos datos para reentrenar el chatbot de IBM Watson",
-                "Hacer que funcione tanto en computadora como en celular",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Team", es: "Equipo" },
-        headline: { en: "7 Students, 2 on Front-End", es: "7 estudiantes, 2 en front-end" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "Seven students from Tec took part. The work was split into a **back-end team** of 5 (Python, Flask and MongoDB) and a **front-end team** of 2 (ReactJS).\nI was on the front-end team with one teammate. We were picked because of our previous experience with **React**, and since we also knew Python and MongoDB, we got to collaborate with the back-end team too. Before building, the leaders had us take MongoDB's official courses to understand the database behind the platform.",
-              es: "Siete estudiantes del Tec participaron. El trabajo se dividió en un **equipo de back-end** de 5 (Python, Flask y MongoDB) y un **equipo de front-end** de 2 (ReactJS).\nYo estuve en el equipo de front-end con un compañero. Nos eligieron por nuestra experiencia previa con **React**, y como también sabíamos Python y MongoDB, también pudimos colaborar con el equipo de back-end. Antes de empezar a construir, los líderes nos hicieron tomar los cursos oficiales de MongoDB para entender la base de datos detrás de la plataforma.",
-            },
-          },
-          {
-            type: "callout",
-            tone: "note",
-            title: { en: "My role", es: "Mi rol" },
-            text: {
-              en: "Front-end developer: building the views for intents, entities and suggestions in React, and connecting them to the back-end's endpoints. Then co-author of the journal article about it.",
-              es: "Desarrollador front-end: construyendo las vistas de intents, entities y sugerencias en React, y conectándolas con los endpoints del back-end. Después, coautor del artículo de revista sobre esto.",
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Building the Front-End", es: "Construyendo el front-end" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "**1. Starting From a Base Platform**\n - We got a base platform with the components already defined, ready to be made functional. We tested it first, simulating how end users would move through it.\n - Our work: the creation, editing, viewing and deletion screens, in ReactJS, using the endpoints the back-end team built to bring in the data.",
-              es: "**1. Partiendo de una plataforma base**\n - Nos dieron una plataforma base con los componentes ya definidos, lista para hacerse funcional. Primero la probamos, simulando cómo se moverían por ella los usuarios finales.\n - Nuestro trabajo: las pantallas de creación, edición, visualización y eliminación, en ReactJS, usando los endpoints que construyó el equipo de back-end para traer los datos.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**2. Working Like a Real Team**\n - Weekly meetings on Google Meet to show progress and plan the next features, plus weekly logs to keep a record of everything.\n - Our project leader reviewed our work, and we jumped on video calls whenever we needed help.\n - The front-end lived in a **GitLab** repo, and we worked on our own branch for the intents, entities and suggestions views.\n - To move fast, we each took different components so they'd get up and running quickly, and teamed up whenever a problem needed both of us.",
-              es: "**2. Trabajando como un equipo real**\n - Reuniones semanales en Google Meet para mostrar avances y planear las siguientes funciones, además de bitácoras semanales para llevar un registro de todo.\n - Nuestro líder de proyecto revisaba nuestro trabajo, y nos conectábamos por videollamada cuando necesitábamos ayuda.\n - El front-end vivía en un repositorio de **GitLab**, y trabajamos en nuestra propia rama para las vistas de intents, entities y sugerencias.\n - Para avanzar rápido, cada uno tomó distintos componentes para tenerlos funcionando pronto, y nos juntábamos cuando un problema necesitaba a los dos.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**3. The Dynamic Search Bar**\n - Built a search bar component that ended up in most of the platform's views: intents, entities, suggestions and requests.\n - It calls a **GET** endpoint in **Flask** with **Axios**, stores the list of intents or entities from **MongoDB** in **useState**, and filters it as you type with **useEffect**, using components from **Material UI**.\n - Pagination updates with every search, so only a limited number of results render at a time.\n - In the suggestions view, a dropdown lets you show only intents, only entities, or both.",
-              es: "**3. La barra de búsqueda dinámica**\n - Construí un componente de barra de búsqueda que terminó usándose en la mayoría de las vistas de la plataforma: intents, entities, sugerencias y solicitudes.\n - Llama a un endpoint **GET** en **Flask** con **Axios**, guarda la lista de intents o entities de **MongoDB** en **useState**, y la filtra mientras escribes con **useEffect**, usando componentes de **Material UI**.\n - La paginación se actualiza con cada búsqueda, así que solo se renderiza un número limitado de resultados a la vez.\n - En la vista de sugerencias, un menú desplegable permite mostrar solo intents, solo entities, o ambos.",
-            },
-          },
-          {
-            type: "steps",
-            items: {
-              en: ["MongoDB courses", "Base platform", "CRUD screens", "Dynamic search", "Journal article"],
-              es: ["Cursos de MongoDB", "Plataforma base", "Pantallas CRUD", "Búsqueda dinámica", "Artículo de revista"],
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "Lessons", es: "Lecciones" },
-        headline: { en: "From Data to a Better Chatbot", es: "De los datos a un mejor chatbot" },
-        blocks: [
-          {
-            type: "callout",
-            tone: "win",
-            title: { en: "Why the search mattered", es: "Por qué importaba la búsqueda" },
-            text: {
-              en: "Searching intents and entities by name means you get to the one you need fast, and from there you can do anything with it: edit it, view its details, create new ones or delete it from the database. Less time looking for information, more time actually improving the chatbot.",
-              es: "Buscar intents y entities por nombre significa llegar rápido al que necesitas, y desde ahí puedes hacer lo que sea con él: editarlo, ver sus detalles, crear nuevos o eliminarlo de la base de datos. Menos tiempo buscando información, más tiempo mejorando de verdad el chatbot.",
-            },
-          },
-        ],
-      },
-      {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "Published in a Journal!", es: "¡Publicado en una revista!" },
-        panel: true,
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "We built a platform (still in progress when the internship ended) for creating, editing, viewing, linking and deleting intents, entities and suggestions, the data used to retrain the chatbot.\nI co-authored an article about it, **\"Development of a Front-End with Dynamic Searches for Chatbot Retraining Using ReactJS\"**, published in **Research in Computing Science** (vol. 152, no. 12, 2023). [Read the paper](https://rcs.cic.ipn.mx/2023_152_12/Development%20of%20a%20Front-End%20with%20Dynamic%20Searches%20for%20Chatbot%20Retraining%20Using%20ReactJS.pdf).",
-              es: "Construimos una plataforma (todavía en progreso cuando terminó la pasantía) para crear, editar, ver, vincular y eliminar intents, entities y sugerencias, los datos usados para reentrenar el chatbot.\nFui coautor de un artículo sobre esto, **\"Development of a Front-End with Dynamic Searches for Chatbot Retraining Using ReactJS\"**, publicado en **Research in Computing Science** (vol. 152, no. 12, 2023). [Lee el artículo](https://rcs.cic.ipn.mx/2023_152_12/Development%20of%20a%20Front-End%20with%20Dynamic%20Searches%20for%20Chatbot%20Retraining%20Using%20ReactJS.pdf).",
-            },
-          },
-          {
-            type: "stats",
-            items: [
-              { value: "336", label: { en: "Intents in the workspace", es: "Intents en el workspace" } },
-              { value: "124", label: { en: "Entities in the workspace", es: "Entities en el workspace" } },
-              { value: "5", label: { en: "Co-authors", es: "Coautores" } },
-              { value: "2023", label: { en: "Published", es: "Publicado" } },
-            ],
-          },
-        ],
-      },
-    ],
-  },
 ];
 
 export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !p.hidden);
