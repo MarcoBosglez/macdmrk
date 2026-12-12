@@ -51,13 +51,38 @@ const silkscreen = Silkscreen({
   display: "swap",
 });
 
+const SITE_TITLE = "MACDMRK";
+const SITE_DESCRIPTION = "Marco Bosquez — Software Engineer & Hobbyist Artist.";
+
 export const metadata: Metadata = {
-  title: "MACDMRK",
-  description: "Marco Bosquez — Software Enginner & Hobbyist Artist.",
+  // Link previews (Discord, Slack, iMessage, X…) need absolute image
+  // URLs; this turns the relative paths below into
+  // https://macdmrk.vercel.app/… on every deployment, not the preview
+  // deployment's own URL.
+  metadataBase: new URL("https://macdmrk.vercel.app"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   icons: {
     // Per-theme favicon swap (see chrome-bar.tsx) overrides this at
     // runtime — this is just the SSR default, matching defaultTheme.
     icon: "/logo-dark.png",
+  },
+  // The logo as the preview image. "summary" shows it as the small
+  // square thumbnail beside the title/description, which suits a round
+  // logo better than a full-width banner ("summary_large_image").
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE_TITLE,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: "/logo-dark.png", width: 1000, height: 1000, alt: "MACDMRK logo" }],
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/logo-dark.png"],
   },
 };
 

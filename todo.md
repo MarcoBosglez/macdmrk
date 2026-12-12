@@ -12,3 +12,7 @@ I need to draw over my page for stuff I want thatd be fun
 stars around too would look cool
 
 MAKE CHATBOT WITH AI Pingu AI assistant in ask_marco.sh how do I go about it?
+
+standarize styling buttons, scrolling wheels, icons, sizing and put into claude.md for whenever i add something new
+
+make sure every page follows that, new and old
