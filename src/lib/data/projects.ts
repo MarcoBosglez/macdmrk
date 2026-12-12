@@ -424,10 +424,10 @@ const ALL_PROJECTS: Project[] = [
           },
           {
             type: "figure",
-            src: "/work/web-portfolio-why.jpg",
+            src: "/work/web-portfolio-2020-cv.png",
             caption: {
-              en: "The 2020 version: one static page, basically a résumé with a photo.",
-              es: "La versión de 2020: una sola página estática, básicamente un currículum con foto.",
+              en: "The actual 2020 version, dug up years later: one static page, basically a résumé with a photo.",
+              es: "La versión real de 2020, rescatada años después: una sola página estática, básicamente un currículum con foto.",
             },
           },
         ],
