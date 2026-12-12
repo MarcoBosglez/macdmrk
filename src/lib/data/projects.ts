@@ -70,6 +70,26 @@ export type ProjectBlock = { hidden?: boolean } & (
   | { type: "code"; code: string; file?: string; caption?: Copy }
   /** A pulled quote. */
   | { type: "quote"; text: Copy; by?: string }
+  /**
+   * A live demo page in a frame. Two ways to size it:
+   *  - a page from /public (same site): leave out `aspect` and the frame
+   *    grows to fit its content. With `channel`, the site's light/dark
+   *    theme is sent to it as a message of that type (the A* demo
+   *    listens for "astar"). `height` is the placeholder until it loads.
+   *  - any other page (e.g. GitHub Pages): set `aspect`, e.g. "16/9",
+   *    and the frame keeps that shape at the full width.
+   * `allow` is passed through to the frame, e.g. "autoplay; fullscreen".
+   */
+  | {
+      type: "demo";
+      src: string;
+      title: Copy;
+      channel?: string;
+      aspect?: string;
+      allow?: string;
+      height?: number;
+      caption?: Copy;
+    }
 );
 
 export type ProjectSection = {
@@ -548,7 +568,7 @@ const ALL_PROJECTS: Project[] = [
     featured: true,
     title: { en: "How Predictable Is MMA?", es: "¿Qué tan predecible es el MMA?" },
     kindLabel: { en: "Data Science", es: "Ciencia de Datos" },
-    // url: "https://github.com/MarcoBosglez/...", // add if you push the notebook
+    url: "https://github.com/MarcoBosglez/mma-predictions",
     years: "2026",
     startYear: 2026,
     heroImage: "/work/mma-prediction-window.webp",
@@ -718,6 +738,7 @@ const ALL_PROJECTS: Project[] = [
     category: "academic",
     featured: false,
     hidden: false,
+    url: "https://github.com/MarcoBosglez/steam-support-vs-reviews",
     heroImage: "/work/steam-reviews-window.webp",
     heroImageLight: "/work/steam-reviews-window-light.webp",
     tags: ["Python", "Polars", "Numpy", "Data Analysis"],
@@ -864,6 +885,7 @@ const ALL_PROJECTS: Project[] = [
     featured: false,
     heroImage: "/work/astar-pathfinding-window.webp",
     heroImageLight: "/work/astar-pathfinding-window-light.webp",
+    demoUrl: "/demos/astarpathfinding/index.html",
     tags: ["C++20", "A* Algorithm", "Pathfinding", "Game AI"],
     title: { en: "A* Pathfinding", es: "Pathfinding con A*" },
     kindLabel: { en: "Master's Project", es: "Proyecto de Maestría" },
@@ -883,8 +905,8 @@ const ALL_PROJECTS: Project[] = [
         es: "Un pathfinder de cuadrícula en C++ con heurísticas intercambiables, enderezado de rutas y suavizado de curvas, además de una serie de optimizaciones de velocidad.",
       },
       result: {
-        en: "About 0.74 ms per search on average, versus about 2.2 ms for the reference solution: roughly 3x faster.",
-        es: "Unos 0.74 ms por búsqueda en promedio, frente a unos 2.2 ms de la solución de referencia: aproximadamente 3 veces más rápido.",
+        en: "0.74 ms per search on average, versus 2.25 ms for the reference solution: about 3x faster.",
+        es: "0.74 ms por búsqueda en promedio, frente a 2.25 ms de la solución de referencia: unas 3 veces más rápido.",
       },
     },
     role: { en: "developer", es: "desarrollador" },
@@ -927,8 +949,8 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "text",
             text: {
-              en: "It runs **A* search** with 8-directional movement and no cutting corners past walls. I tested it on the course's map suites, including large game-style maps.",
-              es: "Ejecuta **búsqueda A*** con movimiento en 8 direcciones y sin cortar esquinas a través de paredes. Lo probé con los conjuntos de mapas del curso, incluyendo mapas grandes al estilo de un videojuego.",
+              en: "It runs **A* search** on an 8-way grid. Straight moves cost 1 and diagonals cost √2, and a diagonal is only allowed when both cells beside it are open, so paths never cut wall corners. I tested it on the course's map suites, including large game-style maps.",
+              es: "Ejecuta **búsqueda A*** sobre una cuadrícula de 8 direcciones. Los movimientos rectos cuestan 1 y los diagonales √2, y una diagonal solo se permite cuando las dos celdas a sus lados están libres, así que las rutas nunca cortan esquinas de paredes. Lo probé con los conjuntos de mapas del curso, incluyendo mapas grandes al estilo de un videojuego.",
             },
           },
           {
@@ -954,13 +976,13 @@ const ALL_PROJECTS: Project[] = [
             style: "arrow",
             items: {
               en: [
-                "**Rubberbanding** removes unnecessary waypoints wherever a straight line is clear of walls",
-                "**Catmull-Rom spline smoothing** turns jagged grid paths into natural curves",
+                "**Rubberbanding** drops a middle waypoint whenever the rectangle between its two neighbors is free of walls, leaving long straight runs",
+                "**Catmull-Rom spline smoothing** adds three spline points between each pair of waypoints, turning grid zigzags into curves an agent can follow",
                 "Extra points are added back between waypoints that end up too far apart, so smoothing stays accurate after rubberbanding",
               ],
               es: [
-                "**Rubberbanding** elimina waypoints innecesarios donde una línea recta está libre de paredes",
-                "El **suavizado con splines Catmull-Rom** convierte las rutas angulosas de la cuadrícula en curvas naturales",
+                "**Rubberbanding** quita un waypoint intermedio cuando el rectángulo entre sus dos vecinos está libre de paredes, dejando tramos rectos largos",
+                "El **suavizado con splines Catmull-Rom** agrega tres puntos de spline entre cada par de waypoints, convirtiendo los zigzags de la cuadrícula en curvas que un agente puede seguir",
                 "Se reinsertan puntos extra entre waypoints que quedan demasiado separados, para que el suavizado siga siendo preciso después del rubberbanding",
               ],
             },
@@ -973,6 +995,25 @@ const ALL_PROJECTS: Project[] = [
               en: "A visual debug mode in the Rabin Engine colors the open and closed lists on the grid, and a single-step mode lets you watch the search one step at a time.",
               es: "Un modo de depuración visual en el Rabin Engine colorea las listas abierta y cerrada sobre la cuadrícula, y un modo paso a paso permite ver la búsqueda un paso a la vez.",
             },
+          },
+        ],
+      },
+      {
+        label: { en: "Demo", es: "Demo" },
+        headline: { en: "Try It in Your Browser", es: "Pruébalo en tu navegador" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "This is a direct JavaScript port of the same code, running right here on the course test maps. Drag the start and goal, draw walls, or switch maps, heuristics and smoothing to see what changes.\nThe full demo page (**see it live** at the top) also has a benchmark: it times 200 random start and goal pairs on the current map, or 40 on the big ones. Those times are JavaScript in your browser, so they won't match the C++ numbers further down.",
+              es: "Este es un port directo a JavaScript del mismo código, corriendo aquí mismo sobre los mapas de prueba del curso. Arrastra el inicio y la meta, dibuja paredes o cambia de mapa, heurística y suavizado para ver qué cambia.\nLa página completa del demo (**verlo en vivo** arriba) también tiene un benchmark: mide 200 pares aleatorios de inicio y meta en el mapa actual, o 40 en los mapas grandes. Esos tiempos son de JavaScript en tu navegador, así que no van a coincidir con los números de C++ más abajo.",
+            },
+          },
+          {
+            type: "demo",
+            src: "/demos/astarpathfinding/index.html?embed=1&map=office",
+            title: { en: "A* pathfinding demo", es: "Demo de pathfinding con A*" },
+            channel: "astar",
           },
         ],
       },
@@ -990,8 +1031,8 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "text",
             text: {
-              en: "**1. Bucket Priority Queue**\n - Used buckets instead of a binary heap, so pushing a node takes constant time.",
-              es: "**1. Cola de prioridad por buckets**\n - Usé buckets en lugar de un heap binario, así que insertar un nodo toma tiempo constante.",
+              en: "**1. Bucket Priority Queue**\n - Used buckets instead of a binary heap: the open list groups nodes into buckets 0.125 units of f wide, so pushing a node takes constant time.\n - Outdated entries aren't removed, they're just skipped when they come up.",
+              es: "**1. Cola de prioridad por buckets**\n - Usé buckets en lugar de un heap binario: la lista abierta agrupa los nodos en buckets de 0.125 unidades de f, así que insertar un nodo toma tiempo constante.\n - Las entradas viejas no se borran, solo se saltan cuando salen.",
             },
           },
           {
@@ -1004,15 +1045,15 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "text",
             text: {
-              en: "**3. Precomputed Neighbor Bitmasks**\n - Each cell stores which of its 8 moves are legal, calculated once when the map loads (using C++20's <bit> header and std::countr_zero).",
-              es: "**3. Bitmasks de vecinos precalculados**\n - Cada celda guarda cuáles de sus 8 movimientos son válidos, calculado una sola vez al cargar el mapa (usando el header <bit> de C++20 y std::countr_zero).",
+              en: "**3. Precomputed Neighbor Bitmasks**\n - When a map loads, every cell stores an 8-bit mask of its legal moves, so expanding a node is just a loop over the set bits (using C++20's <bit> header and std::countr_zero).",
+              es: "**3. Bitmasks de vecinos precalculados**\n - Al cargar un mapa, cada celda guarda una máscara de 8 bits con sus movimientos válidos, así que expandir un nodo es solo recorrer los bits encendidos (usando el header <bit> de C++20 y std::countr_zero).",
             },
           },
           {
             type: "text",
             text: {
-              en: "**4. Direction-Based Pruning**\n - Skips neighbors that can't be part of a shorter path, based on the direction the search arrived from.",
-              es: "**4. Poda basada en dirección**\n - Omite vecinos que no pueden formar parte de una ruta más corta, según la dirección desde la que llegó la búsqueda.",
+              en: "**4. Direction-Based Pruning**\n - Each node stores the direction it was reached from, and moves that double back toward its parent are masked out before they're even tried.",
+              es: "**4. Poda basada en dirección**\n - Cada nodo guarda la dirección desde la que se llegó a él, y los movimientos que regresan hacia su padre se descartan con la máscara antes de intentarlos.",
             },
           },
           {
@@ -1047,15 +1088,15 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "text",
             text: {
-              en: "On the course benchmark, my pathfinder averaged about **0.74 ms** per search, against about **2.2 ms** for the instructor's reference solution.",
-              es: "En el benchmark del curso, mi pathfinder promedió unos **0.74 ms** por búsqueda, contra unos **2.2 ms** de la solución de referencia del instructor.",
+              en: "On the course speed test, in the original C++ build, my pathfinder averaged **0.74 ms** per search against **2.25 ms** for the instructor's reference solution. Those are the averages from my test logs.\nSame algorithm, same grid sizes. The whole difference came from data structures and memory layout.",
+              es: "En la prueba de velocidad del curso, con la versión original en C++, mi pathfinder promedió **0.74 ms** por búsqueda contra **2.25 ms** de la solución de referencia del instructor. Son los promedios de mis registros de pruebas.\nMismo algoritmo, mismos tamaños de cuadrícula. Toda la diferencia vino de las estructuras de datos y la disposición en memoria.",
             },
           },
           {
             type: "stats",
             items: [
-              { value: "~0.74 ms", label: { en: "Average per search", es: "Promedio por búsqueda" } },
-              { value: "~2.2 ms", label: { en: "Reference solution", es: "Solución de referencia" } },
+              { value: "0.74 ms", label: { en: "My A*, per search", es: "Mi A*, por búsqueda" } },
+              { value: "2.25 ms", label: { en: "Reference solution", es: "Solución de referencia" } },
               { value: "~3x", label: { en: "Faster", es: "Más rápido" } },
               { value: "~30h", label: { en: "Of work", es: "De trabajo" } },
             ],
@@ -1071,6 +1112,8 @@ const ALL_PROJECTS: Project[] = [
     featured: false,
     heroImage: "/work/rock-em-robots-window.webp",
     heroImageLight: "/work/rock-em-robots-window-light.webp",
+    url: "https://github.com/MarcoBosglez/rockem-web",
+    demoUrl: "https://marcobosglez.github.io/rockem-web/",
     tags: ["C++", "Behavior Trees", "Game AI", "DirectX", "Blender"],
     title: { en: "Rock 'Em", es: "Rock 'Em" },
     kindLabel: { en: "Master's Project", es: "Proyecto de Maestría" },
@@ -1155,6 +1198,26 @@ const ALL_PROJECTS: Project[] = [
                 "**Pájaros de KO**: una formación en V de pájaros que da vueltas alrededor del boxeador noqueado, estilo caricatura",
               ],
             },
+          },
+        ],
+      },
+      {
+        label: { en: "Demo", es: "Demo" },
+        headline: { en: "Watch a Match", es: "Mira una Pelea" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Here's a web version of the match, running in your browser. To watch it full screen, use **see it live** at the top.",
+              es: "Aquí hay una versión web de la pelea, corriendo en tu navegador. Para verla en pantalla completa, usa **verlo en vivo** arriba.",
+            },
+          },
+          {
+            type: "demo",
+            src: "https://marcobosglez.github.io/rockem-web/?autoplay",
+            title: { en: "Rock 'Em: behavior tree boxing demo", es: "Rock 'Em: demo de box con árboles de comportamiento" },
+            aspect: "16/9",
+            allow: "autoplay; fullscreen",
           },
         ],
       },

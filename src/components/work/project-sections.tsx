@@ -10,6 +10,7 @@ import type { Dictionary, Locale } from "@/lib/i18n/dictionaries";
 import type { Copy, CopyList, ProjectBlock, ProjectSection } from "@/lib/data/projects";
 import { InlineText, RichText } from "@/components/work/rich-text";
 import { ProjectFigure } from "@/components/work/project-figure";
+import { ProjectDemo } from "@/components/work/project-demo";
 
 // Same theme tokens as project-page.tsx. BLUE/RED stay fixed: they're
 // semantic (category identity / problem-fix callouts), not part of the
@@ -325,6 +326,19 @@ function Block({
             </figcaption>
           ) : null}
         </figure>
+      );
+
+    case "demo":
+      return (
+        <ProjectDemo
+          src={block.src}
+          title={pick(block.title, locale)}
+          channel={block.channel}
+          aspect={block.aspect}
+          allow={block.allow}
+          height={block.height}
+          caption={pick(block.caption, locale) || undefined}
+        />
       );
 
     case "quote":

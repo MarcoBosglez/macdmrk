@@ -54,24 +54,30 @@
 }
 
 /* A slim themed scrollbar for the project page's own scroll container
-   ([data-project-scroll], applied there directly) — the browser's
-   default scrollbar looked out of place against the themed panel, and
-   sat close enough to the text to feel cramped. */
-.scrollArea {
+   ([data-project-scroll], applied there directly) and the sidebar's
+   project list — the browser's default scrollbar looked out of place
+   against the themed panel, and sat close enough to the text to feel
+   cramped. */
+.scrollArea,
+.sideNav {
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
-.scrollArea::-webkit-scrollbar {
+.scrollArea::-webkit-scrollbar,
+.sideNav::-webkit-scrollbar {
   width: 8px;
 }
-.scrollArea::-webkit-scrollbar-track {
+.scrollArea::-webkit-scrollbar-track,
+.sideNav::-webkit-scrollbar-track {
   background: transparent;
 }
-.scrollArea::-webkit-scrollbar-thumb {
+.scrollArea::-webkit-scrollbar-thumb,
+.sideNav::-webkit-scrollbar-thumb {
   background: var(--line);
   border-radius: 999px;
 }
-.scrollArea::-webkit-scrollbar-thumb:hover {
+.scrollArea::-webkit-scrollbar-thumb:hover,
+.sideNav::-webkit-scrollbar-thumb:hover {
   background: var(--acc);
 }
 
