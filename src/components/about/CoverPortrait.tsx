@@ -57,7 +57,6 @@ export function CoverPortrait({ photoReady }: { photoReady: boolean }) {
           <div className={s.backSection}>
             <span className={s.backLabel}>off the clock</span>
             <p className={s.backInterests}>videogames · drawing · mixed martial arts</p>
-            <p className={s.backQuirk}>{"// my favorite color is green if you can't tell"}</p>
           </div>
 
           <div className={s.backSection}>

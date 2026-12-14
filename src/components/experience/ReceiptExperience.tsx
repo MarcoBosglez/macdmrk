@@ -92,11 +92,6 @@ export function ReceiptExperience() {
             <span className={s.leader} aria-hidden="true" />
             <span>{t.about.receipt.pubsValue}</span>
           </div>
-          <div className={`${s.totalRow} ${s.totalFinal}`}>
-            <span>{t.about.receipt.totalLabel}</span>
-            <span className={s.leader} aria-hidden="true" />
-            <span>{t.about.receipt.totalValue}</span>
-          </div>
         </div>
 
         <div className={s.divider} aria-hidden="true" />

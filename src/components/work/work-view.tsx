@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
@@ -37,6 +37,128 @@ const CATEGORY_LABEL_KEY: Record<ProjectCategory, keyof Dictionary["work"]> = {
 };
 
 const PER_PAGE = 4;
+
+type Filter = "all" | ProjectCategory;
+const FILTERS: Filter[] = ["all", "personal", "academic", "professional"];
+
+// One "filter" button that opens a short menu, instead of a row of
+// chips: the chips looked like page tabs, so visitors clicked them
+// looking for page 2. The pages now have their own labeled control.
+function FilterMenu({
+  value,
+  onChange,
+  labelFor,
+  countFor,
+  filterLabel,
+}: {
+  value: Filter;
+  onChange: (f: Filter) => void;
+  labelFor: (f: Filter) => string;
+  countFor: (f: Filter) => number;
+  filterLabel: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // While open: a click outside or Escape closes it, and focus starts on
+  // the current choice.
+  useEffect(() => {
+    if (!open) return;
+    itemRefs.current[FILTERS.indexOf(value)]?.focus();
+    const onPointerDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, value]);
+
+  const onMenuKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const i = itemRefs.current.findIndex((el) => el === document.activeElement);
+    const next = (i + (e.key === "ArrowDown" ? 1 : -1) + FILTERS.length) % FILTERS.length;
+    itemRefs.current[next]?.focus();
+  };
+
+  const filtered = value !== "all";
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className={`flex h-8 items-center gap-2 rounded-full border px-3 font-mono text-[11px] transition-colors hover:border-line-hot ${
+          filtered || open ? "border-accent" : "border-line"
+        }`}
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-muted">
+          <path d="M3 5h18M6 12h12M10 19h4" />
+        </svg>
+        <span className="text-muted">{filterLabel}:</span>
+        <span className={filtered ? "text-accent" : "text-ink"}>{labelFor(value)}</span>
+        <span className="text-muted">{countFor(value)}</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`text-muted transition-transform ${open ? "rotate-180" : ""}`}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      {open ? (
+        <div
+          role="menu"
+          aria-label={filterLabel}
+          onKeyDown={onMenuKeyDown}
+          className="absolute left-0 top-full z-20 mt-1.5 flex min-w-[190px] flex-col gap-0.5 rounded-[14px] border border-line p-1 shadow-[0_14px_34px_rgba(0,0,0,0.35)] [background:var(--bg)]"
+        >
+          {FILTERS.map((f, i) => {
+            const active = f === value;
+            return (
+              <button
+                key={f}
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                type="button"
+                role="menuitemradio"
+                aria-checked={active}
+                onClick={() => {
+                  setOpen(false);
+                  buttonRef.current?.focus();
+                  if (!active) onChange(f);
+                }}
+                className={`flex items-center justify-between gap-4 rounded-[10px] px-2.5 py-1.5 text-left font-mono text-[12px] transition-colors hover:bg-wash focus-visible:bg-wash focus-visible:outline-none ${
+                  active ? "text-accent" : "text-dim hover:text-ink"
+                }`}
+              >
+                <span>
+                  <span aria-hidden="true" className={`inline-block w-4 ${active ? "" : "invisible"}`}>
+                    ✓
+                  </span>
+                  {labelFor(f)}
+                </span>
+                <span className="text-muted">{countFor(f)}</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 function CategoryPill({ category, label }: { category: ProjectCategory; label: string }) {
   const color = CATEGORY_COLOR[category];
@@ -342,7 +464,7 @@ export function WorkView({ projects }: { projects: Project[] }) {
 
             {/* On desktop the row's height follows the window, so the whole
                 page fits on one screen; stacked on phones it just flows. */}
-            <div className="flex flex-col gap-4 md:h-[clamp(190px,calc(100dvh-560px),320px)] md:flex-row">
+            <div className="flex flex-col gap-4 md:h-[clamp(190px,calc(100dvh-580px),320px)] md:flex-row">
               <LeadCard project={lead} locale={locale} t={t} onNav={onNav} />
               {side.length > 0 ? (
                 <div className="flex min-w-0 flex-col gap-4 md:flex-[1_1_0]">
@@ -363,38 +485,73 @@ export function WorkView({ projects }: { projects: Project[] }) {
             <span className="text-muted">{t.work.range}</span>
           </div>
 
+          {/* Filter on the left, pages on the right, each clearly labeled
+              so one isn't mistaken for the other. */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1.5">
-              {(["all", "personal", "academic", "professional"] as const).map((f) => {
-                const active = f === filter;
-                return (
-                  <button
-                    key={f}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      onNav();
-                      setDirection(1);
-                      setFilter(f);
-                      setPage(0);
-                    }}
-                    className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                      active
-                        ? "border-accent bg-accent text-bg hover:opacity-90"
-                        : "border-line bg-transparent text-dim hover:border-line-hot hover:bg-wash hover:text-ink"
-                    }`}
-                  >
-                    {f === "all" ? t.work.filterAll : t.work[CATEGORY_LABEL_KEY[f]]}
-                    <span style={{ opacity: 0.7 }}>{countFor(f)}</span>
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <FilterMenu
+                value={filter}
+                filterLabel={t.work.filterLabel}
+                labelFor={(f) => (f === "all" ? t.work.filterAll : t.work[CATEGORY_LABEL_KEY[f]])}
+                countFor={countFor}
+                onChange={(f) => {
+                  onNav();
+                  setDirection(1);
+                  setFilter(f);
+                  setPage(0);
+                }}
+              />
+              <p className="m-0 font-mono text-[11px] text-muted" aria-live="polite">
+                {matching.length === 0
+                  ? t.work.noProjectsYet
+                  : `${start + 1}–${start + visible.length} ${t.work.rangeOf} ${matching.length} ${t.work.projectsSuffix}`}
+              </p>
             </div>
-            <p className="m-0 font-mono text-[11px] text-muted" aria-live="polite">
-              {matching.length === 0
-                ? t.work.noProjectsYet
-                : `${start + 1}–${start + visible.length} ${t.work.rangeOf} ${matching.length} ${t.work.projectsSuffix}`}
-            </p>
+
+            {matching.length > 0 ? (
+              <nav
+                aria-label="Project pages"
+                aria-hidden={pageCount <= 1 ? "true" : undefined}
+                className={`flex items-center gap-1.5 font-mono text-[12px] ${pageCount <= 1 ? "invisible" : ""}`}
+              >
+                <span className="mr-1 text-[11px] text-muted">{t.work.pageLabel.toLowerCase()}</span>
+                <button
+                  type="button"
+                  aria-label={t.work.prevPageLabel}
+                  disabled={current === 0}
+                  onClick={() => goToPage(current - 1)}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-hot disabled:cursor-default disabled:opacity-35"
+                >
+                  ←
+                </button>
+                {Array.from({ length: Math.max(pageCount, 1) }, (_, n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-label={`${t.work.pageLabel} ${n + 1}`}
+                    aria-current={n === current ? "page" : undefined}
+                    onClick={() => goToPage(n)}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border font-bold transition-colors hover:border-line-hot"
+                    style={{
+                      background: n === current ? "var(--accent)" : "var(--bg)",
+                      color: n === current ? "var(--bg)" : "var(--ink)",
+                      borderColor: n === current ? "var(--accent)" : "var(--line)",
+                    }}
+                  >
+                    {n + 1}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  aria-label={t.work.nextPageLabel}
+                  disabled={current >= pageCount - 1}
+                  onClick={() => goToPage(current + 1)}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-hot disabled:cursor-default disabled:opacity-35"
+                >
+                  →
+                </button>
+              </nav>
+            ) : null}
           </div>
 
           <div className="relative overflow-hidden">
@@ -427,50 +584,6 @@ export function WorkView({ projects }: { projects: Project[] }) {
               </motion.div>
             </AnimatePresence>
           </div>
-
-          {matching.length > 0 ? (
-            <nav
-              aria-label="Project pages"
-              aria-hidden={pageCount <= 1 ? "true" : undefined}
-              className={`mt-3 flex flex-wrap justify-center gap-1.5 font-mono text-[12px] ${pageCount <= 1 ? "invisible" : ""}`}
-            >
-              <button
-                type="button"
-                aria-label={t.work.prevPageLabel}
-                disabled={current === 0}
-                onClick={() => goToPage(current - 1)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-hot disabled:cursor-default disabled:opacity-35"
-              >
-                ←
-              </button>
-              {Array.from({ length: Math.max(pageCount, 1) }, (_, n) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-label={`${t.work.pageLabel} ${n + 1}`}
-                  aria-current={n === current ? "page" : undefined}
-                  onClick={() => goToPage(n)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border font-bold transition-colors"
-                  style={{
-                    background: n === current ? "var(--accent)" : "var(--panel)",
-                    color: n === current ? "var(--bg)" : "var(--ink)",
-                    borderColor: n === current ? "var(--accent)" : "var(--line)",
-                  }}
-                >
-                  {n + 1}
-                </button>
-              ))}
-              <button
-                type="button"
-                aria-label={t.work.nextPageLabel}
-                disabled={current >= pageCount - 1}
-                onClick={() => goToPage(current + 1)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-hot disabled:cursor-default disabled:opacity-35"
-              >
-                →
-              </button>
-            </nav>
-          ) : null}
         </section>
       </div>
     </ViewPane>

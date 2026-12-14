@@ -20,6 +20,7 @@ import { useSound } from "@/components/providers/sound-provider";
 import { isGithubUrl } from "@/components/work/work-view";
 import { GhIcon } from "@/components/chrome/link-icons";
 import { BackdropDim } from "@/components/chrome/backdrop-dim";
+import { SiteFooter } from "@/components/chrome/site-footer";
 import { CaseNav } from "@/components/case-nav/CaseNav";
 import { ThemeCoverImage } from "@/components/work/theme-cover-image";
 import caseNavStyles from "@/components/case-nav/case-nav.module.css";
@@ -311,6 +312,8 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
               </span>
             </Link>
           </section>
+
+          <SiteFooter />
         </div>
       </div>
       </CaseNav>

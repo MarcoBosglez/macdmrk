@@ -11,7 +11,6 @@ import { AuroraField } from "@/components/chrome/aurora-field";
 import { ChromeBar } from "@/components/chrome/chrome-bar";
 import { MainShell } from "@/components/chrome/main-shell";
 import { MobileNavBubbles } from "@/components/chrome/mobile-nav-bubbles";
-import { CopyrightMark } from "@/components/chrome/copyright-mark";
 import { StartupAnimation } from "@/components/chrome/startup-animation";
 import { SwitchEyeProvider } from "@/components/hub/switch-eye";
 
@@ -138,7 +137,6 @@ export default function RootLayout({
                     <ChromeBar />
                     <MainShell>{children}</MainShell>
                     <MobileNavBubbles />
-                    <CopyrightMark />
                   </div>
                 </SwitchEyeProvider>
               </CursorProvider>

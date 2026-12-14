@@ -174,8 +174,8 @@ const ALL_PROJECTS: Project[] = [
     heroImageLight: "/work/navmesh-2-5d-window-light.webp",
     tags: ["Game AI", "NavMesh", "A* Pathfinding", "Delaunay Triangulation", "Perlin Noise", "C++"],
     pitch: {
-      en: "Three ways to build a navigation mesh, A* with funnel smoothing, and Perlin-noise hills in a C++ game engine. Now being written up as a research paper.",
-      es: "Tres formas de construir una malla de navegación, A* con suavizado por embudo y colinas con ruido Perlin en un motor de videojuegos en C++. Ahora lo estamos escribiendo como artículo de investigación.",
+      en: "Research Paper on Pathfinding for 2.5D Navigation Meshes on HeightMaps.",
+      es: "paper de investigación sobre búsqueda de rutas para mallas de navegación 2.5D en mapas de altura.",
     },
     tldr: {
       problem: {
@@ -1120,8 +1120,8 @@ const ALL_PROJECTS: Project[] = [
     years: "2026",
     startYear: 2026,
     pitch: {
-      en: "A boxing match fought entirely by AI: two behavior-tree boxers, a crowd of 96 fans, moving spotlights and cartoon KO birds. Nothing is scripted.",
-      es: "Una pelea de box peleada enteramente por IA: dos boxeadores con árboles de comportamiento, una multitud de 96 fans, reflectores en movimiento y pájaros de KO estilo caricatura. Nada está guionado.",
+      en: "An Unscripted AI Boxing Fight Simulation using Behavior Trees",
+      es: "Una Simulación de Pelea de Box no scripteada usando Árboles de Comportamiento",
     },
     tldr: {
       problem: {
@@ -1129,12 +1129,12 @@ const ALL_PROJECTS: Project[] = [
         es: "Construir una simulación 3D para el curso de IA para Videojuegos de DigiPen que pusiera en práctica técnicas de IA de videojuegos.",
       },
       built: {
-        en: "A Rock 'Em Sock 'Em-inspired boxing match in C++ where 5 behavior trees drive the boxers, the crowd, the lights and the KO birds.",
-        es: "Una pelea de box inspirada en Rock 'Em Sock 'Em hecha en C++, donde 5 árboles de comportamiento manejan a los boxeadores, la multitud, las luces y los pájaros de KO.",
+        en: "A 'Rock 'Em Sock 'Em'-inspired boxing match in C++ where 5 behavior trees drive the boxers, the crowd, and the arena's general environment.",
+        es: "Una pelea de box inspirada en 'Rock 'Em Sock 'Em' hecha en C++, donde 5 árboles de comportamiento manejan a los boxeadores, la multitud, y comportamiento general de la arena.",
       },
       result: {
-        en: "Voted one of the top 4 most fun projects in the class, winning the extra credit contest.",
-        es: "Votado como uno de los 4 proyectos más divertidos de la clase, ganando el concurso de puntos extra.",
+        en: "Winner for most fun class projects contest, awarded extra credit.",
+        es: "Ganador del concurso de proyectos más divertidos de la clase, otorgado crédito extra.",
       },
     },
     role: { en: "developer", es: "desarrollador" },
@@ -1144,13 +1144,13 @@ const ALL_PROJECTS: Project[] = [
     sections: [
       {
         label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Boxing Robots, Run by AI", es: "Robots Boxeadores, Manejados por IA" },
+        headline: { en: "Inspiration", es: "Inspiración" },
         blocks: [
           {
             type: "text",
             text: {
-              en: "This was a project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. The assignment: build a 3D simulation that shows off game AI techniques.\nI went with a boxing match inspired by the classic **Rock 'Em Sock 'Em Robots** toy. The catch I gave myself was that nothing is scripted. Every punch, block, retreat and victory dance had to come from the agents' own decisions.",
-              es: "Este fue un proyecto para el curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. La tarea: construir una simulación 3D que mostrara técnicas de IA de videojuegos.\nElegí una pelea de box inspirada en el clásico juguete **Rock 'Em Sock 'Em Robots**. La restricción que me puse fue que nada estuviera guionado. Cada golpe, bloqueo, retirada y baile de victoria tenía que venir de las decisiones propias de los agentes.",
+              en: "This was a project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. The assignment: build a 3D simulation that shows off game AI techniques.\nI went with a boxing match inspired by the classic **Rock 'Em Sock 'Em Robots** toy. The catch I gave myself was that nothing is scripted. Every punch, block, retreat and victory dance had to come from the agents' own decisions. And so, there is a random chance for every action, which leads to fights that play out differently every time.",
+              es: "Este fue un proyecto para el curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. La tarea: construir una simulación 3D que mostrara técnicas de IA de videojuegos.\nElegí una pelea de box inspirada en el clásico juguete **Rock 'Em Sock 'Em Robots**. La restricción que me puse fue que nada estuviera guionado. Cada golpe, bloqueo, retirada y baile de victoria tenía que venir de las decisiones propias de los agentes. Y así, hay una probabilidad aleatoria para cada acción, lo que lleva a peleas que se desarrollan de manera diferente cada vez.",
             },
           },
           {
@@ -1172,12 +1172,12 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         label: { en: "The Match", es: "La Pelea" },
-        headline: { en: "Two Boxers, One Ring, ~100 Fans", es: "Dos Boxeadores, Un Ring, ~100 Fans" },
+        headline: { en: "NPC Behavior", es: "Comportamiento de NPCs" },
         blocks: [
           {
             type: "text",
             text: {
-              en: "Two NPC boxers, Red and Blue, fight each other while the rest of the arena reacts to how the match is going.",
+              en: "Two NPC boxers (Red and Blue) fight each other while the rest of the arena reacts to how the match is going.",
               es: "Dos boxeadores NPC, Rojo y Azul, pelean entre sí mientras el resto de la arena reacciona a cómo va la pelea.",
             },
           },
@@ -1189,13 +1189,13 @@ const ALL_PROJECTS: Project[] = [
                 "**Two AI boxers** that punch, block, step in and back off, and do a victory dance when they win",
                 "**96 spectators** on tiered red and blue bleachers. They wave during the fight, and at the end the winning side cheers while the losing side sits still",
                 "**115 ring lights** that follow a leader around a square path, then switch to the winner's color",
-                "**KO birds**: a V formation of birds that circles the knocked-out boxer, cartoon-style",
+                "**KO birds**: a V formation of birds that circles the knocked-out boxer, cartoon-style. This was an extra-credit addition as I needed to include formations and fits well with the theme of the match",
               ],
               es: [
                 "**Dos boxeadores con IA** que golpean, bloquean, avanzan y retroceden, y bailan de victoria cuando ganan",
                 "**96 espectadores** en gradas escalonadas rojas y azules. Agitan los brazos durante la pelea, y al final el lado ganador celebra mientras el lado perdedor se queda quieto",
                 "**115 luces del ring** que siguen a un líder por un camino cuadrado, y luego cambian al color del ganador",
-                "**Pájaros de KO**: una formación en V de pájaros que da vueltas alrededor del boxeador noqueado, estilo caricatura",
+                "**Pájaros de KO**: una formación en V de pájaros que da vueltas alrededor del boxeador noqueado, estilo caricatura. Esta fue una adición de crédito extra ya que necesitaba incluir formaciones y se integra bien con el tema de la pelea",
               ],
             },
           },
@@ -1203,13 +1203,20 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         label: { en: "Demo", es: "Demo" },
-        headline: { en: "Watch a Match", es: "Mira una Pelea" },
+        headline: { en: "Watch A Match!", es: "Mira una Pelea!" },
         blocks: [
           {
             type: "text",
             text: {
               en: "Here's a web version of the match, running in your browser. To watch it full screen, use **see it live** at the top.",
               es: "Aquí hay una versión web de la pelea, corriendo en tu navegador. Para verla en pantalla completa, usa **verlo en vivo** arriba.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "You can drag the camera for different viewing angles.",
+              es: "Puedes arrastrar la cámara para diferentes angulos de vistas.",
             },
           },
           {
@@ -1251,13 +1258,6 @@ const ALL_PROJECTS: Project[] = [
             text: {
               en: "**4. Formation Movement (extra credit)**\n - The ring lights follow a leader around the ring, and the KO birds fly in a wedge formation around the fallen boxer.",
               es: "**4. Movimiento en Formación (puntos extra)**\n - Las luces del ring siguen a un líder alrededor del ring, y los pájaros de KO vuelan en formación de cuña alrededor del boxeador caído.",
-            },
-          },
-          {
-            type: "steps",
-            items: {
-              en: ["Behavior trees", "Blackboard", "Combat", "Crowd & lights", "KO birds"],
-              es: ["Árboles de comportamiento", "Blackboard", "Combate", "Multitud y luces", "Pájaros de KO"],
             },
           },
         ],

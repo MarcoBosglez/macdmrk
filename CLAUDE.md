@@ -1,5 +1,29 @@
 # Project rules
 
-Whenever adding any content, avoid any indicator lights and one-line slogans (one-line slogan examples to avoid: "Three Builders, One Mesh Format", "Simulating the fight, not just the winner")
+## Writing site copy: no one-liners, no indicator lights
 
-Try to avoid having to scroll in all main sections
+This applies to every piece of visible text you write or edit: case
+studies in `src/lib/data/projects.ts`, the dictionaries in
+`src/lib/i18n/dictionaries/` (both `en.ts` and `es.ts`),
+`src/data/*.ts`, headlines, labels, buttons, captions, tooltips and
+alt text.
+
+- No one-line slogans or taglines. Examples to avoid:
+  "Three Builders, One Mesh Format", "Simulating the fight, not just the
+  winner".
+- No punchlines or cute gimmicks, like a receipt line "TOTAL · 1 engineer"
+  or "✂ keep your receipt".
+- No "X, not just Y" contrasts, wordplay or puns.
+- Headlines say plainly what the section covers ("What It Does",
+  "Making It ~3x Faster"). Values state the fact ("4+ years",
+  "B.S. · M.S. in progress").
+- No indicator lights: no colored status dots or "●" in front of text.
+
+Before you finish any task that touched copy, reread every string you
+wrote against this list and rewrite any that break it. If you spot an
+older string that breaks it, list it for me instead of changing it
+silently.
+
+## Layout
+
+Try to avoid having to scroll in all main sections.

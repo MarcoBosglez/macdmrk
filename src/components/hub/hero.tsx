@@ -16,7 +16,7 @@ export function Hero() {
   const chat = usePinguChat();
 
   return (
-    <ViewPane>
+    <ViewPane footer={false}>
       <div className={s.page}>
         <div className={s.top}>
           <div className={s.card} data-hub="card">

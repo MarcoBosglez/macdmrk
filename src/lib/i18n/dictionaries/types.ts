@@ -55,6 +55,7 @@ export type Dictionary = {
     challengesLabel: string;
     processLabel: string;
     filterAll: string;
+    filterLabel: string;
     kindFeatured: string;
     kindPersonal: string;
     kindAcademic: string;
@@ -144,7 +145,6 @@ export type Dictionary = {
     experienceLabel: string;
     interestsLabel: string;
     interests: string;
-    quirk: string;
     disclaimer: string;
     workCta: string;
     note: string;
@@ -158,8 +158,6 @@ export type Dictionary = {
       degreesValue: string;
       pubsLabel: string;
       pubsValue: string;
-      totalLabel: string;
-      totalValue: string;
       tearOff: string;
     };
   };
@@ -180,8 +178,6 @@ export type Dictionary = {
       linkedin: string;
       github: string;
       instagram: string;
-      altEmail: string;
-      phone: string;
       resume: string;
     };
     note: string;

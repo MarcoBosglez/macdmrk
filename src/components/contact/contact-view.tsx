@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { ViewPane } from "@/components/chrome/view-pane";
-import { IgIcon, InIcon, DocIcon, MailIcon, GhIcon, PhoneIcon } from "@/components/chrome/link-icons";
+import { IgIcon, InIcon, DocIcon, MailIcon, GhIcon } from "@/components/chrome/link-icons";
 import { LINKS } from "@/lib/data/links";
 
 function useClock() {
@@ -150,18 +150,6 @@ export function ContactView() {
             Icon={IgIcon}
             name="Instagram"
             descriptor={t.contact.elsewhere.instagram}
-          />
-          <ElsewhereRow
-            href={`mailto:${LINKS.altEmail}`}
-            Icon={MailIcon}
-            name="Alternate email"
-            descriptor={t.contact.elsewhere.altEmail}
-          />
-          <ElsewhereRow
-            href={`tel:${LINKS.phone}`}
-            Icon={PhoneIcon}
-            name="Phone"
-            descriptor={t.contact.elsewhere.phone}
           />
           <ElsewhereRow
             href={LINKS.resume}
