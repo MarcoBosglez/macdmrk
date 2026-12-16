@@ -200,21 +200,18 @@ function Cover({
       }}
     >
       {project.heroImage ? (
-        // object-contain, not object-cover: every cover is the same
-        // 2080×1280 illustration, but this component sizes the image
-        // box very differently depending on which card it's in (a
-        // near-square side card vs. a wide grid tile) — cover crops each
-        // one to whatever shape that box happens to be, which can chop
-        // off most of the scene in a narrower box. Containing it always
-        // shows the whole piece instead, letterboxed on `bg-bg` (the
-        // wrapper's own background), which matches these illustrations'
-        // own near-black/white background closely enough to disappear.
+        // Every cover is a 2080×1280 illustration and every card gives
+        // its box that same shape (aspect-[2080/1280]), so object-cover
+        // normally crops nothing. The box only changes shape on very
+        // short windows, where a featured card's max-h-full caps it:
+        // there cover trims a sliver off the edges instead of shrinking
+        // the art inside a box that's too big for it.
         <ThemeCoverImage
           srcDark={project.heroImage}
           srcLight={project.heroImageLight}
           alt=""
           sizes={sizes}
-          className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           priority={priority}
         />
       ) : (
@@ -260,7 +257,7 @@ function LeadCard({ project, locale, t, onNav }: { project: Project; locale: Loc
   return (
     <article
       data-sound-hover="projectHover"
-      className="group relative flex min-w-0 flex-col gap-3 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot md:flex-[2_1_0] md:flex-row md:gap-4"
+      className="group relative flex min-w-0 flex-col gap-3 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot md:flex-[3_1_0] md:flex-row md:gap-4"
     >
       <Link
         href={`/work/${project.slug}`}
@@ -271,33 +268,39 @@ function LeadCard({ project, locale, t, onNav }: { project: Project; locale: Loc
       <div className="pointer-events-none contents">
         <Cover
           project={project}
-          // The featured row already sets its own height (the
-          // clamp(...) on the row below) — matching that with h-full
-          // and deriving width from the aspect-ratio (w-auto) fits the
-          // image into whatever height the row already provides,
-          // instead of a second, disconnected size rule fighting it.
-          className="aspect-[2080/1280] w-full md:h-full md:w-auto"
-          sizes="(max-width: 900px) 100vw, 420px"
+          // A fixed share of the card's width, at the art's own shape,
+          // centered in the row. Sizing it from the row's height instead
+          // let it grow to ~2/3 of the card and squeezed the text into a
+          // narrow column. max-h-full only matters on very short windows,
+          // where it trims the art a little rather than overflowing.
+          className="aspect-[2080/1280] w-full md:max-h-full md:w-[52%] md:shrink-0 md:self-center"
+          sizes="(max-width: 900px) 100vw, 360px"
           priority
         >
           <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
         </Cover>
         <div className="flex min-w-0 flex-col gap-2 px-2 pb-1 md:flex-1 md:justify-center md:overflow-hidden md:px-0 md:py-1.5 md:pr-1.5">
-          <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-muted">
-            <CategoryPill category={project.category} label={t.work[CATEGORY_LABEL_KEY[project.category]]} />
-            {project.role ? <span className="text-accent">{localize(project.role, locale)}</span> : null}
-            <span>{project.years}</span>
+          {/* One line: the pill and year stay, a long role truncates. */}
+          <div className="flex min-w-0 items-center gap-2.5 font-mono text-[11px] whitespace-nowrap text-muted">
+            <span className="shrink-0">
+              <CategoryPill category={project.category} label={t.work[CATEGORY_LABEL_KEY[project.category]]} />
+            </span>
+            <span className="shrink-0">{project.years}</span>
+            {project.role ? <span className="min-w-0 truncate text-accent">{localize(project.role, locale)}</span> : null}
           </div>
           <h3
-            className="text-accent"
-            style={{ fontSize: "clamp(22px, 2.4vw, 30px)", lineHeight: 1.08, fontWeight: 700, letterSpacing: "-0.03em" }}
+            className="line-clamp-2 text-accent"
+            style={{ fontSize: "clamp(22px, 2vw, 28px)", lineHeight: 1.1, fontWeight: 700, letterSpacing: "-0.03em" }}
           >
             {localize(project.title, locale)}
           </h3>
           {project.pitch ? (
-            <p className="line-clamp-2 text-[14px] leading-relaxed text-dim">{localize(project.pitch, locale)}</p>
+            <p className="line-clamp-2 text-[14px] leading-snug text-dim">{localize(project.pitch, locale)}</p>
           ) : null}
-          <div className="flex gap-1.5 overflow-hidden font-mono text-[11px] whitespace-nowrap">
+          {/* Tags wrap, and the row is one chip tall: a tag that doesn't
+              fit drops to a hidden second line instead of being cut off
+              mid-word. */}
+          <div className="flex h-[26px] flex-wrap gap-1.5 overflow-hidden font-mono text-[11px] whitespace-nowrap">
             {project.tags.slice(0, 3).map((tag) => (
               <span key={tag} className="rounded-full bg-wash px-2.5 py-1 text-accent">
                 {tag}
@@ -328,8 +331,10 @@ function SideCard({ project, locale, t, onNav }: { project: Project; locale: Loc
       <div className="pointer-events-none contents">
         <Cover
           project={project}
-          className="aspect-[2080/1280] w-full md:w-[40%] md:shrink-0"
-          sizes="(max-width: 900px) 100vw, 160px"
+          // Centered, not stretched: stretched to the card's height the
+          // box became taller than the art and the image floated in it.
+          className="aspect-[2080/1280] w-full md:max-h-full md:w-[38%] md:shrink-0 md:self-center"
+          sizes="(max-width: 900px) 100vw, 180px"
         >
           <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
         </Cover>
@@ -467,7 +472,7 @@ export function WorkView({ projects }: { projects: Project[] }) {
             <div className="flex flex-col gap-4 md:h-[clamp(190px,calc(100dvh-580px),320px)] md:flex-row">
               <LeadCard project={lead} locale={locale} t={t} onNav={onNav} />
               {side.length > 0 ? (
-                <div className="flex min-w-0 flex-col gap-4 md:flex-[1_1_0]">
+                <div className="flex min-w-0 flex-col gap-4 md:flex-[2_1_0]">
                   {side.slice(0, 2).map((p) => (
                     <SideCard key={p.slug} project={p} locale={locale} t={t} onNav={onNav} />
                   ))}

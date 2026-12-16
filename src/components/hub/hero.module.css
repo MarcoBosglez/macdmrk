@@ -9,17 +9,16 @@
   padding-top: 16px;
 }
 
-/* 2×2: card | chat, then links | suggestions. Areas (not plain row
-   order) so the stacked phone layout can reorder to card, links,
-   chat, suggestions. */
+/* Desktop: card and links stacked on the left, the chat spanning both
+   rows on the right. Areas (not plain row order) so the stacked phone
+   layout can order card, links, chat. */
 .top {
   display: grid;
   grid-template-columns: 1fr;
   grid-template-areas:
     "card"
     "links"
-    "chat"
-    "suggestions";
+    "chat";
   gap: var(--gap-row);
 }
 
@@ -28,7 +27,7 @@
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
       "card chat"
-      "links suggestions";
+      "links chat";
     column-gap: var(--gap);
     row-gap: var(--gap-row);
   }
@@ -43,11 +42,6 @@
 .links {
   grid-area: links;
   min-width: 0;
-}
-
-.suggestions {
-  min-width: 0;
-  grid-area: suggestions;
 }
 
 .chat {

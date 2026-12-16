@@ -61,6 +61,44 @@
   --font-label: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
+/* AI accent gradient — pingu's chat card (ring, orb, badge, send button,
+   caret, bubble bar). Bright stops on the dark theme; the light themes
+   (mint, electric) use deeper stops so text and thin lines in these
+   colours stay readable on a light surface. --ai-ink is the text/icon
+   colour that sits on top of --ai. */
+:root {
+  --ai-mint: #7dffa8;
+  --ai-aqua: #5ee6ff;
+  --ai-lav: #b39dff;
+  --ai-ink: #062012;
+  --ai: linear-gradient(110deg, var(--ai-mint), var(--ai-aqua) 50%, var(--ai-lav));
+}
+
+:root[data-theme="electric"] {
+  --ai-mint: #1f9a55;
+  --ai-aqua: #0a8fb3;
+  --ai-lav: #6b4fd8;
+  --ai-ink: #ffffff;
+}
+
+/* Mint's surface is itself light green, so the light stops above would
+   wash out against it (#1f9a55 on #acfdaa); same hues, one step darker. */
+:root[data-theme="mint"] {
+  --ai-mint: #0d6b3a;
+  --ai-aqua: #066f8c;
+  --ai-lav: #4b33b0;
+  --ai-ink: #ffffff;
+}
+
+/* Animated angle for the chat card's rotating conic ring and orbs. Each
+   element animates its own copy (inherits: false), so the ring, the
+   header orb and the avatars can spin at different speeds. */
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 /* Illustrations page in light mode: the background grid fades to about
    3% so the art carries the page. The class is set by the gallery
    while it is mounted. */

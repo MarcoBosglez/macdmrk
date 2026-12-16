@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-labelledby="title desc">
+  <title id="title">Pingu assistant architecture</title>
+  <desc id="desc">A visitor's question goes from pingu's chat window either to a canned answer in the browser (suggestion chips) or to the /api/pingu route. The route checks and rate-limits the request, then classifies it with one model call (Gemini or Claude) that returns an intent, entities and a draft answer, or with a free keyword matcher when the model is unavailable. An intent router then picks one of four replies: a canned reply written by Marco, a project template, a grounded model answer, or a fixed deflection.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8fa89a"/>
+    </marker>
+    <style>
+      .box { fill: #13221a; stroke: #2c4a39; stroke-width: 1.5; }
+      .key { fill: #13221a; stroke: #5fd39a; stroke-width: 2; }
+      .alt { fill: #101b15; stroke: #2c4a39; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .h { font: 600 16px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #dbe9e0; }
+      .t { font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #a9bfb2; }
+      .s { font: 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #7f9889; }
+      .acc { fill: #5fd39a; }
+      .line { fill: none; stroke: #8fa89a; stroke-width: 1.5; }
+      .dash { fill: none; stroke: #8fa89a; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="700" fill="#0d1712"/>
+
+  <!-- Row 1: visitor and chat window -->
+  <rect class="box" x="60" y="30" width="200" height="60" rx="8"/>
+  <text class="h" x="160" y="57" text-anchor="middle">visitor</text>
+  <text class="t" x="160" y="77" text-anchor="middle">types or clicks a chip</text>
+
+  <rect class="box" x="380" y="30" width="300" height="60" rx="8"/>
+  <text class="h" x="530" y="57" text-anchor="middle">pingu chat window</text>
+  <text class="t" x="530" y="77" text-anchor="middle">labelled "AI assistant"</text>
+
+  <path class="line" d="M260 60 L376 60" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: chip path and API route -->
+  <path class="line" d="M420 90 L420 120 L190 120 L190 146" marker-end="url(#arrow)"/>
+  <text class="s" x="300" y="113" text-anchor="middle">chip</text>
+
+  <rect class="box" x="60" y="150" width="260" height="90" rx="8"/>
+  <text class="h" x="190" y="180" text-anchor="middle">canned answer</text>
+  <text class="t" x="190" y="202" text-anchor="middle">answered in the browser</text>
+  <text class="t" x="190" y="222" text-anchor="middle">no API call, free</text>
+
+  <path class="line" d="M530 90 L530 146" marker-end="url(#arrow)"/>
+  <text class="s" x="540" y="125">typed question</text>
+
+  <rect class="box" x="380" y="150" width="300" height="90" rx="8"/>
+  <text class="h" x="530" y="176" text-anchor="middle">POST /api/pingu</text>
+  <text class="t" x="530" y="198" text-anchor="middle">check body, 300-char cap</text>
+  <text class="t" x="530" y="216" text-anchor="middle">rate limit: 20 per 10 min per IP</text>
+  <text class="t" x="530" y="234" text-anchor="middle">wrap text as &lt;visitor_message&gt;</text>
+
+  <!-- Row 3: classifier and fallback -->
+  <path class="line" d="M530 240 L530 286" marker-end="url(#arrow)"/>
+
+  <rect class="key" x="380" y="290" width="300" height="84" rx="8"/>
+  <text class="h acc" x="530" y="317" text-anchor="middle">Gemini or Claude</text>
+  <text class="t" x="530" y="339" text-anchor="middle">one call, structured output</text>
+  <text class="t" x="530" y="359" text-anchor="middle">{ intent, project, language, answer }</text>
+
+  <path class="dash" d="M680 195 L850 195 L850 286" marker-end="url(#arrow)"/>
+  <text class="s" x="692" y="186">no key / error / limit hit</text>
+
+  <rect class="alt" x="740" y="290" width="220" height="84" rx="8"/>
+  <text class="h" x="850" y="317" text-anchor="middle">keyword matcher</text>
+  <text class="t" x="850" y="339" text-anchor="middle">free fallback</text>
+  <text class="t" x="850" y="359" text-anchor="middle">regex per intent</text>
+
+  <!-- Row 4: router -->
+  <path class="line" d="M530 374 L530 416" marker-end="url(#arrow)"/>
+  <path class="dash" d="M850 374 L850 450 L684 450" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="380" y="420" width="300" height="60" rx="8"/>
+  <text class="h" x="530" y="446" text-anchor="middle">intent router</text>
+  <text class="t" x="530" y="466" text-anchor="middle">picks the reply from the intent</text>
+
+  <!-- Row 5: outcomes -->
+  <path class="line" d="M530 480 L530 510"/>
+  <path class="line" d="M147 510 L853 510"/>
+  <path class="line" d="M147 510 L147 536" marker-end="url(#arrow)"/>
+  <path class="line" d="M382 510 L382 536" marker-end="url(#arrow)"/>
+  <path class="line" d="M618 510 L618 536" marker-end="url(#arrow)"/>
+  <path class="line" d="M853 510 L853 536" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="40" y="540" width="215" height="96" rx="8"/>
+  <text class="h" x="147" y="566" text-anchor="middle">canned reply</text>
+  <text class="t" x="147" y="588" text-anchor="middle">written by Marco</text>
+  <text class="s" x="147" y="610" text-anchor="middle">role, stack, hiring,</text>
+  <text class="s" x="147" y="626" text-anchor="middle">location, contact…</text>
+
+  <rect class="box" x="275" y="540" width="215" height="96" rx="8"/>
+  <text class="h" x="382" y="566" text-anchor="middle">project template</text>
+  <text class="t" x="382" y="588" text-anchor="middle">projects.ts + link</text>
+  <text class="s" x="382" y="610" text-anchor="middle">intent: project</text>
+  <text class="s" x="382" y="626" text-anchor="middle">slug from an allowlist</text>
+
+  <rect class="box" x="510" y="540" width="215" height="96" rx="8"/>
+  <text class="h" x="618" y="566" text-anchor="middle">grounded answer</text>
+  <text class="t" x="618" y="588" text-anchor="middle">model text, 400 chars max</text>
+  <text class="s" x="618" y="610" text-anchor="middle">greeting,</text>
+  <text class="s" x="618" y="626" text-anchor="middle">other_about_marco</text>
+
+  <rect class="box" x="745" y="540" width="215" height="96" rx="8"/>
+  <text class="h" x="853" y="566" text-anchor="middle">deflect</text>
+  <text class="t" x="853" y="588" text-anchor="middle">fixed reply</text>
+  <text class="s" x="853" y="610" text-anchor="middle">off_topic,</text>
+  <text class="s" x="853" y="626" text-anchor="middle">instructions_change</text>
+
+  <text class="s" x="500" y="672" text-anchor="middle">Every reply goes back to the chat window as text plus an optional link ("see the project", "contact").</text>
+</svg>

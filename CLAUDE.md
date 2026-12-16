@@ -18,6 +18,8 @@ alt text.
   "Making It ~3x Faster"). Values state the fact ("4+ years",
   "B.S. · M.S. in progress").
 - No indicator lights: no colored status dots or "●" in front of text.
+  One approved exception: the pinging status dot next to "online" in
+  Pingu's chat header on the hub. Don't add others.
 
 Before you finish any task that touched copy, reread every string you
 wrote against this list and rewrite any that break it. If you spot an

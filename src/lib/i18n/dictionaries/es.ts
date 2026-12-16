@@ -23,6 +23,14 @@ export const es: Dictionary = {
       stopMusicLabel: "Detener la música",
       pauseMusicLabel: "Pausar música",
     },
+    pingu: {
+      online: "en línea",
+      thinking: "pensando…",
+      answering: "respondiendo…",
+      thinkingBubble: "pingu está pensando…",
+      sources: "fuentes",
+      disclaimer: "las respuestas pueden estar equivocadas",
+    },
   },
   work: {
     eyebrow: "trabajo seleccionado",

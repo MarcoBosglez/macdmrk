@@ -36,6 +36,16 @@ export type Dictionary = {
       stopMusicLabel: string;
       pauseMusicLabel: string;
     };
+    // Pingu chat card: header status, thinking bubble, sources label and
+    // the disclaimer under the card.
+    pingu: {
+      online: string;
+      thinking: string;
+      answering: string;
+      thinkingBubble: string;
+      sources: string;
+      disclaimer: string;
+    };
   };
   work: {
     eyebrow: string;
