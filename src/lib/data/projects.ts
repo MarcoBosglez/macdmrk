@@ -5,16 +5,21 @@ import { LINKS } from "@/lib/data/links";
 //
 // Two halves:
 //   1. Identity/listing fields (slug, category, featured, title,
-//      kindLabel, years, startYear, tags, links, hero, pitch, tldr,
-//      facts). These drive /work's grid, the hub's Featured row and the
-//      top of each case study. slug/category/title/kindLabel/years/
-//      startYear/tags are required; the rest is optional.
-//   2. `sections`: the body of the case study, written however the
-//      project needs. As many sections as you want, in any order, each
-//      with its own name, and each built from a list of blocks (prose,
-//      bullets, a timeline, images, code…). Every section gets a
-//      numbered label ("02 · implementation") and an entry in the
-//      progress bar at the top.
+//      kindLabel, years, startYear, tags, links, hero, pitch). These
+//      drive /work's grid, the hub's Featured row and the hero of each
+//      case study. slug/category/title/kindLabel/years/startYear/tags
+//      are required; the rest is optional.
+//   2. The case study, top to bottom: `timeline`, `status`, `team` and
+//      `stack` make the band under the hero, `story` the question and
+//      answer cards, each entry of `sections` is one slide, and
+//      `outcome` is the last one. Every part only shows when its data
+//      exists. 2.5d-navmesh uses all of them, so copy from there.
+//
+// A slide is a kicker ("02 · IDEA"), a title, a `body` on the left and
+// one or more `aside`s on the right (see AsideBlock). A slide can also
+// have a list of `blocks` (prose, bullets, images, code…), which the
+// page arranges by itself: text on the left and the image, note or goals
+// that go with it on the right.
 //
 // Spanish copy: anywhere below that takes `Copy`, `es` is optional and
 // an empty/missing `es` falls back to `en`, so you can write English
@@ -22,6 +27,7 @@ import { LINKS } from "@/lib/data/links";
 //
 // Prose formatting (any `text` field, see components/work/rich-text.tsx):
 // `\n` starts a paragraph, "- " at the start of a line makes a bullet,
+// "> " at the start of a line makes a quote card,
 // URLs become links, and ASCII reactions like <3 get coloured.
 //
 // Turning things off without deleting them: put `hidden: true` on a
@@ -98,24 +104,92 @@ export type ProjectBlock = { hidden?: boolean } & (
     }
 );
 
-export type ProjectSection = {
-  /** Short name: the "02 · <label>" tag and its entry in the progress bar. */
+// One image of a process step. `crop` is the part of the file to show,
+// in the file's own pixels: [left, top, width, height]. The full image
+// still opens on click.
+export type StepPanel = {
+  src: string;
+  /** The file's real size in pixels: [width, height]. */
+  size: [number, number];
+  crop?: [number, number, number, number];
+  /** Short name next to its letter: "(a) one edge per wall side". */
   label: Copy;
-  /** Optional big heading under the label. */
-  headline?: Copy;
-  blocks: ProjectBlock[];
-  /**
-   * Optional image pinned beside the section's blocks on wide screens
-   * (stacks under them on phones). Best for tall/square shots. Use a
-   * `figure` block instead for wide screenshots.
-   */
-  aside?: ProjectFigure & { side?: "left" | "right" };
-  /** Draws the section on a panel, e.g. to set an outcome apart. */
-  panel?: boolean;
-  /** Anchor for links (#id). Defaults to the English label, slugified. */
+  /** Overrides the figure's caption while this panel is showing. */
+  caption?: Copy;
+};
+
+// A figure of a process step. With two or more panels it gets an
+// (a)/(b) switch. `name` is only needed when a step has several figures.
+export type StepFigure = { name?: Copy; panels: StepPanel[]; caption?: Copy };
+
+export type ProcessStep = {
+  /** Short name on the tab. */
+  tab: Copy;
+  title: Copy;
+  bullets: CopyList;
+  figures?: StepFigure[];
+  /** Problem → fix rows, shown instead of a figure. */
+  fixes?: { problem: Copy; fix: Copy }[];
+};
+
+// What sits on the right of a slide. "demo" and "steps" are bigger and
+// arrange the whole slide.
+export type AsideBlock =
+  /** A terminal box with "+ goals:" and a bullet list. */
+  | { type: "goals"; items: CopyList; title?: Copy }
+  /** Small tiles side by side. */
+  | { type: "compare"; items: { name: Copy; text: Copy }[]; title?: Copy }
+  /** A drawing made in code, by name (see components/case-study/diagrams.tsx). */
+  | { type: "diagram"; name: "hill-cost" }
+  /** A highlighted note. */
+  | { type: "note"; text: Copy; title?: Copy }
+  /** One card per person in `team.members`. */
+  | { type: "people" }
+  /** Big numbers with a small label each. */
+  | { type: "stats"; items: { value: string; label: Copy }[] }
+  /** An image with a caption. */
+  | ({ type: "figure"; side?: "left" | "right" } & ProjectFigure)
+  /** Several images, one at a time (same as the `slides` block). */
+  | { type: "slides"; title: Copy; aspect: string; items: { src: string; caption: Copy }[] }
+  /** The interactive navmesh demo, with its controls drawn by the page. */
+  | { type: "demo"; name: "navmesh"; src: string; title: Copy }
+  /** A process with one tab per step. `shipped` is the row of chips under it. */
+  | { type: "steps"; items: ProcessStep[]; shipped?: CopyList };
+
+export type ProjectSection = {
+  /** Short name: the "02 · <kicker>" tag and its entry in the nav. */
+  kicker: Copy;
+  /** The big heading of the slide. */
+  title?: Copy;
+  /** Text on the left of the slide (rich text, see the top of this file). */
+  body?: Copy;
+  /** What goes on the right: one block, or several stacked. */
+  aside?: AsideBlock | AsideBlock[];
+  /** Mixed content, arranged by the page. Shows under `body` if both are set. */
+  blocks?: ProjectBlock[];
+  /** Anchor for links (#s-<id>). Defaults to the English kicker, slugified. */
   id?: string;
   hidden?: boolean;
 };
+
+export type Milestone = {
+  label: Copy;
+  date?: Copy;
+  /** "now" is the latest one reached; the line is filled up to it. */
+  state: "done" | "now" | "todo";
+};
+
+export type TeamMember = {
+  name: string;
+  url?: string;
+  /** Letter on the avatar. */
+  initial: string;
+  /** What they did (rich text). */
+  role: Copy;
+  isMe?: boolean;
+};
+
+export type StackItem = { name: string; kind: "field" | "algorithm" | "technique" | "language" };
 
 export type Project = {
   slug: string;
@@ -146,24 +220,36 @@ export type Project = {
   /** Light-mode art for the same cover — see ThemeCoverImage. Falls
    *  back to `heroImage` everywhere if a project doesn't have one. */
   heroImageLight?: string;
-  /** Stack/theme chips — shown in the facts row and as "#tag" chips. */
+  /** Stack/theme chips on /work, and in the band when there's no `stack`. */
   tags: string[];
 
   // One sentence under the title (and the one-liner used on /work's
   // cards and the prev/next pager).
   pitch?: Localized;
-  // "The story in 30 seconds" — three short beats shown as cards right
-  // under the facts row.
+
+  // ---- the band under the hero ----
+  /** My part in it. The band shows `team.myPart` instead when it's set. */
+  role?: Localized;
+  /** `length` ("8 weeks") replaces `label` ("Nov – Dec 2026") when set. */
+  timeline?: { label: Copy; length?: Copy; milestones?: Milestone[] };
+  /** `live` gives the pill its glowing dot: still moving, not finished. */
+  status?: { text: Copy; live?: boolean };
+  /** `label` is the plain version ("solo", "3 people"); `size` and
+   *  `members` turn it into "Team of 3" with avatars. */
+  team?: { label: Copy; size?: number; members?: TeamMember[]; myPart?: Copy };
+  /** The tags again, grouped by kind so each gets its colour. */
+  stack?: StackItem[];
+
+  // ---- the three cards under the band ----
+  /** Question → what I built → answer. */
+  story?: { question: Copy; context?: Copy; built: Copy; answer: Copy; answerLabel?: Copy };
+  /** The older version of the same cards, used when there's no `story`. */
   tldr?: { problem: Localized; built: Localized; result: Localized };
 
-  // Facts row under the hero.
-  role?: Localized;
-  timeline?: Localized;
-  team?: Localized;
-  status?: Localized;
-
-  /** The case study itself, top to bottom. See ProjectSection above. */
+  // ---- the slides ----
   sections?: ProjectSection[];
+  /** The last slide: text, then big numbers. */
+  outcome?: { title: Copy; body: Copy; stats?: { value: string; label: Copy }[] };
 };
 
 const ALL_PROJECTS: Project[] = [
@@ -184,39 +270,117 @@ const ALL_PROJECTS: Project[] = [
       en: "Research Paper on Pathfinding for 2.5D Navigation Meshes on HeightMaps.",
       es: "paper de investigación sobre búsqueda de rutas para mallas de navegación 2.5D en mapas de altura.",
     },
-    tldr: {
-      problem: {
-        en: "Navigation meshes let game agents path across a few big regions instead of thousands of grid cells, but ours were built from a flat 2D grid. Could they handle hills without going full 3D?",
-        es: "Las mallas de navegación permiten que los agentes de un juego busquen rutas entre unas cuantas regiones grandes en lugar de miles de celdas, pero las nuestras se construían a partir de una cuadrícula 2D plana. ¿Podían manejar colinas sin pasar a 3D completo?",
+    story: {
+      question: {
+        en: "Could flat-grid navmeshes handle hills without going full 3D?",
+        es: "¿Podían las navmeshes de una cuadrícula plana manejar colinas sin pasar a 3D completo?",
+      },
+      context: {
+        en: "Navigation meshes let game agents path across a few big regions instead of thousands of grid cells, but ours were built from a flat 2D grid.",
+        es: "Las mallas de navegación permiten que los agentes de un juego busquen rutas entre unas cuantas regiones grandes en lugar de miles de celdas, pero las nuestras se construían a partir de una cuadrícula 2D plana.",
       },
       built: {
         en: "Three mesh builders, two A* graphs, a funnel that pulls paths tight, and a Perlin height map that only changes what a move costs. I built the triangulation and the funnel.",
         es: "Tres constructores de mallas, dos grafos para A*, un embudo que tensa las rutas y un mapa de alturas con ruido Perlin que solo cambia el costo de moverse. Yo construí la triangulación y el embudo.",
       },
-      result: {
+      answer: {
         en: "Height works on all three meshes without touching the meshes or graphs. We presented it in December 2026, we're waiting on our scores, and we're writing it up as a research paper.",
         es: "La altura funciona en las tres mallas sin tocar las mallas ni los grafos. Lo presentamos en diciembre de 2026, estamos esperando la calificación y lo estamos escribiendo como artículo de investigación.",
       },
+      answerLabel: { en: "The answer: yes", es: "La respuesta: sí" },
     },
     role: { en: "triangulation + funnel smoothing", es: "triangulación + suavizado por embudo" },
-    timeline: { en: "Nov – Dec 2026", es: "nov – dic 2026" },
-    team: { en: "3 people", es: "3 personas" },
-    status: { en: "presented, paper in progress", es: "presentado, artículo en progreso" },
+    timeline: {
+      label: { en: "Nov – Dec 2026", es: "nov – dic 2026" },
+      // TODO: add the real length to show it instead of "Nov – Dec 2026",
+      // e.g. length: { en: "8 weeks", es: "8 semanas" },
+      milestones: [
+        // TODO: exact day (only the month is known from the text above).
+        { label: { en: "Kickoff", es: "Inicio" }, date: { en: "Nov 2026", es: "nov 2026" }, state: "done" },
+        // TODO: real date
+        { label: { en: "Mesh builders", es: "Constructores de mallas" }, state: "done" },
+        // TODO: real date
+        { label: { en: "Funnel + height map", es: "Embudo + mapa de alturas" }, state: "done" },
+        // TODO: exact day
+        { label: { en: "Presented", es: "Presentado" }, date: { en: "Dec 2026", es: "dic 2026" }, state: "now" },
+        // TODO: target date for the paper
+        { label: { en: "Paper", es: "Artículo" }, date: { en: "in progress", es: "en progreso" }, state: "todo" },
+      ],
+    },
+    status: { text: { en: "presented, paper in progress", es: "presentado, artículo en progreso" }, live: true },
+    team: {
+      label: { en: "3 people", es: "3 personas" },
+      size: 3,
+      myPart: { en: "Triangulation + funnel smoothing", es: "Triangulación + suavizado por embudo" },
+      members: [
+        {
+          name: "Arvind Nambakam",
+          url: "https://www.linkedin.com/in/anambakam/",
+          initial: "A",
+          role: {
+            en: "rectangle builder · led the slides and video",
+            es: "constructor de rectángulos · lideró las diapositivas y el video",
+          },
+        },
+        {
+          name: "Donghwan Kim",
+          url: "https://www.linkedin.com/in/donghwan-kim-a11447199/",
+          initial: "D",
+          role: { en: "wavefront builder · Perlin height map", es: "constructor wavefront · mapa de alturas con Perlin" },
+        },
+        {
+          name: "Marco",
+          initial: "M",
+          isMe: true,
+          role: {
+            en: "I built the **triangulation** builder (tracing the outline, bridging holes, ear clipping and Delaunay flips), the **funnel** that straightens every path, the mesh drawing in the simulator, and the funnel benchmark. I also presented the triangulation, A* and funnel sections, and ran the live demo.",
+            es: "Construí el constructor de **triangulación** (trazar el contorno, unir los huecos, ear clipping y flips de Delaunay), el **embudo** que endereza cada ruta, el dibujo de las mallas en el simulador y el benchmark del embudo. También presenté las secciones de triangulación, A* y embudo, e hice la demo en vivo.",
+          },
+        },
+      ],
+    },
+    stack: [
+      { name: "Game AI", kind: "field" },
+      { name: "NavMesh", kind: "field" },
+      { name: "A* Pathfinding", kind: "algorithm" },
+      { name: "Delaunay Triangulation", kind: "algorithm" },
+      { name: "Perlin Noise", kind: "technique" },
+      { name: "C++", kind: "language" },
+    ],
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Paths Over Hills, Not Just Floors", es: "Rutas sobre Colinas, No Solo sobre el Piso" },
-        blocks: [
+        id: "needs",
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "Paths Over Hills, Not Just Floors", es: "Rutas sobre Colinas, No Solo sobre el Piso" },
+        body: {
+          en: "This was the final research project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. It grew out of the A* pathfinding project from the same course.\nOn a grid, A* has to search cell by cell. A **navigation mesh** (navmesh) cuts the walkable floor into a few big convex regions instead, so an agent can walk straight across any of them and A* only searches the doorways between them. It's how games like StarCraft II move their units.\nThe catch: our maps are 2D grids, so our navmeshes treated the world as perfectly flat. We wanted to know if a navmesh could path over hills without rebuilding everything in 3D.",
+          es: "Este fue el proyecto final de investigación del curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. Nació del proyecto de búsqueda de rutas con A* del mismo curso.\nEn una cuadrícula, A* tiene que buscar celda por celda. Una **malla de navegación** (navmesh) divide el piso caminable en unas cuantas regiones convexas grandes, así que un agente puede cruzar cualquiera en línea recta y A* solo busca entre las puertas que las conectan. Así es como juegos como StarCraft II mueven a sus unidades.\nEl detalle: nuestros mapas son cuadrículas 2D, así que nuestras navmeshes trataban el mundo como si fuera completamente plano. Queríamos saber si una navmesh podía encontrar rutas sobre colinas sin reconstruir todo en 3D.",
+        },
+        aside: [
           {
-            type: "text",
-            text: {
-              en: "This was the final research project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. It grew out of the A* pathfinding project from the same course.\nOn a grid, A* has to search cell by cell. A **navigation mesh** (navmesh) cuts the walkable floor into a few big convex regions instead, so an agent can walk straight across any of them and A* only searches the doorways between them. It's how games like StarCraft II move their units.\nThe catch: our maps are 2D grids, so our navmeshes treated the world as perfectly flat. We wanted to know if a navmesh could path over hills without rebuilding everything in 3D.",
-              es: "Este fue el proyecto final de investigación del curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. Nació del proyecto de búsqueda de rutas con A* del mismo curso.\nEn una cuadrícula, A* tiene que buscar celda por celda. Una **malla de navegación** (navmesh) divide el piso caminable en unas cuantas regiones convexas grandes, así que un agente puede cruzar cualquiera en línea recta y A* solo busca entre las puertas que las conectan. Así es como juegos como StarCraft II mueven a sus unidades.\nEl detalle: nuestros mapas son cuadrículas 2D, así que nuestras navmeshes trataban el mundo como si fuera completamente plano. Queríamos saber si una navmesh podía encontrar rutas sobre colinas sin reconstruir todo en 3D.",
-            },
+            type: "compare",
+            title: { en: "Grid vs navmesh", es: "Cuadrícula vs. navmesh" },
+            items: [
+              {
+                name: { en: "Grid", es: "Cuadrícula" },
+                text: { en: "A* searches cell by cell", es: "A* busca celda por celda" },
+              },
+              {
+                name: { en: "Navmesh", es: "Navmesh" },
+                text: {
+                  en: "a few big convex regions; A* only searches the doorways",
+                  es: "unas cuantas regiones convexas grandes; A* solo busca entre las puertas",
+                },
+              },
+              {
+                name: { en: "Our maps", es: "Nuestros mapas" },
+                text: { en: "2D grids, so the world was flat", es: "cuadrículas 2D, así que el mundo era plano" },
+              },
+            ],
           },
           {
-            type: "beforeAfter",
-            goal: {
+            type: "goals",
+            items: {
               en: [
                 "Build navmeshes three different ways and compare them",
                 "Smooth the paths so agents walk like people, not robots",
@@ -234,19 +398,18 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Idea", es: "Idea" },
-        headline: { en: "Height Only Changes the Cost of a Move", es: "La Altura Solo Cambia el Costo de Moverse" },
-        blocks: [
+        id: "idea",
+        kicker: { en: "Idea", es: "Idea" },
+        title: { en: "Height Only Changes the Cost of a Move", es: "La Altura Solo Cambia el Costo de Moverse" },
+        // The line that starts with "> " is the quote card.
+        body: {
+          en: "Our whole idea fits in one line:\n> A navmesh can path over hills when height enters only through the cost of a move.\nWe give every point of the map a height with Perlin noise, the same smooth randomness games use for terrain. The meshes, the graphs and the funnel never look at it. Only the cost of a move does: we walk along the line in quarter-cell steps and add up the real distance, climbs and drops included.\nThat's why we call it 2.5D: one height per point, no voxels.",
+          es: "Toda nuestra idea cabe en una línea:\n> Una navmesh puede encontrar rutas sobre colinas si la altura solo entra a través del costo de moverse.\nLe damos una altura a cada punto del mapa con ruido Perlin, el mismo azar suave que usan los juegos para generar terreno. Las mallas, los grafos y el embudo nunca la ven. Solo el costo de moverse: recorremos la línea en pasos de un cuarto de celda y sumamos la distancia real, subidas y bajadas incluidas.\nPor eso le decimos 2.5D: una altura por punto, sin vóxeles.",
+        },
+        aside: [
+          { type: "diagram", name: "hill-cost" },
           {
-            type: "text",
-            text: {
-              en: "Our whole idea fits in one line: **a navmesh can path over hills when height enters only through the cost of a move.**\nWe give every point of the map a height with Perlin noise, the same smooth randomness games use for terrain. The meshes, the graphs and the funnel never look at it. Only the cost of a move does: we walk along the line in quarter-cell steps and add up the real distance, climbs and drops included.\nThat's why we call it 2.5D: one height per point, no voxels.",
-              es: "Toda nuestra idea cabe en una línea: **una navmesh puede encontrar rutas sobre colinas si la altura solo entra a través del costo de moverse.**\nLe damos una altura a cada punto del mapa con ruido Perlin, el mismo azar suave que usan los juegos para generar terreno. Las mallas, los grafos y el embudo nunca la ven. Solo el costo de moverse: recorremos la línea en pasos de un cuarto de celda y sumamos la distancia real, subidas y bajadas incluidas.\nPor eso le decimos 2.5D: una altura por punto, sin vóxeles.",
-            },
-          },
-          {
-            type: "callout",
-            tone: "note",
+            type: "note",
             title: { en: "Why A* still finds the best path", es: "Por qué A* sigue encontrando la mejor ruta" },
             text: {
               en: "Walking over a hill is never shorter than the flat distance. So A*'s straight-line guess still never overestimates, and the first path it finds to the goal is still the cheapest one.",
@@ -256,279 +419,376 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Team", es: "Equipo" },
-        headline: { en: "3 MSCS Students", es: "3 Estudiantes de MSCS" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "We were a team of three: [**Arvind Nambakam**](https://www.linkedin.com/in/anambakam/), [**Donghwan Kim**](https://www.linkedin.com/in/donghwan-kim-a11447199/) and me. Early on we agreed on one shared mesh format, so each of us could build a mesh our own way and everything after it (both A* graphs, the funnel and the height costs) would work on all three.\nArvind built the rectangle builder and led the slides and video, Donghwan built the wavefront builder and the Perlin height map, and I built the triangulation and the funnel.",
-              es: "Fuimos un equipo de tres: [**Arvind Nambakam**](https://www.linkedin.com/in/anambakam/), [**Donghwan Kim**](https://www.linkedin.com/in/donghwan-kim-a11447199/) y yo. Desde el principio acordamos un formato de malla compartido, para que cada quien construyera su malla a su manera y todo lo que venía después (los dos grafos de A*, el embudo y los costos de altura) funcionara con las tres.\nArvind construyó el constructor de rectángulos y lideró las diapositivas y el video, Donghwan construyó el constructor wavefront y el mapa de alturas con Perlin, y yo construí la triangulación y el embudo.",
-            },
-          },
-          {
-            type: "callout",
-            tone: "note",
-            title: { en: "My role", es: "Mi rol" },
-            text: {
-              en: "I built the **triangulation** builder (tracing the outline, bridging holes, ear clipping and Delaunay flips), the **funnel** that straightens every path, the mesh drawing in the simulator, and the funnel benchmark. I also presented the triangulation, A* and funnel sections, and ran the live demo.",
-              es: "Construí el constructor de **triangulación** (trazar el contorno, unir los huecos, ear clipping y flips de Delaunay), el **embudo** que endereza cada ruta, el dibujo de las mallas en el simulador y el benchmark del embudo. También presenté las secciones de triangulación, A* y embudo, e hice la demo en vivo.",
-            },
-          },
-        ],
+        id: "team",
+        kicker: { en: "Team", es: "Equipo" },
+        title: { en: "3 MSCS Students", es: "3 Estudiantes de MSCS" },
+        // Who did what is in `team.members` above; the cards read it from there.
+        body: {
+          en: "Early on we agreed on one shared mesh format, so each of us could build a mesh our own way and everything after it (both A* graphs, the funnel and the height costs) would work on all three.",
+          es: "Desde el principio acordamos un formato de malla compartido, para que cada quien construyera su malla a su manera y todo lo que venía después (los dos grafos de A*, el embudo y los costos de altura) funcionara con las tres.",
+        },
+        aside: { type: "people" },
       },
       {
-        label: { en: "Demo", es: "Demo" },
-        headline: { en: "Try It in Your Browser", es: "Pruébalo en tu Navegador" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "This is a JavaScript port of my C++ triangulation and funnel, with Donghwan's height map. On the course test maps it builds the same number of triangles and portals as the engine.\nUse the buttons above the map to see each step, or press **Play the build** to run them in order. You can also move the start and goal, draw walls and turn on the hills. **Walk the path** sends one agent along the portal midpoints and another along the funnel path, at the same speed.",
-              es: "Este es un port a JavaScript de mi triangulación y mi embudo en C++, con el mapa de alturas de Donghwan. En los mapas de prueba del curso construye la misma cantidad de triángulos y portales que el motor.\nUsa los botones arriba del mapa para ver cada paso, o presiona **Play the build** para verlos en orden. También puedes mover el inicio y la meta, dibujar muros y activar las colinas. **Walk the path** manda a un agente por los puntos medios de los portales y a otro por la ruta del embudo, a la misma velocidad.",
-            },
-          },
-          {
-            type: "demo",
-            src: "/demos/navmesh/index.html?embed=1&map=pillars",
-            title: { en: "2.5D navigation mesh demo", es: "Demo de malla de navegación 2.5D" },
-            channel: "navmesh",
-          },
-        ],
+        id: "demo",
+        kicker: { en: "Demo", es: "Demo" },
+        title: { en: "Try It in Your Browser", es: "Pruébalo en tu Navegador" },
+        body: {
+          en: "This is a JavaScript port of my C++ triangulation and funnel, with Donghwan's height map. On the course test maps it builds the same number of triangles and portals as the engine.\nUse the buttons above the map to see each step, or press **Play the build** to run them in order. You can also move the start and goal, draw walls and turn on the hills. **Walk the path** sends one agent along the portal midpoints and another along the funnel path, at the same speed.",
+          es: "Este es un port a JavaScript de mi triangulación y mi embudo en C++, con el mapa de alturas de Donghwan. En los mapas de prueba del curso construye la misma cantidad de triángulos y portales que el motor.\nUsa los botones arriba del mapa para ver cada paso, o presiona **Ver la construcción** para verlos en orden. También puedes mover el inicio y la meta, dibujar muros y activar las colinas. **Recorrer la ruta** manda a un agente por los puntos medios de los portales y a otro por la ruta del embudo, a la misma velocidad.",
+        },
+        // Labels, step texts and map names: src/lib/data/navmesh-demo.ts
+        aside: {
+          type: "demo",
+          name: "navmesh",
+          src: "/demos/navmesh/index.html?embed=map&map=pillars",
+          title: { en: "2.5D navigation mesh demo", es: "Demo de malla de navegación 2.5D" },
+        },
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Building It Step by Step", es: "Construyéndolo Paso a Paso" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "**1. Triangulation**\n - Trace the edge of the floor into closed loops. A wall in the middle of a room becomes a hole, joined to the outside with a zero-width cut.\n - Cut each loop into triangles with **ear clipping**: keep snipping off three corners whose triangle sits fully on the floor.\n - Ear clipping leaves long, thin slivers, so finish with **Delaunay flips**: swap the diagonal of two triangles whenever that makes them fatter. Walls never flip, so the result is a constrained Delaunay triangulation that follows every wall exactly.",
-              es: "**1. Triangulación**\n - Trazar el borde del piso en contornos cerrados. Un muro en medio de un cuarto se vuelve un hueco, que se une al exterior con un corte de ancho cero.\n - Cortar cada contorno en triángulos con **ear clipping**: ir recortando tres esquinas cuyo triángulo queda completo sobre el piso.\n - El ear clipping deja triángulos largos y delgados, así que se termina con **flips de Delaunay**: cambiar la diagonal de dos triángulos cuando eso los hace más anchos. Los muros nunca se voltean, así que el resultado es una triangulación de Delaunay restringida que sigue cada muro exactamente.",
+        id: "process",
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "Building It Step by Step", es: "Construyéndolo Paso a Paso" },
+        aside: {
+          type: "steps",
+          items: [
+            {
+              tab: { en: "Triangulation", es: "Triangulación" },
+              title: { en: "1. Triangulation", es: "1. Triangulación" },
+              bullets: {
+                en: [
+                  "Trace the edge of the floor into closed loops. A wall in the middle of a room becomes a hole, joined to the outside with a zero-width cut.",
+                  "Cut each loop into triangles with **ear clipping**: keep snipping off three corners whose triangle sits fully on the floor.",
+                  "Ear clipping leaves long, thin slivers, so finish with **Delaunay flips**: swap the diagonal of two triangles whenever that makes them fatter. Walls never flip, so the result is a constrained Delaunay triangulation that follows every wall exactly.",
+                ],
+                es: [
+                  "Trazar el borde del piso en contornos cerrados. Un muro en medio de un cuarto se vuelve un hueco, que se une al exterior con un corte de ancho cero.",
+                  "Cortar cada contorno en triángulos con **ear clipping**: ir recortando tres esquinas cuyo triángulo queda completo sobre el piso.",
+                  "El ear clipping deja triángulos largos y delgados, así que se termina con **flips de Delaunay**: cambiar la diagonal de dos triángulos cuando eso los hace más anchos. Los muros nunca se voltean, así que el resultado es una triangulación de Delaunay restringida que sigue cada muro exactamente.",
+                ],
+              },
+              figures: [
+                {
+                  name: { en: "Outline", es: "Contorno" },
+                  caption: {
+                    en: "Every wall side becomes an edge with the floor on its right, and the edges chain into one loop of 16 corners.",
+                    es: "Cada lado de un muro se vuelve una arista con el piso a su derecha, y las aristas se encadenan en un contorno de 16 esquinas.",
+                  },
+                  panels: [
+                    {
+                      src: "/work/navmesh-fig-outlines.webp",
+                      size: [1800, 880],
+                      crop: [66, 160, 794, 484],
+                      label: { en: "one directed edge per wall side", es: "una arista dirigida por lado de muro" },
+                    },
+                    {
+                      src: "/work/navmesh-fig-outlines.webp",
+                      size: [1800, 880],
+                      crop: [964, 160, 794, 484],
+                      label: { en: "chained into one loop, 16 corners", es: "encadenadas en un contorno, 16 esquinas" },
+                    },
+                  ],
+                },
+                {
+                  name: { en: "Bridges", es: "Puentes" },
+                  caption: {
+                    en: "Without one, the triangles cover the wall in the middle. The bridge joins that hole to the outer loop.",
+                    es: "Sin uno, los triángulos cubren el muro de en medio. El puente une ese hueco con el contorno exterior.",
+                  },
+                  panels: [
+                    {
+                      src: "/work/navmesh-fig-bridges.webp",
+                      size: [1800, 880],
+                      crop: [240, 164, 536, 540],
+                      label: { en: "outer loop only: 2 triangles", es: "solo el contorno exterior: 2 triángulos" },
+                    },
+                    {
+                      src: "/work/navmesh-fig-bridges.webp",
+                      size: [1800, 880],
+                      crop: [1134, 164, 536, 540],
+                      label: { en: "hole bridged in: 8 triangles", es: "hueco unido con un puente: 8 triángulos" },
+                    },
+                  ],
+                },
+                {
+                  name: { en: "Ear clipping", es: "Ear clipping" },
+                  caption: {
+                    en: "The first cut, and the 14 triangles at the end. The pink ones have an angle under 15°.",
+                    es: "El primer corte, y los 14 triángulos al final. Los rosas tienen un ángulo menor a 15°.",
+                  },
+                  panels: [
+                    {
+                      src: "/work/navmesh-fig-earclip.webp",
+                      size: [1800, 880],
+                      crop: [66, 160, 800, 490],
+                      label: { en: "first ear cut at corner (12,0)", es: "primer corte en la esquina (12,0)" },
+                    },
+                    {
+                      src: "/work/navmesh-fig-earclip.webp",
+                      size: [1800, 880],
+                      crop: [970, 160, 790, 490],
+                      label: { en: "16 corners → 14 triangles", es: "16 esquinas → 14 triángulos" },
+                    },
+                  ],
+                },
+                {
+                  name: { en: "Delaunay flips", es: "Flips de Delaunay" },
+                  caption: {
+                    en: "A corner inside the circle means the shared edge gets swapped. It took six flips here.",
+                    es: "Si una esquina queda dentro del círculo, la arista compartida se cambia. Aquí hicieron falta seis flips.",
+                  },
+                  panels: [
+                    {
+                      src: "/work/navmesh-fig-flip.webp",
+                      size: [1800, 880],
+                      crop: [74, 160, 790, 490],
+                      label: { en: "(8,4) is inside the circle: flip", es: "(8,4) está dentro del círculo: flip" },
+                    },
+                    {
+                      src: "/work/navmesh-fig-flip.webp",
+                      size: [1800, 880],
+                      crop: [970, 160, 790, 490],
+                      label: { en: "after 6 flips: no edge wants to flip", es: "después de 6 flips: ninguna arista cambia" },
+                    },
+                  ],
+                },
+              ],
             },
-          },
-          {
-            type: "slides",
-            title: { en: "Triangulation steps", es: "Pasos de la triangulación" },
-            aspect: "1800 / 880",
-            items: [
-              {
-                src: "/work/navmesh-fig-outlines.webp",
-                caption: {
-                  en: "Outline: every wall side becomes an edge with the floor on its right, and the edges chain into one loop of 16 corners.",
-                  es: "Contorno: cada lado de un muro se vuelve una arista con el piso a su derecha, y las aristas se encadenan en un contorno de 16 esquinas.",
-                },
+            {
+              tab: { en: "A* graphs", es: "Grafos de A*" },
+              title: { en: "2. A* on the Mesh", es: "2. A* sobre la Malla" },
+              bullets: {
+                en: [
+                  "All three builders fill the same format: regions, plus the portals (shared edges) between them.",
+                  "We searched it two ways: a static graph where every portal is a node, and a dynamic graph where every region is one.",
+                ],
+                es: [
+                  "Los tres constructores llenan el mismo formato: regiones, más los portales (aristas compartidas) entre ellas.",
+                  "Lo buscamos de dos formas: un grafo estático donde cada portal es un nodo, y un grafo dinámico donde cada región es uno.",
+                ],
               },
-              {
-                src: "/work/navmesh-fig-bridges.webp",
-                caption: {
-                  en: "Bridges: without one, the triangles cover the wall in the middle. The bridge joins that hole to the outer loop.",
-                  es: "Puentes: sin uno, los triángulos cubren el muro de en medio. El puente une ese hueco con el contorno exterior.",
+              figures: [
+                {
+                  panels: [
+                    {
+                      src: "/work/navmesh-slide-04.webp",
+                      size: [1600, 820],
+                      crop: [56, 136, 976, 630],
+                      label: { en: "static graph", es: "grafo estático" },
+                      caption: {
+                        en: "Every portal is a node, placed at its midpoint and built once per mesh.",
+                        es: "Cada portal es un nodo, colocado en su punto medio y construido una vez por malla.",
+                      },
+                    },
+                    {
+                      src: "/work/navmesh-slide-05.webp",
+                      size: [1600, 820],
+                      crop: [56, 136, 976, 630],
+                      label: { en: "dynamic graph", es: "grafo dinámico" },
+                      caption: {
+                        en: "Every region is a node, placed at the portal the search used to enter it.",
+                        es: "Cada región es un nodo, colocado en el portal por el que entró la búsqueda.",
+                      },
+                    },
+                  ],
                 },
-              },
-              {
-                src: "/work/navmesh-fig-earclip.webp",
-                caption: {
-                  en: "Ear clipping: the first cut, and the 14 triangles at the end. The pink ones have an angle under 15°.",
-                  es: "Ear clipping: el primer corte, y los 14 triángulos al final. Los rosas tienen un ángulo menor a 15°.",
-                },
-              },
-              {
-                src: "/work/navmesh-fig-flip.webp",
-                caption: {
-                  en: "Delaunay flips: a corner inside the circle means the shared edge gets swapped. It took six flips here.",
-                  es: "Flips de Delaunay: si una esquina queda dentro del círculo, la arista compartida se cambia. Aquí hicieron falta seis flips.",
-                },
-              },
-            ],
-          },
-          {
-            type: "text",
-            text: {
-              en: "**2. A* on the Mesh**\n - All three builders fill the same format: regions, plus the portals (shared edges) between them.\n - We searched it two ways: a static graph where every portal is a node, and a dynamic graph where every region is one.",
-              es: "**2. A* sobre la Malla**\n - Los tres constructores llenan el mismo formato: regiones, más los portales (aristas compartidas) entre ellas.\n - Lo buscamos de dos formas: un grafo estático donde cada portal es un nodo, y un grafo dinámico donde cada región es uno.",
+              ],
             },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**3. Funnel Smoothing**\n - A* paths go through the middle of every portal, which looks robotic. I implemented Mikko Mononen's simple stupid funnel algorithm, the same string pulling Recast/Detour uses, so the path only bends at real wall corners.\n - It only looks at the corridor A* already chose, so it costs a couple of microseconds instead of a second search.",
-              es: "**3. Suavizado por Embudo**\n - Las rutas de A* pasan por el centro de cada portal, lo que se ve robótico. Implementé el simple stupid funnel algorithm de Mikko Mononen, el mismo \"string pulling\" que usa Recast/Detour, para que la ruta solo dé vuelta en esquinas reales de los muros.\n - Solo revisa el corredor que A* ya eligió, así que cuesta un par de microsegundos en lugar de una segunda búsqueda.",
-            },
-          },
-          {
-            type: "figure",
-            src: "/work/navmesh-fig-funnel.webp",
-            caption: {
-              en: "The funnel starts at S and narrows at every portal. When the goal falls outside it, the path bends at corner C.",
-              es: "El embudo empieza en S y se va cerrando en cada portal. Cuando la meta queda fuera de él, la ruta da vuelta en la esquina C.",
-            },
-          },
-          {
-            type: "text",
-            text: {
-              en: "**4. Height Map & Benchmarks**\n - Donghwan's Perlin height map plugged into the move cost, and I checked that the funnel still worked on top of it.\n - Every number in our reports comes from a saved benchmark run and an analysis script, so the results in the paper can be reproduced.",
-              es: "**4. Mapa de Alturas y Benchmarks**\n - El mapa de alturas con Perlin de Donghwan se conectó al costo de moverse, y yo verifiqué que el embudo siguiera funcionando encima.\n - Cada número en nuestros reportes sale de una corrida de benchmark guardada y un script de análisis, para que los resultados del artículo se puedan reproducir.",
-            },
-          },
-          {
-            type: "challenges",
-            items: [
-              {
-                problem: {
-                  en: "The four corners of any grid square sit on the same circle, so a plain Delaunay test would flip those two triangles back and forth forever.",
-                  es: "Las cuatro esquinas de cualquier cuadro de la cuadrícula están sobre el mismo círculo, así que una prueba de Delaunay simple voltearía esos dos triángulos de ida y vuelta para siempre.",
-                },
-                fix: {
-                  en: "Only flip when a corner is clearly inside the circle, past a tiny tolerance.",
-                  es: "Solo voltear cuando una esquina está claramente dentro del círculo, más allá de una tolerancia pequeña.",
-                },
+            {
+              tab: { en: "Funnel", es: "Embudo" },
+              title: { en: "3. Funnel Smoothing", es: "3. Suavizado por Embudo" },
+              bullets: {
+                en: [
+                  "A* paths go through the middle of every portal, which looks robotic. I implemented Mikko Mononen's simple stupid funnel algorithm, the same string pulling Recast/Detour uses, so the path only bends at real wall corners.",
+                  "It only looks at the corridor A* already chose, so it costs a couple of microseconds instead of a second search.",
+                ],
+                es: [
+                  "Las rutas de A* pasan por el centro de cada portal, lo que se ve robótico. Implementé el simple stupid funnel algorithm de Mikko Mononen, el mismo \"string pulling\" que usa Recast/Detour, para que la ruta solo dé vuelta en esquinas reales de los muros.",
+                  "Solo revisa el corredor que A* ya eligió, así que cuesta un par de microsegundos en lugar de una segunda búsqueda.",
+                ],
               },
-              {
-                problem: {
-                  en: "With height costs on, A* sometimes touched a portal and turned back into the same region. The funnel counted that as a crossing, so some benchmark paths came out unmeasured.",
-                  es: "Con los costos de altura activados, A* a veces tocaba un portal y regresaba a la misma región. El embudo lo contaba como un cruce, así que algunas rutas del benchmark quedaban sin medir.",
+              figures: [
+                {
+                  caption: {
+                    en: "The funnel starts at S and narrows at every portal. When the goal falls outside it, the path bends at corner C.",
+                    es: "El embudo empieza en S y se va cerrando en cada portal. Cuando la meta queda fuera de él, la ruta da vuelta en la esquina C.",
+                  },
+                  panels: [
+                    {
+                      src: "/work/navmesh-fig-funnel.webp",
+                      size: [1800, 680],
+                      crop: [84, 110, 390, 402],
+                      label: { en: "A* path through portal midpoints", es: "ruta de A* por los puntos medios" },
+                    },
+                    {
+                      src: "/work/navmesh-fig-funnel.webp",
+                      size: [1800, 680],
+                      crop: [690, 110, 390, 402],
+                      label: { en: "gate 2 narrows the funnel", es: "el portal 2 cierra el embudo" },
+                    },
+                    {
+                      src: "/work/navmesh-fig-funnel.webp",
+                      size: [1800, 680],
+                      crop: [1298, 110, 390, 402],
+                      label: { en: "G is past the right edge: bend at C", es: "G queda fuera del borde derecho: vuelta en C" },
+                    },
+                  ],
                 },
-                fix: {
-                  en: "Taught the funnel to tell crossed portals from touched ones, then checked it with a stand-alone test that proves every funnel path is the shortest one through its corridor, even with randomly jittered points. Zero failures.",
-                  es: "Le enseñé al embudo a distinguir los portales cruzados de los solo tocados, y lo verifiqué con una prueba aparte que comprueba que cada ruta del embudo es la más corta dentro de su corredor, incluso con puntos movidos al azar. Cero fallas.",
-                },
-              },
-              {
-                problem: {
-                  en: "In the simulator, agents on funneled paths looked like they were cutting through walls.",
-                  es: "En el simulador, los agentes con rutas suavizadas parecían atravesar los muros.",
-                },
-                fix: {
-                  en: "The paths were fine. The agent counted a waypoint as reached from about two cells away on big maps, so it turned early. Tightening the arrival check fixed it.",
-                  es: "Las rutas estaban bien. El agente daba por alcanzado un punto desde unas dos celdas de distancia en los mapas grandes, así que giraba antes de tiempo. Ajustar la revisión de llegada lo arregló.",
-                },
-              },
-            ],
-          },
-          {
-            type: "steps",
-            items: {
-              en: ["Mesh builders", "Shared mesh format", "A* graphs", "Funnel", "Height map", "Benchmarks", "Presentation", "Paper"],
-              es: ["Constructores de mallas", "Formato compartido", "Grafos de A*", "Embudo", "Mapa de alturas", "Benchmarks", "Presentación", "Artículo"],
+              ],
             },
+            {
+              tab: { en: "Height & benchmarks", es: "Altura y benchmarks" },
+              title: { en: "4. Height Map & Benchmarks", es: "4. Mapa de Alturas y Benchmarks" },
+              bullets: {
+                en: [
+                  "Donghwan's Perlin height map plugged into the move cost, and I checked that the funnel still worked on top of it.",
+                  "Every number in our reports comes from a saved benchmark run and an analysis script, so the results in the paper can be reproduced.",
+                ],
+                es: [
+                  "El mapa de alturas con Perlin de Donghwan se conectó al costo de moverse, y yo verifiqué que el embudo siguiera funcionando encima.",
+                  "Cada número en nuestros reportes sale de una corrida de benchmark guardada y un script de análisis, para que los resultados del artículo se puedan reproducir.",
+                ],
+              },
+              fixes: [
+                {
+                  problem: {
+                    en: "The four corners of any grid square sit on the same circle, so a plain Delaunay test would flip those two triangles back and forth forever.",
+                    es: "Las cuatro esquinas de cualquier cuadro de la cuadrícula están sobre el mismo círculo, así que una prueba de Delaunay simple voltearía esos dos triángulos de ida y vuelta para siempre.",
+                  },
+                  fix: {
+                    en: "Only flip when a corner is clearly inside the circle, past a tiny tolerance.",
+                    es: "Solo voltear cuando una esquina está claramente dentro del círculo, más allá de una tolerancia pequeña.",
+                  },
+                },
+                {
+                  problem: {
+                    en: "With height costs on, A* sometimes touched a portal and turned back into the same region. The funnel counted that as a crossing, so some benchmark paths came out unmeasured.",
+                    es: "Con los costos de altura activados, A* a veces tocaba un portal y regresaba a la misma región. El embudo lo contaba como un cruce, así que algunas rutas del benchmark quedaban sin medir.",
+                  },
+                  fix: {
+                    en: "Taught the funnel to tell crossed portals from touched ones, then checked it with a stand-alone test that proves every funnel path is the shortest one through its corridor, even with randomly jittered points. Zero failures.",
+                    es: "Le enseñé al embudo a distinguir los portales cruzados de los solo tocados, y lo verifiqué con una prueba aparte que comprueba que cada ruta del embudo es la más corta dentro de su corredor, incluso con puntos movidos al azar. Cero fallas.",
+                  },
+                },
+                {
+                  problem: {
+                    en: "In the simulator, agents on funneled paths looked like they were cutting through walls.",
+                    es: "En el simulador, los agentes con rutas suavizadas parecían atravesar los muros.",
+                  },
+                  fix: {
+                    en: "The paths were fine. The agent counted a waypoint as reached from about two cells away on big maps, so it turned early. Tightening the arrival check fixed it.",
+                    es: "Las rutas estaban bien. El agente daba por alcanzado un punto desde unas dos celdas de distancia en los mapas grandes, así que giraba antes de tiempo. Ajustar la revisión de llegada lo arregló.",
+                  },
+                },
+              ],
+            },
+          ],
+          shipped: {
+            en: ["Mesh builders", "Shared mesh format", "A* graphs", "Funnel", "Height map", "Benchmarks", "Presentation", "Paper"],
+            es: ["Constructores de mallas", "Formato compartido", "Grafos de A*", "Embudo", "Mapa de alturas", "Benchmarks", "Presentación", "Artículo"],
           },
-        ],
+        },
       },
       {
-        label: { en: "Presentation", es: "Presentación" },
-        headline: { en: "Slides from Our Presentation", es: "Diapositivas de Nuestra Presentación" },
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "These are ten of the slides we presented in class, from building the mesh to pathing over hills. Arvind, Donghwan and I made the deck together, and the paper covers the same steps in more detail.",
-              es: "Estas son diez de las diapositivas que presentamos en clase, desde construir la malla hasta encontrar rutas sobre colinas. Arvind, Donghwan y yo hicimos la presentación juntos, y el artículo cubre los mismos pasos con más detalle.",
+        id: "presentation",
+        kicker: { en: "Presentation", es: "Presentación" },
+        title: { en: "Slides from Our Presentation", es: "Diapositivas de Nuestra Presentación" },
+        body: {
+          en: "These are ten of the slides we presented in class, from building the mesh to pathing over hills. Arvind, Donghwan and I made the deck together, and the paper covers the same steps in more detail.",
+          es: "Estas son diez de las diapositivas que presentamos en clase, desde construir la malla hasta encontrar rutas sobre colinas. Arvind, Donghwan y yo hicimos la presentación juntos, y el artículo cubre los mismos pasos con más detalle.",
+        },
+        aside: {
+          type: "slides",
+          title: { en: "Presentation slides", es: "Diapositivas de la presentación" },
+          aspect: "1600 / 820",
+          items: [
+            {
+              src: "/work/navmesh-slide-01.webp",
+              caption: {
+                en: "Rectangles: grow a box from each free cell, row by row, until a wall or another box stops it.",
+                es: "Rectángulos: hacer crecer una caja desde cada celda libre, fila por fila, hasta que un muro u otra caja la detiene.",
+              },
             },
-          },
-          {
-            type: "slides",
-            title: { en: "Presentation slides", es: "Diapositivas de la presentación" },
-            aspect: "1600 / 820",
-            items: [
-              {
-                src: "/work/navmesh-slide-01.webp",
-                caption: {
-                  en: "Rectangles: grow a box from each free cell, row by row, until a wall or another box stops it.",
-                  es: "Rectángulos: hacer crecer una caja desde cada celda libre, fila por fila, hasta que un muro u otra caja la detiene.",
-                },
+            {
+              src: "/work/navmesh-slide-02.webp",
+              caption: {
+                en: "Wavefront: seeds beside the walls grow outward into regions until none of them fit.",
+                es: "Wavefront: semillas junto a los muros crecen hacia afuera y forman regiones hasta que ya no cabe ninguna.",
               },
-              {
-                src: "/work/navmesh-slide-02.webp",
-                caption: {
-                  en: "Wavefront: seeds beside the walls grow outward into regions until none of them fit.",
-                  es: "Wavefront: semillas junto a los muros crecen hacia afuera y forman regiones hasta que ya no cabe ninguna.",
-                },
-              },
-              {
-                src: "/work/navmesh-slide-03.webp",
-                caption: {
-                  en: "Triangulation: the edges follow the walls, and every shared edge becomes a portal.",
-                  es: "Triangulación: las aristas siguen los muros, y cada arista compartida se vuelve un portal.",
-                },
-              },
-              {
-                src: "/work/navmesh-slide-04.webp",
-                caption: {
-                  en: "Static graph: every portal is a node, placed at its midpoint and built once per mesh.",
-                  es: "Grafo estático: cada portal es un nodo, colocado en su punto medio y construido una vez por malla.",
-                },
-              },
-              {
-                src: "/work/navmesh-slide-05.webp",
-                caption: {
-                  en: "Dynamic graph: every region is a node, placed at the portal the search used to enter it.",
-                  es: "Grafo dinámico: cada región es un nodo, colocado en el portal por el que entró la búsqueda.",
-                },
-              },
-              {
-                src: "/work/navmesh-slide-06.webp",
-                caption: {
-                  en: "A* runs on either graph and returns the portals it crossed.",
-                  es: "A* corre sobre cualquiera de los dos grafos y devuelve los portales que cruzó.",
-                },
-              },
-              {
-                src: "/work/navmesh-slide-07.webp",
-                caption: {
-                  en: "The funnel takes those portals and pulls the path tight around the corners.",
-                  es: "El embudo toma esos portales y tensa la ruta alrededor de las esquinas.",
-                },
-              },
-              {
-                src: "/work/navmesh-slide-08.webp",
-                caption: {
-                  en: "Perlin noise gives every point of the map a height.",
-                  es: "El ruido Perlin le da una altura a cada punto del mapa.",
-                },
-              },
-              {
-                src: "/work/navmesh-slide-09.webp",
-                caption: {
-                  en: "The cost of a move is the distance walked over the hills, sampled every quarter cell.",
-                  es: "El costo de moverse es la distancia caminada sobre las colinas, medida cada cuarto de celda.",
-                },
-              },
-              {
-                src: "/work/navmesh-slide-10.webp",
-                caption: {
-                  en: "With height costs on, A* picks a route that is 2.5% longer on the map and 5.2% shorter to walk.",
-                  es: "Con los costos de altura activados, A* elige una ruta 2.5% más larga en el mapa y 5.2% más corta al caminarla.",
-                },
-              },
-            ],
-          },
-        ],
-      },
-      {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "Presented, Now a Paper", es: "Presentado, Ahora un Artículo" },
-        panel: true,
-        blocks: [
-          {
-            type: "text",
-            text: {
-              en: "We presented it in December 2026 with a live demo in the engine, and we're waiting on our scores. Next up, we're writing it up as a research paper.\nThe funnel made a real difference: on our big maps, triangulation paths came out 21% shorter than going through portal midpoints, and all three meshes ended up within about 5% of the grid's path length. Across 6,000 benchmark paths, it never made one longer.",
-              es: "Lo presentamos en diciembre de 2026 con una demo en vivo en el motor, y estamos esperando la calificación. Lo siguiente es escribirlo como artículo de investigación.\nEl embudo hizo una diferencia real: en nuestros mapas grandes, las rutas de la triangulación salieron 21% más cortas que pasando por el centro de los portales, y las tres mallas quedaron a menos de 5% de la longitud de ruta de la cuadrícula. En 6,000 rutas de benchmark, nunca alargó ninguna.",
             },
-          },
-          {
-            type: "stats",
-            items: [
-              { value: "3", label: { en: "Navmesh builders compared", es: "Constructores de navmesh comparados" } },
-              { value: "6,000", label: { en: "Benchmark paths, none made longer by the funnel", es: "Rutas de benchmark, ninguna alargada por el embudo" } },
-              { value: "21%", label: { en: "Shorter triangulation paths after the funnel", es: "Rutas de triangulación más cortas con el embudo" } },
-              { value: "1–3 µs", label: { en: "Funnel cost per path", es: "Costo del embudo por ruta" } },
-            ],
-          },
-        ],
+            {
+              src: "/work/navmesh-slide-03.webp",
+              caption: {
+                en: "Triangulation: the edges follow the walls, and every shared edge becomes a portal.",
+                es: "Triangulación: las aristas siguen los muros, y cada arista compartida se vuelve un portal.",
+              },
+            },
+            {
+              src: "/work/navmesh-slide-04.webp",
+              caption: {
+                en: "Static graph: every portal is a node, placed at its midpoint and built once per mesh.",
+                es: "Grafo estático: cada portal es un nodo, colocado en su punto medio y construido una vez por malla.",
+              },
+            },
+            {
+              src: "/work/navmesh-slide-05.webp",
+              caption: {
+                en: "Dynamic graph: every region is a node, placed at the portal the search used to enter it.",
+                es: "Grafo dinámico: cada región es un nodo, colocado en el portal por el que entró la búsqueda.",
+              },
+            },
+            {
+              src: "/work/navmesh-slide-06.webp",
+              caption: {
+                en: "A* runs on either graph and returns the portals it crossed.",
+                es: "A* corre sobre cualquiera de los dos grafos y devuelve los portales que cruzó.",
+              },
+            },
+            {
+              src: "/work/navmesh-slide-07.webp",
+              caption: {
+                en: "The funnel takes those portals and pulls the path tight around the corners.",
+                es: "El embudo toma esos portales y tensa la ruta alrededor de las esquinas.",
+              },
+            },
+            {
+              src: "/work/navmesh-slide-08.webp",
+              caption: {
+                en: "Perlin noise gives every point of the map a height.",
+                es: "El ruido Perlin le da una altura a cada punto del mapa.",
+              },
+            },
+            {
+              src: "/work/navmesh-slide-09.webp",
+              caption: {
+                en: "The cost of a move is the distance walked over the hills, sampled every quarter cell.",
+                es: "El costo de moverse es la distancia caminada sobre las colinas, medida cada cuarto de celda.",
+              },
+            },
+            {
+              src: "/work/navmesh-slide-10.webp",
+              caption: {
+                en: "With height costs on, A* picks a route that is 2.5% longer on the map and 5.2% shorter to walk.",
+                es: "Con los costos de altura activados, A* elige una ruta 2.5% más larga en el mapa y 5.2% más corta al caminarla.",
+              },
+            },
+          ],
+        },
       },
     ],
+    outcome: {
+      title: { en: "Presented, Now a Paper", es: "Presentado, Ahora un Artículo" },
+      body: {
+        en: "We presented it in December 2026 with a live demo in the engine, and we're waiting on our scores. Next up, we're writing it up as a research paper.\nThe funnel made a real difference: on our big maps, triangulation paths came out 21% shorter than going through portal midpoints, and all three meshes ended up within about 5% of the grid's path length. Across 6,000 benchmark paths, it never made one longer.",
+        es: "Lo presentamos en diciembre de 2026 con una demo en vivo en el motor, y estamos esperando la calificación. Lo siguiente es escribirlo como artículo de investigación.\nEl embudo hizo una diferencia real: en nuestros mapas grandes, las rutas de la triangulación salieron 21% más cortas que pasando por el centro de los portales, y las tres mallas quedaron a menos de 5% de la longitud de ruta de la cuadrícula. En 6,000 rutas de benchmark, nunca alargó ninguna.",
+      },
+      stats: [
+        { value: "3", label: { en: "Navmesh builders compared", es: "Constructores de navmesh comparados" } },
+        { value: "6,000", label: { en: "Benchmark paths, none made longer by the funnel", es: "Rutas de benchmark, ninguna alargada por el embudo" } },
+        { value: "21%", label: { en: "Shorter triangulation paths after the funnel", es: "Rutas de triangulación más cortas con el embudo" } },
+        { value: "1–3 µs", label: { en: "Funnel cost per path", es: "Costo del embudo por ruta" } },
+      ],
+    },
   }, // 2.5D MESH
 
   {
@@ -549,13 +809,13 @@ const ALL_PROJECTS: Project[] = [
       es: "Un portafolio web interactivo y hub personal hecho con Next.js",
     },
     role: { en: "designer, developer", es: "diseñador + desarrollador" },
-    timeline: { en: "2020 - now", es: "2020 - presente" },
-    team: { en: "solo", es: "solo" },
-    status: { en: "shipped, iterating", es: "lanzado, en iteración" },
+    timeline: { label: { en: "2020 - now", es: "2020 - presente" } },
+    team: { label: { en: "solo", es: "solo" } },
+    status: { text: { en: "shipped, iterating", es: "lanzado, en iteración" }, live: true },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Building a Personal Hub", es: "Construyendo un Hub Personal" },
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "Building a Personal Hub", es: "Construyendo un Hub Personal" },
         blocks: [
           {
             type: "text",
@@ -592,8 +852,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Idea", es: "Idea" },
-        headline: { en: "Early Concepts & Inspiration", es: "Primeros Conceptos e Inspiración" },
+        kicker: { en: "Idea", es: "Idea" },
+        title: { en: "Early Concepts & Inspiration", es: "Primeros Conceptos e Inspiración" },
         blocks: [
           {
             type: "text",
@@ -614,8 +874,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Execution & Timeline", es: "Ejecución y Cronología" },
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "Execution & Timeline", es: "Ejecución y Cronología" },
         blocks: [
           {
             type: "text",
@@ -695,8 +955,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "AI Assistant", es: "Asistente de IA" },
-        headline: { en: "Adding Pingu, the AI Assistant", es: "Agregando a Pingu, el Asistente de IA" },
+        kicker: { en: "AI Assistant", es: "Asistente de IA" },
+        title: { en: "Adding Pingu, the AI Assistant", es: "Agregando a Pingu, el Asistente de IA" },
         blocks: [
           {
             type: "text",
@@ -733,12 +993,11 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: {
+        kicker: { en: "outcome", es: "resultado" },
+        title: {
           en: "A multifunctional personal hub!",
           es: "¡Un hub personal multifuncional!",
         },
-        panel: true,
         blocks: [
           {
             type: "text",
@@ -790,13 +1049,13 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "data analysis, modeling, presenter", es: "análisis de datos, modelado, presentador" },
-    timeline: { en: "Fall 2026", es: "Otoño 2026" },
-    team: { en: "solo", es: "solo" },
-    status: { en: "completed + presented", es: "terminado + presentado" },
+    timeline: { label: { en: "Fall 2026", es: "Otoño 2026" } },
+    team: { label: { en: "solo", es: "solo" } },
+    status: { text: { en: "completed + presented", es: "terminado + presentado" } },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Is MMA as random as it feels?", es: "¿El MMA es tan aleatorio como parece?" },
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "Is MMA as random as it feels?", es: "¿El MMA es tan aleatorio como parece?" },
         blocks: [
           {
             type: "text",
@@ -825,8 +1084,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Idea", es: "Idea" },
-        headline: { en: "Fight Simulation for Prediction Outcome", es: "Simular la pelea para predecir el resultado" },
+        kicker: { en: "Idea", es: "Idea" },
+        title: { en: "Fight Simulation for Prediction Outcome", es: "Simular la pelea para predecir el resultado" },
         blocks: [
           {
             type: "text",
@@ -847,8 +1106,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Data, models & one real fight", es: "Datos, modelos y una pelea real" },
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "Data, models & one real fight", es: "Datos, modelos y una pelea real" },
         blocks: [
           {
             type: "text",
@@ -882,8 +1141,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Presentation", es: "Presentación" },
-        headline: { en: "Presenting it to the class", es: "Presentándolo a la clase" },
+        kicker: { en: "Presentation", es: "Presentación" },
+        title: { en: "Presenting it to the class", es: "Presentándolo a la clase" },
         blocks: [
           {
             type: "text",
@@ -903,12 +1162,11 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: {
+        kicker: { en: "outcome", es: "resultado" },
+        title: {
           en: "MMA is about 70% predictable",
           es: "El MMA es predecible alrededor de 70%",
         },
-        panel: true,
         blocks: [
           {
             type: "text",
@@ -962,13 +1220,13 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "researcher + developer", es: "investigador + desarrollador" },
-    timeline: { en: "2026", es: "2026" },
-    team: { en: "4-person team", es: "equipo de 4 personas" },
-    status: { en: "done", es: "acabado" },
+    timeline: { label: { en: "2026", es: "2026" } },
+    team: { label: { en: "4-person team", es: "equipo de 4 personas" } },
+    status: { text: { en: "done", es: "acabado" } },
     sections: [
       {
-        label: { en: "why it existed", es: "por qué existió" },
-        headline: {
+        kicker: { en: "why it existed", es: "por qué existió" },
+        title: {
           en: "Built for DigiPen's MSCS Data Analysis course with a 100K+ entry dataset and a shared interest in games.",
           es: "Realizado para el curso de Análisis de Datos en la maestría MSCS de DigiPen con un dataset de 100K+ registros e interés compartido en videojuegos.",
         },
@@ -983,8 +1241,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "what i did", es: "qué hice" },
-        headline: {
+        kicker: { en: "what i did", es: "qué hice" },
+        title: {
           en: "Used Jupyter Notebook and Polars in Python to explore 100K+ titles and 194K+ Steam reviews around game support.",
           es: "Usé Jupyter Notebook y Polars en Python para analizar 100K+ títulos y 194K+ reseñas de Steam en torno al soporte de juegos.",
         },
@@ -1007,8 +1265,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "how", es: "cómo" },
-        headline: {
+        kicker: { en: "how", es: "cómo" },
+        title: {
           en: "Structured across milestones from data collection and cleaning to feature engineering and analysis.",
           es: "Organizado por hitos desde recolección y limpieza de datos hasta ingeniería de variables y análisis.",
         },
@@ -1033,8 +1291,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "hard parts", es: "lo difícil" },
-        headline: {
+        kicker: { en: "hard parts", es: "lo difícil" },
+        title: {
           en: "Players rarely write reviews about support—even when support matters.",
           es: "Los jugadores rara vez escriben reseñas sobre soporte, incluso cuando importa.",
         },
@@ -1057,12 +1315,11 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: {
+        kicker: { en: "outcome", es: "resultado" },
+        title: {
           en: "Ongoing analysis with early findings on reach and support.",
           es: "Análisis en curso con primeros hallazgos sobre alcance y soporte.",
         },
-        panel: true,
         blocks: [
           {
             type: "text",
@@ -1107,13 +1364,13 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "developer", es: "desarrollador" },
-    timeline: { en: "2026 · ~30 hours", es: "2026 · ~30 horas" },
-    team: { en: "solo", es: "solo" },
-    status: { en: "completed", es: "completado" },
+    timeline: { label: { en: "2026 · ~30 hours", es: "2026 · ~30 horas" } },
+    team: { label: { en: "solo", es: "solo" } },
+    status: { text: { en: "completed", es: "completado" } },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Finding the Fastest Path", es: "Encontrar la ruta más rápida" },
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "Finding the Fastest Path", es: "Encontrar la ruta más rápida" },
         blocks: [
           {
             type: "text",
@@ -1140,8 +1397,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Pathfinder", es: "Pathfinder" },
-        headline: { en: "What It Does", es: "Qué hace" },
+        kicker: { en: "Pathfinder", es: "Pathfinder" },
+        title: { en: "What It Does", es: "Qué hace" },
         blocks: [
           {
             type: "text",
@@ -1196,8 +1453,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Demo", es: "Demo" },
-        headline: { en: "Try It in Your Browser", es: "Pruébalo en tu navegador" },
+        kicker: { en: "Demo", es: "Demo" },
+        title: { en: "Try It in Your Browser", es: "Pruébalo en tu navegador" },
         blocks: [
           {
             type: "text",
@@ -1215,8 +1472,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Making It ~3x Faster", es: "Hacerlo ~3 veces más rápido" },
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "Making It ~3x Faster", es: "Hacerlo ~3 veces más rápido" },
         blocks: [
           {
             type: "text",
@@ -1263,8 +1520,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Lessons", es: "Lecciones" },
-        headline: { en: "Data Layout Matters", es: "La disposición de los datos importa" },
+        kicker: { en: "Lessons", es: "Lecciones" },
+        title: { en: "Data Layout Matters", es: "La disposición de los datos importa" },
         blocks: [
           {
             type: "callout",
@@ -1278,9 +1535,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "About 3x Faster Than the Reference", es: "Unas 3 veces más rápido que la referencia" },
-        panel: true,
+        kicker: { en: "outcome", es: "resultado" },
+        title: { en: "About 3x Faster Than the Reference", es: "Unas 3 veces más rápido que la referencia" },
         blocks: [
           {
             type: "text",
@@ -1335,13 +1591,13 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "developer", es: "desarrollador" },
-    timeline: { en: "2026 · ~40 hours", es: "2026 · ~40 horas" },
-    team: { en: "solo", es: "solo" },
-    status: { en: "completed", es: "completado" },
+    timeline: { label: { en: "2026 · ~40 hours", es: "2026 · ~40 horas" } },
+    team: { label: { en: "solo", es: "solo" } },
+    status: { text: { en: "completed", es: "completado" } },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Inspiration", es: "Inspiración" },
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "Inspiration", es: "Inspiración" },
         blocks: [
           {
             type: "text",
@@ -1368,8 +1624,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "The Match", es: "La Pelea" },
-        headline: { en: "NPC Behavior", es: "Comportamiento de NPCs" },
+        kicker: { en: "The Match", es: "La Pelea" },
+        title: { en: "NPC Behavior", es: "Comportamiento de NPCs" },
         blocks: [
           {
             type: "text",
@@ -1399,8 +1655,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Demo", es: "Demo" },
-        headline: { en: "Watch A Match!", es: "Mira una Pelea!" },
+        kicker: { en: "Demo", es: "Demo" },
+        title: { en: "Watch A Match!", es: "Mira una Pelea!" },
         blocks: [
           {
             type: "text",
@@ -1426,8 +1682,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Building the Behavior Trees", es: "Construyendo los Árboles de Comportamiento" },
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "Building the Behavior Trees", es: "Construyendo los Árboles de Comportamiento" },
         blocks: [
           {
             type: "text",
@@ -1460,8 +1716,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Lessons", es: "Lecciones" },
-        headline: { en: "My First Custom Engine", es: "Mi Primer Engine Personalizado" },
+        kicker: { en: "Lessons", es: "Lecciones" },
+        title: { en: "My First Custom Engine", es: "Mi Primer Engine Personalizado" },
         blocks: [
           {
             type: "challenges",
@@ -1490,9 +1746,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "Top 4 Most Fun in Class!", es: "¡Top 4 Más Divertido de la Clase!" },
-        panel: true,
+        kicker: { en: "outcome", es: "resultado" },
+        title: { en: "Top 4 Most Fun in Class!", es: "¡Top 4 Más Divertido de la Clase!" },
         blocks: [
           {
             type: "text",
@@ -1546,13 +1801,13 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "design + front-end", es: "diseño + front-end" },
-    timeline: { en: "2025", es: "2025" },
-    team: { en: "solo", es: "en solitario" },
-    status: { en: "shipped", es: "lanzado" },
+    timeline: { label: { en: "2025", es: "2025" } },
+    team: { label: { en: "solo", es: "en solitario" } },
+    status: { text: { en: "shipped", es: "lanzado" } },
     sections: [
       {
-        label: { en: "why it existed", es: "por qué existió" },
-        headline: {
+        kicker: { en: "why it existed", es: "por qué existió" },
+        title: {
           en: "Client Contact",
           es: "Contacto con el Cliente",
         },
@@ -1578,8 +1833,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "what i did", es: "qué hice" },
-        headline: {
+        kicker: { en: "what i did", es: "qué hice" },
+        title: {
           en: "Design & Implementation",
           es: "Diseño e Implementación",
         },
@@ -1602,8 +1857,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "how", es: "cómo" },
-        headline: {
+        kicker: { en: "how", es: "cómo" },
+        title: {
           en: "Shipped Product",
           es: "Producto Entregado",
         },
@@ -1624,12 +1879,11 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: {
+        kicker: { en: "outcome", es: "resultado" },
+        title: {
           en: "Reusable promo assets for the label.",
           es: "Assets promocionales reutilizables para el sello.",
         },
-        panel: true,
         blocks: [
           {
             type: "text",
@@ -1674,13 +1928,13 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "front-end team lead", es: "líder de equipo front-end" },
-    timeline: { en: "2022", es: "2022" },
-    team: { en: "~25-person class (5 on front-end)", es: "clase de ~25 personas (5 en front-end)" },
-    status: { en: "delivered", es: "entregado" },
+    timeline: { label: { en: "2022", es: "2022" } },
+    team: { label: { en: "~25-person class (5 on front-end)", es: "clase de ~25 personas (5 en front-end)" } },
+    status: { text: { en: "delivered", es: "entregado" } },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "A Real Client in a Classroom", es: "Un Cliente Real en un Salón de Clases" },
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "A Real Client in a Classroom", es: "Un Cliente Real en un Salón de Clases" },
         blocks: [
           {
             type: "text",
@@ -1707,8 +1961,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Idea", es: "Idea" },
-        headline: { en: "Keeping Track of Every Call", es: "Llevando Registro de Cada Llamada" },
+        kicker: { en: "Idea", es: "Idea" },
+        title: { en: "Keeping Track of Every Call", es: "Llevando Registro de Cada Llamada" },
         blocks: [
           {
             type: "text",
@@ -1737,8 +1991,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Team", es: "Equipo" },
-        headline: { en: "A Whole Class as One Company", es: "Un Salón Entero como una Sola Empresa" },
+        kicker: { en: "Team", es: "Equipo" },
+        title: { en: "A Whole Class as One Company", es: "Un Salón Entero como una Sola Empresa" },
         blocks: [
           {
             type: "text",
@@ -1759,8 +2013,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Execution & Teamwork", es: "Ejecución y Trabajo en Equipo" },
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "Execution & Teamwork", es: "Ejecución y Trabajo en Equipo" },
         blocks: [
           {
             type: "text",
@@ -1815,9 +2069,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "Amazon Mexico Liked It!", es: "¡A Amazon México le gustó!" },
-        panel: true,
+        kicker: { en: "outcome", es: "resultado" },
+        title: { en: "Amazon Mexico Liked It!", es: "¡A Amazon México le gustó!" },
         blocks: [
           {
             type: "text",
@@ -1869,13 +2122,13 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "developer + data collection", es: "desarrollador + recolección de datos" },
-    timeline: { en: "2023", es: "2023" },
-    team: { en: "5 people", es: "5 personas" },
-    status: { en: "completed", es: "completado" },
+    timeline: { label: { en: "2023", es: "2023" } },
+    team: { label: { en: "5 people", es: "5 personas" } },
+    status: { text: { en: "completed", es: "completado" } },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Why Mental Health Tweets?", es: "¿Por Qué Tweets de Salud Mental?" },
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "Why Mental Health Tweets?", es: "¿Por Qué Tweets de Salud Mental?" },
         blocks: [
           {
             type: "text",
@@ -1903,8 +2156,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Data", es: "Datos" },
-        headline: { en: "From Thousands of Tweets to 625", es: "De Miles de Tweets a 625" },
+        kicker: { en: "Data", es: "Datos" },
+        title: { en: "From Thousands of Tweets to 625", es: "De Miles de Tweets a 625" },
         blocks: [
           {
             type: "text",
@@ -1925,8 +2178,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Building & Training the Model", es: "Construyendo y Entrenando el Modelo" },
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "Building & Training the Model", es: "Construyendo y Entrenando el Modelo" },
         blocks: [
           {
             type: "text",
@@ -1975,8 +2228,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Lessons", es: "Lecciones" },
-        headline: { en: "What Held the Model Back", es: "Qué Limitó al Modelo" },
+        kicker: { en: "Lessons", es: "Lecciones" },
+        title: { en: "What Held the Model Back", es: "Qué Limitó al Modelo" },
         blocks: [
           {
             type: "challenges",
@@ -2006,9 +2259,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "A Nice Accuracy, With Room to Grow", es: "Una Buena Precisión, Con Espacio para Crecer" },
-        panel: true,
+        kicker: { en: "outcome", es: "resultado" },
+        title: { en: "A Nice Accuracy, With Room to Grow", es: "Una Buena Precisión, Con Espacio para Crecer" },
         blocks: [
           {
             type: "text",
@@ -2061,13 +2313,13 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "front-end developer + co-author", es: "desarrollador front-end + coautor" },
-    timeline: { en: "Aug – Dec 2022", es: "ago – dic 2022" },
-    team: { en: "7 students (2 on front-end)", es: "7 estudiantes (2 en front-end)" },
-    status: { en: "published", es: "publicado" },
+    timeline: { label: { en: "Aug – Dec 2022", es: "ago – dic 2022" } },
+    team: { label: { en: "7 students (2 on front-end)", es: "7 estudiantes (2 en front-end)" } },
+    status: { text: { en: "published", es: "publicado" } },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "A Real Internship, a Real Chatbot", es: "Una pasantía real, un chatbot real" },
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "A Real Internship, a Real Chatbot", es: "Una pasantía real, un chatbot real" },
         blocks: [
           {
             type: "text",
@@ -2094,8 +2346,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Team", es: "Equipo" },
-        headline: { en: "7 Students, 2 on Front-End", es: "7 estudiantes, 2 en front-end" },
+        kicker: { en: "Team", es: "Equipo" },
+        title: { en: "7 Students, 2 on Front-End", es: "7 estudiantes, 2 en front-end" },
         blocks: [
           {
             type: "text",
@@ -2116,8 +2368,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "Building the Front-End", es: "Construyendo el front-end" },
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "Building the Front-End", es: "Construyendo el front-end" },
         blocks: [
           {
             type: "text",
@@ -2150,8 +2402,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Lessons", es: "Lecciones" },
-        headline: { en: "From Data to a Better Chatbot", es: "De los datos a un mejor chatbot" },
+        kicker: { en: "Lessons", es: "Lecciones" },
+        title: { en: "From Data to a Better Chatbot", es: "De los datos a un mejor chatbot" },
         blocks: [
           {
             type: "callout",
@@ -2165,9 +2417,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "Published in a Journal!", es: "¡Publicado en una revista!" },
-        panel: true,
+        kicker: { en: "outcome", es: "resultado" },
+        title: { en: "Published in a Journal!", es: "¡Publicado en una revista!" },
         blocks: [
           {
             type: "text",
@@ -2220,14 +2471,15 @@ const ALL_PROJECTS: Project[] = [
       },
     },
     role: { en: "lead developer", es: "desarrollador líder" },
-    timeline: { en: "Nov 2021 · 5 weeks", es: "nov 2021 · 5 semanas" },
-    team: { en: "3 people", es: "3 personas" },
-    status: { en: "completed", es: "completado" },
+    timeline: { label: { en: "Nov 2021 · 5 weeks", es: "nov 2021 · 5 semanas" } },
+    team: { label: { en: "3 people", es: "3 personas" } },
+    status: { text: { en: "completed", es: "completado" } },
     sections: [
       {
-        label: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        headline: { en: "Too Many Cars, Not Enough Parking", es: "Demasiados autos, poco estacionamiento" },
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "Too Many Cars, Not Enough Parking", es: "Demasiados autos, poco estacionamiento" },
         aside: {
+          type: "figure",
           src: "/work/urban-mobility-unity-city.webp",
           side: "right",
           caption: {
@@ -2262,8 +2514,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Idea", es: "Idea" },
-        headline: { en: "Agents vs. Environment", es: "Agentes vs. entorno" },
+        kicker: { en: "Idea", es: "Idea" },
+        title: { en: "Agents vs. Environment", es: "Agentes vs. entorno" },
         blocks: [
           {
             type: "text",
@@ -2306,6 +2558,7 @@ const ALL_PROJECTS: Project[] = [
           },
         ],
         aside: {
+          type: "figure",
           src: "/work/urban-mobility-code.webp",
           side: "right",
           caption: {
@@ -2316,8 +2569,8 @@ const ALL_PROJECTS: Project[] = [
         },
       },
       {
-        label: { en: "Process (How)", es: "Proceso (Cómo)" },
-        headline: { en: "From a 2D Grid to a 3D City", es: "De una cuadrícula 2D a una ciudad 3D" },
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "From a 2D Grid to a 3D City", es: "De una cuadrícula 2D a una ciudad 3D" },
         blocks: [
           {
             type: "text",
@@ -2395,8 +2648,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "Lessons", es: "Lecciones" },
-        headline: { en: "What I'd Do Differently", es: "Qué haría diferente" },
+        kicker: { en: "Lessons", es: "Lecciones" },
+        title: { en: "What I'd Do Differently", es: "Qué haría diferente" },
         blocks: [
           {
             type: "challenges",
@@ -2425,9 +2678,8 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        label: { en: "outcome", es: "resultado" },
-        headline: { en: "A Little City That Runs Itself", es: "Una pequeña ciudad que funciona sola" },
-        panel: true,
+        kicker: { en: "outcome", es: "resultado" },
+        title: { en: "A Little City That Runs Itself", es: "Una pequeña ciudad que funciona sola" },
         blocks: [
           {
             type: "text",

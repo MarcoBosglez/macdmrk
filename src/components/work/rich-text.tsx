@@ -7,6 +7,7 @@ import { useSound } from "@/components/providers/sound-provider";
 // whole "markup language" it gets:
 //   \n         starts a new paragraph
 //   "- item"   at the start of a line makes a bullet list
+//   "> text"   at the start of a line makes a quote (a card on project pages)
 //   https://…  becomes a link
 //   [text](https://…)  a link that shows `text` instead of the URL
 //   **text**   bold
@@ -102,7 +103,7 @@ export function InlineText({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
-type Block = { kind: "paragraph"; text: string } | { kind: "list"; items: string[] };
+type Block = { kind: "paragraph"; text: string } | { kind: "quote"; text: string } | { kind: "list"; items: string[] };
 
 function parseBlocks(text: string) {
   const blocks: Block[] = [];
@@ -112,7 +113,8 @@ function parseBlocks(text: string) {
 
     const bullet = line.match(/^-\s+(.*)$/);
     const last = blocks[blocks.length - 1];
-    if (!bullet) blocks.push({ kind: "paragraph", text: line });
+    if (line.startsWith("> ")) blocks.push({ kind: "quote", text: line.slice(2) });
+    else if (!bullet) blocks.push({ kind: "paragraph", text: line });
     else if (last?.kind === "list") last.items.push(bullet[1]);
     else blocks.push({ kind: "list", items: [bullet[1]] });
   }
@@ -146,6 +148,10 @@ export function RichText({
             {i === 0 ? lead : null}
             <InlineText text={block.text} />
           </p>
+        ) : block.kind === "quote" ? (
+          <blockquote key={i}>
+            <InlineText text={block.text} />
+          </blockquote>
         ) : (
           <ul key={i} className="flex flex-col gap-1">
             {block.items.map((item, j) => (

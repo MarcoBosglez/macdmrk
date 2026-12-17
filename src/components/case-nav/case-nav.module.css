@@ -44,12 +44,17 @@
 
 .root[data-mode="sidebar"] .content {
   padding-left: 330px;
+  /* The next-project tab isn't there in this mode. */
+  padding-right: 32px;
 }
 
 @media (max-width: 899px) {
-  .content {
+  .content,
+  .root[data-mode="sidebar"] .content {
     padding-left: 16px;
     padding-right: 16px;
+    /* Starts under the fixed top bar (.mobileBar). */
+    padding-top: 59px;
   }
 }
 
@@ -182,12 +187,15 @@
   margin: 0 0 8px 8px;
 }
 
+/* Only the circle takes clicks: the label hangs over the page next to
+   it, and while hidden it would block whatever is under it. */
 .dot {
   all: unset;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 30px;
   min-height: 34px;
 }
 .dot:focus-visible .d {
@@ -195,6 +203,7 @@
   outline-offset: 2px;
 }
 .dot .d {
+  flex: none;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -218,11 +227,7 @@
   border-radius: 8px;
   background: var(--bg);
   border: 1px solid var(--line);
-}
-.rail:hover .lbl,
-.dot:focus-visible .lbl {
-  opacity: 1;
-  transform: none;
+  pointer-events: none;
 }
 .dotOn .d {
   background: var(--acc);
@@ -231,10 +236,21 @@
   font-weight: 700;
 }
 .dotOn .lbl {
-  opacity: 1;
-  transform: none;
   color: var(--ink);
   font-weight: 700;
+}
+.rail:hover .lbl,
+.dot:focus-visible .lbl {
+  opacity: 1;
+  transform: none;
+}
+/* The active label always shows when there's room for it beside the
+   slides. On narrower windows it would cover their left edge. */
+@media (min-width: 1820px) {
+  .dotOn .lbl {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ── open mode: next-project tab ──────────────────────────────────── */

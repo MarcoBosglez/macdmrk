@@ -128,6 +128,19 @@ export type Dictionary = {
     hideSidebarLabel: string;
     // "{n}" is replaced with the live project count.
     allProjectsCount: string;
+    // Case-study page: the band, the cards and the slides.
+    questionLabel: string;
+    answerLabel: string;
+    myPartLabel: string;
+    myRoleLabel: string;
+    teamOfLabel: string;
+    meHint: string;
+    shippedLabel: string;
+    stepsLabel: string;
+    figureSwitchLabel: string;
+    milestoneDone: string;
+    milestoneNow: string;
+    milestoneTodo: string;
   };
   gallery: {
     title: string;

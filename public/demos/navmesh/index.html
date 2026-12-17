@@ -81,6 +81,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .embed .strip,.embed .how,.embed footer{display:none}
 .embed main.band{padding:12px}
 .embed .fig{max-width:none}
+/* ?embed=map: only the map. The page around it draws the buttons and text. */
+.embed-map{overflow:hidden}
+.embed-map .steps,.embed-map .legend,.embed-map .hint,.embed-map .panel{display:none}
+.embed-map main.band{padding:0}
+.embed-map .lab{display:block}
+.embed-map .fig{border:0;max-width:none}
 @media(max-width:400px){.steps{gap:4px}.steps button{font-size:12px;padding:6px 2px}}
 @media(prefers-reduced-motion:reduce){.sw input,.sw input::after{transition:none}}
 </style>
@@ -485,6 +491,17 @@ function findRoute(){
 }
 function rebuild(){mesh=Nav.build(walls,W,H);findRoute()}
 function setHills(i){S.hills=i;const h=HILLS[i];hf=i?Nav.heightField(W,H,h[1],h[2],7):null;hillImg=null;press('hills',i);$('climb').disabled=!i}
+/* ?embed=map: tell the page around the map what to show. Numbers only, it has its own labels. */
+let host=false;
+function report(){
+  if(!host||!mesh)return;
+  const ts=S.step===2?mesh.ears:mesh.tris,cut=S.step>=2&&ts.length>0,on=S.step===LAST&&!!route,len=p=>Nav.pathLength(p,measure());
+  const vs=f=>100*(Nav.pathLength(route.fun,f)/Nav.pathLength(other.fun,f)-1);
+  window.parent.postMessage({type:'navmesh:state',step:S.step,map:S.map,hills:S.hills,climb:S.climb,playing:$('play').textContent==='Stop',
+    lost:S.step===LAST&&!route,canWalk:on,triangles:cut?ts.length:null,portals:cut?mesh.portals.length:null,
+    midpoint:on?len(route.mid):null,funnel:on?len(route.fun):null,flat:S.step===LAST&&!!other,
+    detour:on&&hf&&S.climb&&other?{map:vs(Nav.flat),walk:vs(hf.walk)}:null},location.origin);
+}
 function loadMap(i){
   stop();const m=MAPS[i];S.map=i;W=H=m.w;walls=m.make();start=m.s.slice();goal=m.g.slice();
   press('maps',i);setHills(m.hills||0);rebuild();
@@ -515,7 +532,7 @@ function readout(){
     }
   }
   $('hillnote').textContent=n;
-  legend();
+  legend();report();
 }
 const sw=(c,t,k='')=>`<span><i class="${k}" style="${k==='ds'?'border-color':'background'}:var(--${c})"></i>${t}</span>`;
 function legend(){
@@ -585,11 +602,11 @@ function draw(){
 
 /* ---- animation ---- */
 let timer=0;
-function stop(){cancelAnimationFrame(raf);clearTimeout(timer);walkers=null;S.prog=1;$('play').textContent='Play the build'}
+function stop(){cancelAnimationFrame(raf);clearTimeout(timer);walkers=null;S.prog=1;$('play').textContent='Play the build';report()}
 function setStep(i,prog=1){S.step=i;S.prog=prog;press('steps',i);readout();draw()}
 function play(){
   if($('play').textContent==='Stop'){stop();setStep(LAST);return}
-  stop();$('play').textContent='Stop';
+  stop();$('play').textContent='Stop';report();
   const run=i=>{
     const next=()=>{if(i<LAST)timer=setTimeout(()=>run(i+1),still.matches?1800:900);else{stop();draw()}};
     if(still.matches){setStep(i);next();return}
@@ -649,13 +666,19 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors)
 new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 document.fonts&&document.fonts.ready.then(draw);
 
-/* ---- embedding: ?embed=1&map=pillars&step=path&theme=dark, plus {type:'navmesh', theme} messages ---- */
+/* ---- embedding: ?embed=1&map=pillars&step=path&theme=dark, plus {type:'navmesh', theme} messages.
+   ?embed=map shows only the map: the page around it gets 'navmesh:state' messages and sends back
+   {type:'navmesh', do:'step'|'map'|'hills'|'climb'|'play'|'walk'|'reset', value} ---- */
 const Q=new URLSearchParams(location.search),root=document.documentElement,key=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const pickOf=(list,v)=>Math.max(0,list.findIndex(n=>key(n)===key(v)));
 const setTheme=t=>{if(t==='light'||t==='dark')root.dataset.theme=t};
-if(Q.get('embed')==='1')root.classList.add('embed');
+if(Q.get('embed')==='1'||Q.get('embed')==='map')root.classList.add('embed');
+if(Q.get('embed')==='map'&&window.parent!==window){host=true;root.classList.add('embed-map')}
+const tap=(id,i)=>$(id).children[i]?.click();
+const DO={step:v=>tap('steps',v),map:v=>tap('maps',v),hills:v=>tap('hills',v),climb:v=>{if($('climb').checked!==!!v)$('climb').click()},
+  play:()=>$('play').click(),walk:()=>$('walk').click(),reset:()=>$('reset').click()};
 setTheme(Q.get('theme'));
-window.addEventListener('message',e=>{if(e.source===window.parent&&e.data&&e.data.type==='navmesh')setTheme(e.data.theme)});
+window.addEventListener('message',e=>{if(e.source!==window.parent||!e.data||e.data.type!=='navmesh')return;setTheme(e.data.theme);if(host&&Object.hasOwn(DO,e.data.do))DO[e.data.do](e.data.value)});
 loadMap(pickOf(MAPS.map(m=>m.name),Q.get('map')||''));
 setStep(Q.has('step')?pickOf(STEPS.map(s=>s.name),Q.get('step')):LAST);
 readColors();

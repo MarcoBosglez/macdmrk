@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import type { Project } from "@/lib/data/projects";
-import { pick } from "@/components/work/project-sections";
+import { pick } from "@/lib/case-study";
 import type { NavSection } from "./CaseNav";
 import s from "./case-nav.module.css";
 
@@ -107,7 +107,7 @@ export function ProjectSidebar({
               <div className={s.yearHeader}>{year}</div>
               {items.map(({ p, i }) => {
                 const isCurrent = i === currentIndex;
-                const wip = p.status?.en === "in progress";
+                const wip = p.status?.text.en === "in progress";
                 const title = pick(p.title, locale);
                 return (
                   <div key={p.slug}>

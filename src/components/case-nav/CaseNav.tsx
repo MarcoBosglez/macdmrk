@@ -74,18 +74,32 @@ function useActiveSection(sections: NavSection[]) {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-project-scroll]");
     const els = sections.map((x) => document.getElementById(x.anchor)).filter((el): el is HTMLElement => !!el);
-    if (!els.length) return;
+    if (!root || !els.length) return;
+    let inView = els[0].id;
+    // Both ends of the page need help: the last section is often too
+    // short to ever reach the observer's band, and above the first one
+    // (the hero) there's nothing in the band at all.
+    const update = () => {
+      const atEnd = root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 4;
+      const above = els[0].getBoundingClientRect().top - root.getBoundingClientRect().top > root.clientHeight * 0.3;
+      setActive(atEnd ? els[els.length - 1].id : above ? els[0].id : inView);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting);
         if (!visible.length) return;
         const top = visible.reduce((a, b) => (a.boundingClientRect.top < b.boundingClientRect.top ? a : b));
-        setActive(top.target.id);
+        inView = top.target.id;
+        update();
       },
       { root, rootMargin: "-15% 0px -70% 0px", threshold: 0 },
     );
     els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    root.addEventListener("scroll", update, { passive: true });
+    return () => {
+      observer.disconnect();
+      root.removeEventListener("scroll", update);
+    };
   }, [sections]);
   return active;
 }

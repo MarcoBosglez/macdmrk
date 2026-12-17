@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!project) return {};
   return pageMetadata({
     title: project.title.en,
-    description: project.pitch?.en ?? project.tldr?.result.en ?? `${project.title.en}, a project by Marco Bosquez.`,
+    description: project.pitch?.en ?? project.story?.answer.en ?? project.tldr?.result.en ?? `${project.title.en}, a project by Marco Bosquez.`,
     path: `/work/${project.slug}`,
   });
 }

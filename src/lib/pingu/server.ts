@@ -34,15 +34,21 @@ function projectLine(p: Project): string {
     `years: ${p.years}`,
     `category: ${p.category}`,
     p.role ? `marco's role: ${p.role.en}` : "",
-    p.team ? `team: ${p.team.en}` : "",
-    p.timeline ? `timeline: ${p.timeline.en}` : "",
-    p.status ? `status: ${p.status.en}` : "",
+    p.team ? `team: ${p.team.label.en}` : "",
+    p.timeline ? `timeline: ${p.timeline.label.en}` : "",
+    p.status ? `status: ${p.status.text.en}` : "",
     `tags: ${p.tags.join(", ")}`,
     p.pitch ? `summary: ${p.pitch.en}` : "",
   ];
-  const story = p.tldr
-    ? [`  problem: ${p.tldr.problem.en}`, `  what was built: ${p.tldr.built.en}`, `  result: ${p.tldr.result.en}`]
-    : [];
+  const story = p.story
+    ? [
+        `  problem: ${[p.story.context?.en, p.story.question.en].filter(Boolean).join(" ")}`,
+        `  what was built: ${p.story.built.en}`,
+        `  result: ${p.story.answer.en}`,
+      ]
+    : p.tldr
+      ? [`  problem: ${p.tldr.problem.en}`, `  what was built: ${p.tldr.built.en}`, `  result: ${p.tldr.result.en}`]
+      : [];
   return [parts.filter(Boolean).join(" | "), ...story].join("\n");
 }
 
