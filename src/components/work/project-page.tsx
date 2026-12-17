@@ -17,7 +17,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
-import { isGithubUrl } from "@/components/work/work-view";
+import { isGithubUrl } from "@/components/work/project-card";
 import { GhIcon } from "@/components/chrome/link-icons";
 import { BackdropDim } from "@/components/chrome/backdrop-dim";
 import { SiteFooter } from "@/components/chrome/site-footer";

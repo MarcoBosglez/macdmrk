@@ -1,40 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ExternalLink } from "lucide-react";
-import { GhIcon } from "@/components/chrome/link-icons";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
-import { localize, type Locale, type Dictionary } from "@/lib/i18n/dictionaries";
 import { ViewPane } from "@/components/chrome/view-pane";
-import { ThemeCoverImage } from "@/components/work/theme-cover-image";
+import { CATEGORY_LABEL_KEY, ProjectCard } from "@/components/work/project-card";
 import type { Project, ProjectCategory } from "@/lib/data/projects";
-
-export function isGithubUrl(url: string) {
-  try {
-    return new URL(url).hostname === "github.com";
-  } catch {
-    return false;
-  }
-}
-
-// Same small candy-colour accents used on the project's own page, kept
-// consistent across both — personal/professional ride the theme's own
-// accent tokens, academic stays a fixed blue (no theme token for it).
-const BLUE = "#7fb2ff";
-const AMBER = "var(--amber)";
-const CATEGORY_COLOR: Record<ProjectCategory, string> = {
-  personal: "var(--accent)",
-  academic: BLUE,
-  professional: AMBER,
-};
-const CATEGORY_LABEL_KEY: Record<ProjectCategory, keyof Dictionary["work"]> = {
-  personal: "kindPersonal",
-  academic: "kindAcademic",
-  professional: "kindProfessional",
-};
 
 const PER_PAGE = 4;
 
@@ -160,247 +132,6 @@ function FilterMenu({
   );
 }
 
-function CategoryPill({ category, label }: { category: ProjectCategory; label: string }) {
-  const color = CATEGORY_COLOR[category];
-  return (
-    <span
-      className="rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] uppercase"
-      style={{ borderColor: color, color }}
-    >
-      {label}
-    </span>
-  );
-}
-
-// Image with a dashed placeholder fallback — same convention as the
-// project's own page, so a card can exist before its cover does. The
-// caller sizes it through `className` (an aspect ratio when stacked on
-// phones, a height tied to the window on desktop). `children` sits on
-// top of the image: the cards put their small code link there instead
-// of spending a whole row on it.
-function Cover({
-  project,
-  className = "",
-  sizes,
-  priority,
-  children,
-}: {
-  project: Project;
-  className?: string;
-  sizes: string;
-  priority?: boolean;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div
-      className={`relative flex items-center justify-center overflow-hidden rounded-[14px] border bg-bg p-2 text-center font-mono text-[11px] text-muted ${className}`}
-      style={{
-        borderStyle: project.heroImage ? "solid" : "dashed",
-        borderColor: "var(--line)",
-      }}
-    >
-      {project.heroImage ? (
-        // Every cover is a 2080×1280 illustration and every card gives
-        // its box that same shape (aspect-[2080/1280]), so object-cover
-        // normally crops nothing. The box only changes shape on very
-        // short windows, where a featured card's max-h-full caps it:
-        // there cover trims a sliver off the edges instead of shrinking
-        // the art inside a box that's too big for it.
-        <ThemeCoverImage
-          srcDark={project.heroImage}
-          srcLight={project.heroImageLight}
-          alt=""
-          sizes={sizes}
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          priority={priority}
-        />
-      ) : (
-        <span>[ img: {project.slug}/cover.png ]</span>
-      )}
-      {children}
-    </div>
-  );
-}
-
-function CodeLink({
-  project,
-  className,
-  onClick,
-  children,
-}: {
-  project: Project;
-  className: string;
-  onClick: () => void;
-  children?: React.ReactNode;
-}) {
-  if (!project.url) return null;
-  return (
-    <a
-      href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={onClick}
-      aria-label={children ? undefined : isGithubUrl(project.url) ? "View code" : "View project"}
-      className={className}
-    >
-      {isGithubUrl(project.url) ? <GhIcon className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
-      {children}
-    </a>
-  );
-}
-
-// The round code link that sits in the top-right corner of a cover.
-const COVER_LINK =
-  "pointer-events-auto absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors [background:var(--bg)] hover:border-line-hot";
-
-function LeadCard({ project, locale, t, onNav }: { project: Project; locale: Locale; t: Dictionary; onNav: () => void }) {
-  return (
-    <article
-      data-sound-hover="projectHover"
-      className="group relative flex min-w-0 flex-col gap-3 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot md:flex-[3_1_0] md:flex-row md:gap-4"
-    >
-      <Link
-        href={`/work/${project.slug}`}
-        onClick={onNav}
-        aria-label={localize(project.title, locale)}
-        className="absolute inset-0 z-0 rounded-[24px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
-      />
-      <div className="pointer-events-none contents">
-        <Cover
-          project={project}
-          // A fixed share of the card's width, at the art's own shape,
-          // centered in the row. Sizing it from the row's height instead
-          // let it grow to ~2/3 of the card and squeezed the text into a
-          // narrow column. max-h-full only matters on very short windows,
-          // where it trims the art a little rather than overflowing.
-          className="aspect-[2080/1280] w-full md:max-h-full md:w-[52%] md:shrink-0 md:self-center"
-          sizes="(max-width: 900px) 100vw, 360px"
-          priority
-        >
-          <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
-        </Cover>
-        <div className="flex min-w-0 flex-col gap-2 px-2 pb-1 md:flex-1 md:justify-center md:overflow-hidden md:px-0 md:py-1.5 md:pr-1.5">
-          {/* One line: the pill and year stay, a long role truncates. */}
-          <div className="flex min-w-0 items-center gap-2.5 font-mono text-[11px] whitespace-nowrap text-muted">
-            <span className="shrink-0">
-              <CategoryPill category={project.category} label={t.work[CATEGORY_LABEL_KEY[project.category]]} />
-            </span>
-            <span className="shrink-0">{project.years}</span>
-            {project.role ? <span className="min-w-0 truncate text-accent">{localize(project.role, locale)}</span> : null}
-          </div>
-          <h3
-            className="line-clamp-2 text-accent"
-            style={{ fontSize: "clamp(22px, 2vw, 28px)", lineHeight: 1.1, fontWeight: 700, letterSpacing: "-0.03em" }}
-          >
-            {localize(project.title, locale)}
-          </h3>
-          {project.pitch ? (
-            <p className="line-clamp-2 text-[14px] leading-snug text-dim">{localize(project.pitch, locale)}</p>
-          ) : null}
-          {/* Tags wrap, and the row is one chip tall: a tag that doesn't
-              fit drops to a hidden second line instead of being cut off
-              mid-word. */}
-          <div className="flex h-[26px] flex-wrap gap-1.5 overflow-hidden font-mono text-[11px] whitespace-nowrap">
-            {project.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="rounded-full bg-wash px-2.5 py-1 text-accent">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-// Stacked on phones; on desktop the image sits on the left and the
-// text on the right, so two of these fit beside the lead card in a
-// short row.
-function SideCard({ project, locale, t, onNav }: { project: Project; locale: Locale; t: Dictionary; onNav: () => void }) {
-  return (
-    <article
-      data-sound-hover="projectHover"
-      className="group relative flex min-h-0 flex-1 flex-col gap-2 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot md:flex-row md:gap-3"
-    >
-      <Link
-        href={`/work/${project.slug}`}
-        onClick={onNav}
-        aria-label={localize(project.title, locale)}
-        className="absolute inset-0 z-0 rounded-[24px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
-      />
-      <div className="pointer-events-none contents">
-        <Cover
-          project={project}
-          // Centered, not stretched: stretched to the card's height the
-          // box became taller than the art and the image floated in it.
-          className="aspect-[2080/1280] w-full md:max-h-full md:w-[38%] md:shrink-0 md:self-center"
-          sizes="(max-width: 900px) 100vw, 180px"
-        >
-          <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
-        </Cover>
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-1 overflow-hidden px-1.5 md:px-0 md:pr-1">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
-            <CategoryPill category={project.category} label={t.work[CATEGORY_LABEL_KEY[project.category]]} />
-            <span>{project.years}</span>
-          </div>
-          <h3 className="line-clamp-2 text-[16px] leading-tight font-bold text-ink [@media(max-height:820px)]:line-clamp-1" style={{ letterSpacing: "-0.02em" }}>
-            {localize(project.title, locale)}
-          </h3>
-          {project.pitch ? (
-            <p className="line-clamp-2 text-[12.5px] leading-snug text-dim [@media(max-height:820px)]:line-clamp-1">{localize(project.pitch, locale)}</p>
-          ) : null}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function GridCard({ project, locale, t, onNav }: { project: Project; locale: Locale; t: Dictionary; onNav: () => void }) {
-  return (
-    <article
-      data-sound-hover="projectHover"
-      className="group relative flex flex-col gap-1.5 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot"
-    >
-      <Link
-        href={`/work/${project.slug}`}
-        onClick={onNav}
-        aria-label={localize(project.title, locale)}
-        className="absolute inset-0 z-0 rounded-[24px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
-      />
-      <div className="pointer-events-none contents">
-        <Cover
-          project={project}
-          className="aspect-[2080/1280] w-full"
-          sizes="(max-width: 700px) 100vw, 340px"
-        >
-          <CodeLink project={project} onClick={onNav} className={COVER_LINK} />
-        </Cover>
-        <div className="flex flex-1 flex-col gap-1 px-1.5 pt-1">
-          <div className="flex min-w-0 items-center gap-2 overflow-hidden font-mono text-[11px] whitespace-nowrap text-muted">
-            <CategoryPill category={project.category} label={t.work[CATEGORY_LABEL_KEY[project.category]]} />
-            <span className="min-w-0 truncate">{localize(project.kindLabel, locale)}</span>
-            <span className="shrink-0">{project.years}</span>
-            {project.featured ? (
-              <span className="shrink-0" style={{ color: AMBER }} aria-label="Featured">★</span>
-            ) : null}
-          </div>
-          <h3 className="truncate text-[15px] leading-tight font-bold text-ink" style={{ letterSpacing: "-0.02em" }}>
-            {localize(project.title, locale)}
-          </h3>
-          {project.pitch ? (
-            <p className="line-clamp-2 min-h-[2lh] text-[12.5px] leading-snug text-dim">{localize(project.pitch, locale)}</p>
-          ) : null}
-          {project.tags.length ? (
-            <div className="mt-auto truncate font-mono text-[11px] text-muted">
-              {project.tags.join(" · ")}
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </article>
-  );
-}
-
 const gridSlideVariants = {
   enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 48 : -48 }),
   center: { opacity: 1, x: 0 },
@@ -413,7 +144,7 @@ const gridSlideVariants = {
 // from the client's own "design I" reference and reskinned onto this
 // site's tokens.
 export function WorkView({ projects }: { projects: Project[] }) {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
   const { playClick } = useSound();
   const [filter, setFilter] = useState<"all" | ProjectCategory>("all");
   const [page, setPage] = useState(0);
@@ -430,7 +161,8 @@ export function WorkView({ projects }: { projects: Project[] }) {
   );
 
   const featured = useMemo(() => sorted.filter((p) => p.featured), [sorted]);
-  const [lead, ...side] = featured;
+
+  const bento = featured.length >= 3;
 
   const matching = useMemo(
     () => (filter === "all" ? sorted : sorted.filter((p) => p.category === filter)),
@@ -455,10 +187,10 @@ export function WorkView({ projects }: { projects: Project[] }) {
     <ViewPane>
       <div className="flex w-full max-w-[1100px] flex-col gap-5">
         {/* ---------- featured ---------- */}
-        {lead ? (
+        {featured.length > 0 ? (
           <section>
             <div className="mb-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.1em]">
-              <h2 className="m-0 font-bold" style={{ color: AMBER }}>
+              <h2 className="m-0 font-bold" style={{ color: "var(--amber)" }}>
                 ★ {t.work.kindFeatured.toUpperCase()}
               </h2>
               <span className="h-px flex-1 bg-line-soft" />
@@ -467,17 +199,29 @@ export function WorkView({ projects }: { projects: Project[] }) {
               </span>
             </div>
 
-            {/* On desktop the row's height follows the window, so the whole
-                page fits on one screen; stacked on phones it just flows. */}
-            <div className="flex flex-col gap-4 md:h-[clamp(190px,calc(100dvh-580px),320px)] md:flex-row">
-              <LeadCard project={lead} locale={locale} t={t} onNav={onNav} />
-              {side.length > 0 ? (
-                <div className="flex min-w-0 flex-col gap-4 md:flex-[2_1_0]">
-                  {side.slice(0, 2).map((p) => (
-                    <SideCard key={p.slug} project={p} locale={locale} t={t} onNav={onNav} />
-                  ))}
-                </div>
-              ) : null}
+            {/* From lg up: the newest one big, the next two stacked
+                beside it. The covers fill their card's height, so the
+                row's height also sets how wide they are: it follows the
+                window's height to keep the page on one screen, and its
+                width (22vw, 264px at most) to leave the text enough
+                room. Anything but three featured projects, or a
+                narrower window, gets equal cards. */}
+            <div
+              className={`grid gap-4 md:grid-cols-3 ${
+                bento
+                  ? "lg:h-[clamp(190px,min(calc(100dvh-580px),22vw),264px)] lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:grid-rows-2"
+                  : ""
+              }`}
+            >
+              {featured.slice(0, 3).map((p, i) => (
+                <ProjectCard
+                  key={p.slug}
+                  project={p}
+                  layout={!bento ? "grid" : i === 0 ? "lead" : "side"}
+                  priority={i === 0}
+                  onNav={onNav}
+                />
+              ))}
             </div>
           </section>
         ) : null}
@@ -573,7 +317,7 @@ export function WorkView({ projects }: { projects: Project[] }) {
                 style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}
               >
                 {visible.map((p) => (
-                  <GridCard key={p.slug} project={p} locale={locale} t={t} onNav={onNav} />
+                  <ProjectCard key={p.slug} project={p} onNav={onNav} />
                 ))}
                 {/* Invisible filler cards pad the grid out to a full page
                     of rows, so a filter that leaves only a handful of
@@ -582,7 +326,7 @@ export function WorkView({ projects }: { projects: Project[] }) {
                 {visible.length > 0
                   ? Array.from({ length: Math.max(0, PER_PAGE - visible.length) }, (_, i) => (
                       <div key={`filler-${i}`} aria-hidden="true" className="invisible">
-                        <GridCard project={visible[0]} locale={locale} t={t} onNav={() => {}} />
+                        <ProjectCard project={visible[0]} />
                       </div>
                     ))
                   : null}

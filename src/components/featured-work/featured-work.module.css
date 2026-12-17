@@ -1,18 +1,12 @@
 /* Homepage "Featured" section — a labeled header (eyebrow + rule +
-   "all work" pill) above a grid of compact horizontal cards. --fw-mono
-   and --fw-display are wired to the site's existing font variables
-   (from layout.tsx) — no new font imports. */
+   "all work" pill) above a grid of the same project cards /work uses
+   (project-card.tsx). */
 
 .section {
   --fw-mono: var(--font-label);
-  --fw-display: var(--font-title);
   --fw-accent: var(--acc);
   --fw-amber: var(--amber);
-  --fw-blue: #7fb2ff;
-  --fw-border: var(--line);
-  --fw-border-hover: var(--acc);
   --fw-control: var(--card);
-  --fw-soft: color-mix(in srgb, var(--ink) 10%, transparent);
   --fw-rule: var(--line);
   --fw-pill-bg: var(--tbg);
   --fw-pill-text: var(--tfg);
@@ -23,12 +17,9 @@
      the fill tinted from it) disappear into the pill's own background. */
   --fw-pill-hot: var(--tp);
   --fw-soft-hover: color-mix(in srgb, var(--tp) 18%, transparent);
-  --fw-text: var(--ink);
-  --fw-dim: var(--ink2);
 
   box-sizing: border-box;
   width: 100%;
-  font-family: var(--fw-mono, ui-monospace, "JetBrains Mono", monospace);
 }
 
 .section *,
@@ -44,6 +35,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
+  font-family: var(--fw-mono, ui-monospace, "JetBrains Mono", monospace);
 }
 
 .label {
@@ -127,7 +119,7 @@
   width: 24px;
 }
 
-/* grid + cards */
+/* grid */
 
 .grid {
   display: grid;
@@ -141,170 +133,21 @@
   }
 }
 
-.card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 12px;
-  padding: 12px 12px 18px;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--fw-border);
-  background: var(--card-deep);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: var(--shadow);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
+/* A slimmer header where the hub is short on height: medium windows,
+   to leave room for full-size images in the cards, and very short ones
+   (the same two ranges as in hub/hero.module.css). */
+@media (min-width: 900px) and (min-height: 886px) and (max-height: 954px),
+  (min-width: 900px) and (max-height: 760px) {
+  .header {
+    margin-bottom: 10px;
+  }
 
-.card:hover,
-.card:focus-visible {
-  border-color: var(--fw-border-hover);
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card:hover,
-  .card:focus-visible {
-    transform: none;
+  .allWork {
+    height: 32px;
   }
 }
 
-.thumb {
-  position: relative;
-  width: 100%;
-  height: 176px;
-  border-radius: var(--radius-inner);
-  overflow: hidden;
-  background: var(--fw-control);
-}
-
-.thumbImg {
-  object-fit: cover;
-}
-
-.body {
-  display: flex;
-  min-width: 0;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 4px;
-}
-
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.num {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--fw-amber);
-}
-
-.star {
-  font-size: 10px;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: currentColor;
-}
-
-.cat_personal .dot {
-  color: var(--fw-accent);
-}
-
-.cat_academic .dot {
-  color: var(--fw-blue);
-}
-
-.cat_professional .dot {
-  color: var(--fw-amber);
-}
-
-.year {
-  font-size: 12px;
-  color: var(--fw-dim);
-}
-
-.name {
-  overflow: hidden;
-  font-family: var(--fw-display, inherit);
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--fw-text);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.desc {
-  display: -webkit-box;
-  overflow: hidden;
-  margin: 0;
-  font-family: var(--font-read);
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--fw-dim);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-/* Desktop: the hub should fit on one screen, so Featured gives way to
-   the window height. Tall windows get the full 176px image; it shrinks
-   as the window gets shorter, and below ~885px tall the cards switch
-   to a compact row (small image on the left, text on the right). */
-@media (min-width: 900px) {
-  .thumb {
-    height: clamp(110px, calc(100dvh - 776px), 176px);
-  }
-}
-
-@media (min-width: 900px) and (max-height: 885px) {
-  .card {
-    flex-direction: row;
-    align-items: stretch;
-    padding: 12px;
-  }
-
-  .thumb {
-    flex: none;
-    width: 96px;
-    height: auto;
-    min-height: 96px;
-  }
-
-  .body {
-    justify-content: center;
-    gap: 6px;
-    padding: 0;
-  }
-
-  .name {
-    font-size: 19px;
-  }
-
-  .desc {
-    font-size: 13.5px;
-  }
-}
-
-@media (min-width: 900px) and (max-height: 760px) {
-  .desc {
-    -webkit-line-clamp: 1;
-  }
-}
-
-.section a:focus-visible {
+.header a:focus-visible {
   outline: 2px solid var(--fw-accent);
   outline-offset: 2px;
 }
