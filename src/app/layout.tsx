@@ -8,6 +8,8 @@ import { SoundProvider } from "@/components/providers/sound-provider";
 import { LocaleProvider } from "@/components/providers/locale-provider";
 import { CursorProvider } from "@/components/providers/cursor-provider";
 import { AuroraField } from "@/components/chrome/aurora-field";
+import { LINKS } from "@/lib/data/links";
+import { HOME_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 import { ChromeBar } from "@/components/chrome/chrome-bar";
 import { MainShell } from "@/components/chrome/main-shell";
 import { MobileNavBubbles } from "@/components/chrome/mobile-nav-bubbles";
@@ -50,38 +52,19 @@ const silkscreen = Silkscreen({
   display: "swap",
 });
 
-const SITE_TITLE = "MACDMRK";
-const SITE_DESCRIPTION = "Marco Bosquez — Software Engineer & Hobbyist Artist.";
-
+// Defaults for pages that don't set their own (the private tools, 404).
+// Public pages use pageMetadata() from src/lib/seo.ts.
 export const metadata: Metadata = {
   // Link previews (Discord, Slack, iMessage, X…) need absolute image
-  // URLs; this turns the relative paths below into
-  // https://macdmrk.vercel.app/… on every deployment, not the preview
-  // deployment's own URL.
-  metadataBase: new URL("https://macdmrk.vercel.app"),
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
+  // URLs; this turns relative paths into https://www.macdmrk.dev/… on
+  // every deployment, not the preview deployment's own URL.
+  metadataBase: new URL(LINKS.site),
+  title: SITE_NAME,
+  description: HOME_DESCRIPTION,
   icons: {
     // Per-theme favicon swap (see chrome-bar.tsx) overrides this at
     // runtime — this is just the SSR default, matching defaultTheme.
     icon: "/logo-dark.png",
-  },
-  // The logo as the preview image. "summary" shows it as the small
-  // square thumbnail beside the title/description, which suits a round
-  // logo better than a full-width banner ("summary_large_image").
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: SITE_TITLE,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [{ url: "/logo-dark.png", width: 1000, height: 1000, alt: "MACDMRK logo" }],
-  },
-  twitter: {
-    card: "summary",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ["/logo-dark.png"],
   },
 };
 

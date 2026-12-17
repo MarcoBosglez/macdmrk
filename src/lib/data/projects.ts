@@ -1,4 +1,5 @@
 import type { Localized } from "@/lib/i18n/dictionaries";
+import { LINKS } from "@/lib/data/links";
 
 // Case-study data for /work and /work/<slug>.
 //
@@ -379,7 +380,7 @@ const ALL_PROJECTS: Project[] = [
     title: { en: "Web Portfolio", es: "Portafolio Web" },
     kindLabel: { en: "Web Portfolio", es: "Portafolio Web" },
     url: "https://github.com/MarcoBosglez/macdmrk",
-    demoUrl: "https://macdmrk.vercel.app",
+    demoUrl: LINKS.site,
     years: "2026",
     startYear: 2026,
     heroImage: "/work/web-portfolio-window.webp",

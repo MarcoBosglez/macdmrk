@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ILLUSTRATIONS } from "@/lib/data/illustrations";
 import { MonoTheme } from "@/components/gallery/mono-theme";
+import { pageMetadata } from "@/lib/seo";
 
 // Each illustration also gets a real, shareable URL — what a shared
 // link or a crawler lands on (the /gallery grid opens pieces in a
@@ -12,6 +14,17 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const illustration = ILLUSTRATIONS.find((i) => i.slug === slug);
+  if (!illustration) return {};
+  return pageMetadata({
+    title: illustration.title,
+    description: illustration.description || `${illustration.title}, an illustration by Marco Bosquez.`,
+    path: `/gallery/${illustration.slug}`,
+  });
+}
 
 export default async function IllustrationPage({
   params,

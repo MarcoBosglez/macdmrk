@@ -2,7 +2,7 @@
 // /api/pingu and prints what came back.
 //
 //   node scripts/test-pingu.mjs                    # against localhost:3000
-//   node scripts/test-pingu.mjs https://macdmrk.vercel.app
+//   node scripts/test-pingu.mjs https://www.macdmrk.dev
 //
 // With GEMINI_API_KEY set on that server, each question is one Gemini call
 // on the free tier (10 calls count against its daily quota). With only
