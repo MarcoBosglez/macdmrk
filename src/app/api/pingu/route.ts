@@ -4,8 +4,8 @@
 //   1. validate the body, cap lengths, rate-limit by IP
 //   2. one model call (Gemini or Claude, see src/lib/pingu/providers.ts)
 //      returns { intent, project, language, answer } as JSON
-//   3. this file picks the reply from the intent; the model's own text is
-//      only shown for greeting / other_about_marco
+//   3. this file picks the reply from the intent; off-topic questions and
+//      attempts to change the instructions never show the model's own text
 // With no API key, or if the call fails (including a used-up free tier),
 // it falls back to the free keyword matcher in src/lib/pingu/server.ts.
 
@@ -27,6 +27,10 @@ import {
   projectReply,
   wrapVisitorText,
 } from "@/lib/pingu/server";
+
+// Seconds Vercel lets this run. Longer than the model's own time limit
+// (providers.ts), so a slow model ends in a reply and not an error page.
+export const maxDuration = 30;
 
 /** Longest generated answer shown, in characters. */
 const MAX_ANSWER_LENGTH = 400;
@@ -99,12 +103,14 @@ export async function POST(req: Request) {
  * Sorts a failed model call by HTTP status. Both SDKs put it on
  * `err.status`: 429 is a quota or rate limit (Gemini free tier, Claude
  * limits), 5xx and Anthropic's 529 mean the service is overloaded or down.
+ * A call that hits our time limit has no status and counts as overloaded.
  */
 function fallbackReason(err: unknown): FallbackReason {
   const status =
     typeof err === "object" && err !== null && "status" in err ? Number((err as { status: unknown }).status) : NaN;
   if (status === 429) return "quota";
   if (status >= 500) return "busy";
+  if (err instanceof Error && /abort|timed? ?out/i.test(`${err.name} ${err.message}`)) return "busy";
   return "error";
 }
 

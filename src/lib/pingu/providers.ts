@@ -13,12 +13,21 @@ export const Turn = z.object({
   intent: z.enum(INTENTS),
   project: z.enum(PROJECT_SLUGS).nullable(),
   language: z.enum(["en", "es"]),
-  answer: z.string(),
+  // The model reads this description as it writes the field, which works
+  // better for accents than the same rule in the system prompt alone.
+  answer: z
+    .string()
+    .describe(
+      "The answer, in the visitor's language. Spanish must be spelled correctly, with every accent and ñ: años, más, último, móvil, está, también, maestría, computación, aplicación, México.",
+    ),
 });
 export type Turn = z.infer<typeof Turn>;
 
 /** `turn: null` means the provider declined to answer (safety block or refusal). */
 export type ClassifyResult = { turn: Turn | null; usage: string };
+
+/** Longest wait for the model. After this the visitor gets the "busy" reply. */
+const MODEL_TIMEOUT_MS = 12_000;
 
 export type Provider = {
   name: "gemini" | "claude";
@@ -40,7 +49,7 @@ function geminiProvider(apiKey: string): Provider {
   return {
     name: "gemini",
     async classify(userText) {
-      const res = await ai.models.generateContent({
+      const ask = () => ai.models.generateContent({
         model: GEMINI_MODEL,
         contents: userText,
         config: {
@@ -48,7 +57,15 @@ function geminiProvider(apiKey: string): Provider {
           responseMimeType: "application/json",
           responseJsonSchema: TURN_JSON_SCHEMA,
           maxOutputTokens: 1024,
+          httpOptions: { timeout: MODEL_TIMEOUT_MS },
         },
+      });
+      // The free tier often answers 503 "high demand" for a moment, so try
+      // once more. Other errors (quota, time limit) go straight to the route.
+      const res = await ask().catch(async (err) => {
+        if ((err as { status?: number })?.status !== 503) throw err;
+        await new Promise((r) => setTimeout(r, 800));
+        return ask();
       });
       const u = res.usageMetadata;
       const usage =
@@ -75,7 +92,7 @@ const CLAUDE_MODEL = "claude-haiku-5-5";
 const PRICE = { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 };
 
 function claudeProvider(): Provider {
-  const client = new Anthropic();
+  const client = new Anthropic({ timeout: MODEL_TIMEOUT_MS, maxRetries: 0 });
   return {
     name: "claude",
     async classify(userText) {
