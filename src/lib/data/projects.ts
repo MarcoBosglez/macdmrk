@@ -65,6 +65,11 @@ export type ProjectBlock = { hidden?: boolean } & (
   // `size` caps the width: "full" (default) for wide screenshots,
   // "medium" / "small" for square or tall ones that would fill the screen.
   | ({ type: "figure"; size?: "full" | "medium" | "small" } & ProjectFigure)
+  /**
+   * Several images shown one at a time with previous/next buttons, e.g. a
+   * slide deck. `aspect` is the shape they all share, e.g. "1600 / 820".
+   */
+  | { type: "slides"; title: Copy; aspect: string; items: { src: string; caption: Copy }[] }
   /** A highlighted note. `tone`: "note" (blue, default), "win" (green), "warn" (amber). */
   | { type: "callout"; text: Copy; title?: Copy; tone?: "note" | "win" | "warn" }
   /** A code snippet, shown as-is. `file` is a small label above it, e.g. "src/lib/sound.ts". */
@@ -171,6 +176,7 @@ const ALL_PROJECTS: Project[] = [
     // url: "https://github.com/dgkim16/ResearchProject-AI-in-Games", // uncomment if the repo is public
     years: "2026",
     startYear: 2026,
+    demoUrl: "/demos/navmesh/index.html",
     heroImage: "/work/navmesh-2-5d-window.webp",
     heroImageLight: "/work/navmesh-2-5d-window-light.webp",
     tags: ["Game AI", "NavMesh", "A* Pathfinding", "Delaunay Triangulation", "Perlin Noise", "C++"],
@@ -272,6 +278,25 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
+        label: { en: "Demo", es: "Demo" },
+        headline: { en: "Try It in Your Browser", es: "Pruébalo en tu Navegador" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "This is a JavaScript port of my C++ triangulation and funnel, with Donghwan's height map. On the course test maps it builds the same number of triangles and portals as the engine.\nUse the buttons above the map to see each step, or press **Play the build** to run them in order. You can also move the start and goal, draw walls and turn on the hills. **Walk the path** sends one agent along the portal midpoints and another along the funnel path, at the same speed.",
+              es: "Este es un port a JavaScript de mi triangulación y mi embudo en C++, con el mapa de alturas de Donghwan. En los mapas de prueba del curso construye la misma cantidad de triángulos y portales que el motor.\nUsa los botones arriba del mapa para ver cada paso, o presiona **Play the build** para verlos en orden. También puedes mover el inicio y la meta, dibujar muros y activar las colinas. **Walk the path** manda a un agente por los puntos medios de los portales y a otro por la ruta del embudo, a la misma velocidad.",
+            },
+          },
+          {
+            type: "demo",
+            src: "/demos/navmesh/index.html?embed=1&map=pillars",
+            title: { en: "2.5D navigation mesh demo", es: "Demo de malla de navegación 2.5D" },
+            channel: "navmesh",
+          },
+        ],
+      },
+      {
         label: { en: "Process (How)", es: "Proceso (Cómo)" },
         headline: { en: "Building It Step by Step", es: "Construyéndolo Paso a Paso" },
         blocks: [
@@ -281,6 +306,41 @@ const ALL_PROJECTS: Project[] = [
               en: "**1. Triangulation**\n - Trace the edge of the floor into closed loops. A wall in the middle of a room becomes a hole, joined to the outside with a zero-width cut.\n - Cut each loop into triangles with **ear clipping**: keep snipping off three corners whose triangle sits fully on the floor.\n - Ear clipping leaves long, thin slivers, so finish with **Delaunay flips**: swap the diagonal of two triangles whenever that makes them fatter. Walls never flip, so the result is a constrained Delaunay triangulation that follows every wall exactly.",
               es: "**1. Triangulación**\n - Trazar el borde del piso en contornos cerrados. Un muro en medio de un cuarto se vuelve un hueco, que se une al exterior con un corte de ancho cero.\n - Cortar cada contorno en triángulos con **ear clipping**: ir recortando tres esquinas cuyo triángulo queda completo sobre el piso.\n - El ear clipping deja triángulos largos y delgados, así que se termina con **flips de Delaunay**: cambiar la diagonal de dos triángulos cuando eso los hace más anchos. Los muros nunca se voltean, así que el resultado es una triangulación de Delaunay restringida que sigue cada muro exactamente.",
             },
+          },
+          {
+            type: "slides",
+            title: { en: "Triangulation steps", es: "Pasos de la triangulación" },
+            aspect: "1800 / 880",
+            items: [
+              {
+                src: "/work/navmesh-fig-outlines.webp",
+                caption: {
+                  en: "Outline: every wall side becomes an edge with the floor on its right, and the edges chain into one loop of 16 corners.",
+                  es: "Contorno: cada lado de un muro se vuelve una arista con el piso a su derecha, y las aristas se encadenan en un contorno de 16 esquinas.",
+                },
+              },
+              {
+                src: "/work/navmesh-fig-bridges.webp",
+                caption: {
+                  en: "Bridges: without one, the triangles cover the wall in the middle. The bridge joins that hole to the outer loop.",
+                  es: "Puentes: sin uno, los triángulos cubren el muro de en medio. El puente une ese hueco con el contorno exterior.",
+                },
+              },
+              {
+                src: "/work/navmesh-fig-earclip.webp",
+                caption: {
+                  en: "Ear clipping: the first cut, and the 14 triangles at the end. The pink ones have an angle under 15°.",
+                  es: "Ear clipping: el primer corte, y los 14 triángulos al final. Los rosas tienen un ángulo menor a 15°.",
+                },
+              },
+              {
+                src: "/work/navmesh-fig-flip.webp",
+                caption: {
+                  en: "Delaunay flips: a corner inside the circle means the shared edge gets swapped. It took six flips here.",
+                  es: "Flips de Delaunay: si una esquina queda dentro del círculo, la arista compartida se cambia. Aquí hicieron falta seis flips.",
+                },
+              },
+            ],
           },
           {
             type: "text",
@@ -294,6 +354,14 @@ const ALL_PROJECTS: Project[] = [
             text: {
               en: "**3. Funnel Smoothing**\n - A* paths go through the middle of every portal, which looks robotic. I implemented Mikko Mononen's simple stupid funnel algorithm, the same string pulling Recast/Detour uses, so the path only bends at real wall corners.\n - It only looks at the corridor A* already chose, so it costs a couple of microseconds instead of a second search.",
               es: "**3. Suavizado por Embudo**\n - Las rutas de A* pasan por el centro de cada portal, lo que se ve robótico. Implementé el simple stupid funnel algorithm de Mikko Mononen, el mismo \"string pulling\" que usa Recast/Detour, para que la ruta solo dé vuelta en esquinas reales de los muros.\n - Solo revisa el corredor que A* ya eligió, así que cuesta un par de microsegundos en lugar de una segunda búsqueda.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/navmesh-fig-funnel.webp",
+            caption: {
+              en: "The funnel starts at S and narrows at every portal. When the goal falls outside it, the path bends at corner C.",
+              es: "El embudo empieza en S y se va cerrando en cada portal. Cuando la meta queda fuera de él, la ruta da vuelta en la esquina C.",
             },
           },
           {
@@ -344,6 +412,96 @@ const ALL_PROJECTS: Project[] = [
               en: ["Mesh builders", "Shared mesh format", "A* graphs", "Funnel", "Height map", "Benchmarks", "Presentation", "Paper"],
               es: ["Constructores de mallas", "Formato compartido", "Grafos de A*", "Embudo", "Mapa de alturas", "Benchmarks", "Presentación", "Artículo"],
             },
+          },
+        ],
+      },
+      {
+        label: { en: "Presentation", es: "Presentación" },
+        headline: { en: "Slides from Our Presentation", es: "Diapositivas de Nuestra Presentación" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "These are ten of the slides we presented in class, from building the mesh to pathing over hills. Arvind, Donghwan and I made the deck together, and the paper covers the same steps in more detail.",
+              es: "Estas son diez de las diapositivas que presentamos en clase, desde construir la malla hasta encontrar rutas sobre colinas. Arvind, Donghwan y yo hicimos la presentación juntos, y el artículo cubre los mismos pasos con más detalle.",
+            },
+          },
+          {
+            type: "slides",
+            title: { en: "Presentation slides", es: "Diapositivas de la presentación" },
+            aspect: "1600 / 820",
+            items: [
+              {
+                src: "/work/navmesh-slide-01.webp",
+                caption: {
+                  en: "Rectangles: grow a box from each free cell, row by row, until a wall or another box stops it.",
+                  es: "Rectángulos: hacer crecer una caja desde cada celda libre, fila por fila, hasta que un muro u otra caja la detiene.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-02.webp",
+                caption: {
+                  en: "Wavefront: seeds beside the walls grow outward into regions until none of them fit.",
+                  es: "Wavefront: semillas junto a los muros crecen hacia afuera y forman regiones hasta que ya no cabe ninguna.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-03.webp",
+                caption: {
+                  en: "Triangulation: the edges follow the walls, and every shared edge becomes a portal.",
+                  es: "Triangulación: las aristas siguen los muros, y cada arista compartida se vuelve un portal.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-04.webp",
+                caption: {
+                  en: "Static graph: every portal is a node, placed at its midpoint and built once per mesh.",
+                  es: "Grafo estático: cada portal es un nodo, colocado en su punto medio y construido una vez por malla.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-05.webp",
+                caption: {
+                  en: "Dynamic graph: every region is a node, placed at the portal the search used to enter it.",
+                  es: "Grafo dinámico: cada región es un nodo, colocado en el portal por el que entró la búsqueda.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-06.webp",
+                caption: {
+                  en: "A* runs on either graph and returns the portals it crossed.",
+                  es: "A* corre sobre cualquiera de los dos grafos y devuelve los portales que cruzó.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-07.webp",
+                caption: {
+                  en: "The funnel takes those portals and pulls the path tight around the corners.",
+                  es: "El embudo toma esos portales y tensa la ruta alrededor de las esquinas.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-08.webp",
+                caption: {
+                  en: "Perlin noise gives every point of the map a height.",
+                  es: "El ruido Perlin le da una altura a cada punto del mapa.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-09.webp",
+                caption: {
+                  en: "The cost of a move is the distance walked over the hills, sampled every quarter cell.",
+                  es: "El costo de moverse es la distancia caminada sobre las colinas, medida cada cuarto de celda.",
+                },
+              },
+              {
+                src: "/work/navmesh-slide-10.webp",
+                caption: {
+                  en: "With height costs on, A* picks a route that is 2.5% longer on the map and 5.2% shorter to walk.",
+                  es: "Con los costos de altura activados, A* elige una ruta 2.5% más larga en el mapa y 5.2% más corta al caminarla.",
+                },
+              },
+            ],
           },
         ],
       },
@@ -440,7 +598,7 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "text",
             text: {
-              en: "It started off as a basic static HTML/CSS site which content was a direct copy of my resume at the time. This project stayed in the back of my mind for a few years with ideas to iterate on. Between 2020-2024, I explored various visual references any layout ideas for a modern overhaul. \nThe biggest inspiration for picking it back up was watching a video breakdown user [@Shar](https://www.youtube.com/watch?v=_tWh4cYCTv0) on her designing her own portfolio. It went into detail about her end-to-end process of planning, building & deploying it. The explanation felt closely aligned with product and UX workflows I had seen on engineering teams (with less documentation). I especially liked her presentation-card layout, as it had a professional look while still reflecting her personality/vibe.",
+              en: "It started off as a basic static HTML/CSS site whose content was a direct copy of my resume at the time. This project stayed in the back of my mind for a few years with ideas to iterate on. Between 2020-2024, I explored various visual references and layout ideas for a modern overhaul. \nThe biggest inspiration for picking it back up was watching a video breakdown user [@Shar](https://www.youtube.com/watch?v=_tWh4cYCTv0) on her designing her own portfolio. It went into detail about her end-to-end process of planning, building & deploying it. The explanation felt closely aligned with product and UX workflows I had seen on engineering teams (with less documentation). I especially liked her presentation-card layout, as it had a professional look while still reflecting her personality/vibe.",
               es: "Empezó como un sitio estático básico en HTML/CSS cuyo contenido era una copia directa de mi currículum de ese momento. Este proyecto se quedó en el fondo de mi mente por varios años con ideas para iterar. Entre 2020 y 2024 exploré varias referencias visuales e ideas de layout para una renovación moderna. \nLa mayor inspiración para retomarlo fue ver un video de [@Shar](https://www.youtube.com/watch?v=_tWh4cYCTv0) donde explica cómo diseñó su propio portafolio. Entraba en detalle sobre todo su proceso, de principio a fin, de planear, construir y desplegarlo. La explicación se sentía muy alineada con los flujos de producto y UX que había visto en equipos de ingeniería (con menos documentación). Me gustó especialmente su diseño de tarjeta de presentación, porque se veía profesional sin dejar de reflejar su personalidad.",
             },
           },
@@ -500,7 +658,7 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "text",
             text: {
-              en: "**2. Wireframes, Mock-ups & Task Tracking**\n - Because the visual identity leaned heavily into my background as a hobbyist digital artist, I managed the core aesthetic myself. I went for a modern, terminal-like, glass panel look with dark-green colors. I used Claude Design to brainstore component/button variations, spacing, and sizing. \n - Once I picked the correct palette and layout, I listed the tasks on a JIRA board (ToDo, InProgress, Done) to keep scope moving.",
+              en: "**2. Wireframes, Mock-ups & Task Tracking**\n - Because the visual identity leaned heavily into my background as a hobbyist digital artist, I managed the core aesthetic myself. I went for a modern, terminal-like, glass panel look with dark-green colors. I used Claude Design to brainstorm component/button variations, spacing, and sizing. \n - Once I picked the correct palette and layout, I listed the tasks on a JIRA board (ToDo, InProgress, Done) to keep scope moving.",
               es: "**2. Wireframes, Mock-ups y Seguimiento de Tareas**\n - Como la identidad visual se apoyaba mucho en mi trayectoria como artista digital aficionado, yo mismo manejé la estética central. Opté por un look moderno, tipo terminal, con paneles de cristal y tonos verde oscuro. Usé Claude Design para explorar variaciones de componentes/botones, espaciado y tamaños. \n - Una vez que elegí la paleta y el layout correctos, anoté las tareas en un tablero de JIRA (Por Hacer, En Progreso, Hecho) para mantener el alcance avanzando.",
             }
           },
@@ -523,7 +681,7 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "text",
             text: {
-              en: "**3. Programming & Implementation**\n - I chose **React** and **Next.js** for the tech stack.\n - I already had prior experience with React which made getting started feel smooth. It also gave me a great excuse to practice modern React patterns & App Router logic.\n - Mid-building UI tweaks and new design ideas made iteration demanding at times, so I used Claude Code to handle repetitive tasks and track sizing bugs. or sizing errors appeared during development. \n - As an artist I'm very aware of the reputation around Generative AI in art, and as a programmer I know the bad practices that come with vibe coding. \nSo, every piece of artwork and visual design was crafted by me and AI codding assistance was used as a learning tool. If I use AI, I must use it with a brain and not be lazy.",
+              en: "**3. Programming & Implementation**\n - I chose **React** and **Next.js** for the tech stack.\n - I already had prior experience with React which made getting started feel smooth. It also gave me a great excuse to practice modern React patterns & App Router logic.\n - Mid-building UI tweaks and new design ideas made iteration demanding at times, so I used Claude Code to handle repetitive tasks and track sizing bugs that appeared during development. \n - As an artist I'm very aware of the reputation around Generative AI in art, and as a programmer I know the bad practices that come with vibe coding. \nSo, every piece of artwork and visual design was crafted by me and AI coding assistance was used as a learning tool. If I use AI, I must use it with a brain and not be lazy.",
               es: "**3. Programación e Implementación**\n - Elegí **React** y **Next.js** como stack tecnológico.\n - Ya tenía experiencia previa con React, lo que hizo que arrancar se sintiera fluido. También fue una buena excusa para practicar patrones modernos de React y la lógica del App Router.\n - A mitad de la construcción, los ajustes de UI y las nuevas ideas de diseño hicieron que iterar fuera demandante a veces, así que usé Claude Code para manejar tareas repetitivas y rastrear errores de tamaño que aparecían durante el desarrollo. \n - Como artista, soy muy consciente de la reputación alrededor de la IA generativa en el arte, y como programador conozco las malas prácticas que vienen con el \"vibe coding\". \nPor eso, cada pieza de arte y diseño visual fue hecha por mí, y la asistencia de IA para programar se usó como herramienta de aprendizaje. Si uso IA, tengo que usarla con cabeza y no ser flojo.",
             }
           },
@@ -533,6 +691,44 @@ const ALL_PROJECTS: Project[] = [
               en: "**4. CI/CD & Deployment**\n - Deployed on **Vercel** connected directly into my GitHub repository, as it allows me automatic preview/production deployments. It is easy runtime monitoring and fast hosting.",
               es: "**4. CI/CD y Despliegue**\n - Desplegado en **Vercel**, conectado directamente a mi repositorio de GitHub, lo que me permite despliegues automáticos de preview/producción. Ofrece monitoreo sencillo en tiempo de ejecución y hosting rápido.",
             }
+          },
+        ],
+      },
+      {
+        label: { en: "AI Assistant", es: "Asistente de IA" },
+        headline: { en: "Adding Pingu, the AI Assistant", es: "Agregando a Pingu, el Asistente de IA" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: `The home page has a chat with Pingu, an AI assistant that answers questions about me. The first version only had nine scripted answers, but people thought it was AI, so I decided to make it a real one.\nI had worked with chatbots before. During [my internship at NDS Cognitive Labs](${LINKS.site}/work/nds-cognitive-labs-journal-publication) I helped build a platform for managing the intents and entities of an IBM Watson chatbot: what the user wants to do, and the things they mention.\nAfter that, at **Capgemini**, I was on the team that integrated Blue, **BBVA's** AI assistant, into the bank's production systems. I built REST APIs and backend services that connected the LLMs with the frontend and the databases.\nFor Pingu I went back to the same idea of intents and entities, on a much smaller scale.`,
+              es: `La página principal tiene un chat con Pingu, un asistente de IA que responde preguntas sobre mí. La primera versión solo tenía nueve respuestas escritas de antemano, pero la gente pensaba que era IA, así que decidí convertirlo en uno de verdad.\nYa había trabajado con chatbots. Durante [mi pasantía en NDS Cognitive Labs](${LINKS.site}/work/nds-cognitive-labs-journal-publication) ayudé a construir una plataforma para gestionar los intents y entities de un chatbot de IBM Watson: lo que el usuario quiere hacer y las cosas que menciona.\nDespués, en **Capgemini**, formé parte del equipo que integró a Blue, el asistente de IA de **BBVA**, a los sistemas de producción del banco. Construí APIs REST y servicios backend que conectaban los LLMs con el frontend y las bases de datos.\nPara Pingu retomé la misma idea de intents y entities, a una escala mucho más pequeña.`,
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/pingu-chat.png",
+            size: "medium",
+            caption: {
+              en: "Pingu answering a question about one of my projects, with a link to its page.",
+              es: "Pingu respondiendo una pregunta sobre uno de mis proyectos, con un enlace a su página.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "**How it works**\n - An AI model (Gemini, on its free plan) reads each typed question, picks one of 15 intents and writes a short answer from a list of facts about me.\n - Off-topic questions and attempts to change its instructions get a fixed reply.\n - If the model is busy or the free limit runs out, Pingu says so and the suggested questions still work.\n - I can switch to another model by changing one setting.",
+              es: "**Cómo funciona**\n - Un modelo de IA (Gemini, en su plan gratuito) lee cada pregunta, elige uno de 15 intents y escribe una respuesta corta a partir de una lista de datos sobre mí.\n - Las preguntas fuera de tema y los intentos de cambiar sus instrucciones reciben una respuesta fija.\n - Si el modelo está saturado o se acaba el límite gratuito, Pingu lo avisa y las preguntas sugeridas siguen funcionando.\n - Puedo cambiar a otro modelo modificando un solo ajuste.",
+            },
+          },
+          {
+            type: "callout",
+            tone: "note",
+            title: { en: "How I used AI to build it", es: "Cómo usé IA para construirlo" },
+            text: {
+              en: "Claude Code wrote most of Pingu's code. I decided how it should work and what it's allowed to answer, then tested it with a list of questions and had the wrong answers fixed. I'm also learning from it as I go, so I don't leave my critical thinking out of the process.",
+              es: "Claude Code escribió la mayor parte del código de Pingu. Yo decidí cómo debía funcionar y qué puede responder, y luego lo probé con una lista de preguntas para que se corrigieran las respuestas equivocadas. También voy aprendiendo en el proceso, para no dejar de lado mi pensamiento crítico.",
+            },
           },
         ],
       },
@@ -555,7 +751,7 @@ const ALL_PROJECTS: Project[] = [
             type: "stats",
             items: [
               { value: "2", label: { en: "Languages (EN / ES)", es: "Idiomas (EN / ES)" } },
-              { value: "100%", label: { en: "Solo Design & Development", es: "Diseño y Desarrollo en Solitario" } },
+              { value: "Solo", label: { en: "Project, with my own designs and artwork. AI helped with the code.", es: "Proyecto, con mis propios diseños y arte. La IA ayudó con el código." } },
             ],
           },
         ],

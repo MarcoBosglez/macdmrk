@@ -49,11 +49,11 @@ export const OPENING =
 export const CANNED: Record<CannedIntent, CannedAnswer> = {
   role: {
     q: "dev or artist?",
-    a: "His career is as a Software Engineer. Illustration is mostly a hobby, but he's open to comissions!",
+    a: "His career is as a Software Engineer. Illustration is mostly a hobby, but he's open to commissions!",
   },
   work: {
     q: "what do you build?",
-    a: "Backend APIs & services. His last role was integrating BBVA's Blue AI assistant to it's mobile banking app millions of people use on a daily basis.",
+    a: "Backend APIs & services. His last role was integrating BBVA's Blue AI assistant to its mobile banking app millions of people use on a daily basis.",
   },
   llm_work: {
     q: "llm work?",

@@ -8,6 +8,22 @@ the server's intent router decides which reply is shown.
 
 ![Architecture](architecture.svg)
 
+## Background
+
+Pingu builds on chatbot work I did before it:
+
+- **NDS Cognitive Labs (internship, 2022):** the React front-end of a platform
+  for managing the intents and entities that train an IBM Watson chatbot, and
+  a journal publication about it. See `/work/nds-cognitive-labs-journal-publication`.
+- **Capgemini (2024–2026):** backend services connecting Blue, BBVA's AI
+  assistant, to the bank's production systems.
+
+Pingu keeps the idea of intents (what the visitor wants) and entities (what
+they mention). The 15 intents are listed in `knowledge.ts`, and its main entity
+is the project being asked about. Watson learns intents from training examples;
+here a general LLM picks one from a short description of each, so there is
+nothing to train.
+
 ## How a question is answered
 
 1. **Suggestion chips** sit at the end of the chat log and answer in the
@@ -161,7 +177,7 @@ Questions worth trying after any change, with the expected intent:
 
 | Question | Expected |
 |---|---|
-| what stack does he use? | `stack` → canned |
+| what stack does he use? | `stack` → model answer based on the canned one |
 | tell me about the steam project | `project` → steam template + link |
 | how fast was his A* compared to the class reference? | `project` (a-star-pathfinding) |
 | hola, ¿dónde vive? | `location`, Spanish answer |

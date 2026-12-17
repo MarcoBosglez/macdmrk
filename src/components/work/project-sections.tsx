@@ -11,6 +11,7 @@ import type { Copy, CopyList, ProjectBlock, ProjectSection } from "@/lib/data/pr
 import { InlineText, RichText } from "@/components/work/rich-text";
 import { ProjectFigure } from "@/components/work/project-figure";
 import { ProjectDemo } from "@/components/work/project-demo";
+import { ProjectSlides } from "@/components/work/project-slides";
 
 // Same theme tokens as project-page.tsx. BLUE/RED stay fixed: they're
 // semantic (category identity / problem-fix callouts), not part of the
@@ -287,6 +288,19 @@ function Block({
         </div>
       );
     }
+
+    case "slides":
+      return (
+        <ProjectSlides
+          items={block.items.map((s) => ({ src: s.src, caption: pick(s.caption, locale) }))}
+          title={pick(block.title, locale)}
+          aspect={block.aspect}
+          prevLabel={t.work.prevSlideLabel}
+          nextLabel={t.work.nextSlideLabel}
+          enlargeLabel={t.work.enlargeLabel}
+          closeLabel={t.work.closeLabel}
+        />
+      );
 
     case "callout": {
       const tone = block.tone ?? "note";

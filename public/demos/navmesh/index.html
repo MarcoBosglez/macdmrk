@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.5D navigation mesh demo</title>
+<meta name="description" content="An interactive navigation mesh builder. Draw walls and watch the floor get outlined, bridged, cut into triangles and flipped into a Delaunay mesh, then see A* and the funnel find a path across it, with or without hills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Same look and layout as ../astarpathfinding/index.html, so the two demos read as a pair. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#10131a,#e9ecf5);--muted:light-dark(#566074,#9aa3b8);
+--panel:light-dark(#eef2ff,#121831);--line:light-dark(#d3daf0,#28325a);--strip:#1240e0;--strip-ink:#ffffff;
+--cell:light-dark(#f7f8fc,#111629);--wall:light-dark(#1b2030,#4a5680);--grid:light-dark(#e2e6f2,#1a2140);
+--tri:light-dark(#dde7ff,#16224d);--edge:light-dark(#1240e0,#7d9bff);--thin:light-dark(#ffc4cf,#64243a);
+--hot:light-dark(#ffe17a,#7d6512);--outer:light-dark(#e06a00,#ff9636);--hole:light-dark(#c2187a,#ff6fb5);
+--path:light-dark(#e4002b,#ff5470);--high:light-dark(#5b86f0,#4f73e0);--ring:light-dark(#ffffff,#0a0d18)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--strip);color:var(--strip-ink);padding-block:22px}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.strip h1{font-size:clamp(32px,4.5vw,46px);font-weight:600}
+.strip p{margin:0;max-width:62ch;opacity:.92}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.figcol{display:grid;gap:12px}
+.fig{position:relative;aspect-ratio:1;width:100%;max-width:max(340px,calc(100svh - 250px));margin-inline:auto;border:1px solid var(--line);background:var(--cell)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);justify-content:center;align-content:start;min-height:22px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.legend i.ln{height:4px;border:0;border-radius:2px;width:18px}
+.legend i.ds{height:0;border:0;border-top:3px dashed;width:20px;border-radius:0}
+.hint{text-align:center;font-size:14px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px;display:grid;gap:16px}
+.status{font-family:"Space Grotesk",Inter,sans-serif;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.status.bad{color:var(--path)}
+.say{margin:8px 0 0;font-size:15px;min-height:6.2em}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:0}
+.stats div{border-top:2px solid var(--ink);padding-top:6px}
+.stats dt{font-size:13px;color:var(--muted)}
+.stats dd{margin:0;font:600 19px/1.2 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl{display:grid;gap:8px}
+.ctl h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.steps button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:6px}
+.steps button{padding:6px 4px;line-height:1.2}
+.seg button[aria-pressed=true],.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary{background:var(--strip);border-color:var(--strip);color:#fff}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.sw:has(input:disabled){cursor:default;color:var(--muted)}
+.sw input{appearance:none;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;cursor:inherit;margin:0;flex:none;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--bg);transition:transform .15s}
+.sw input:checked:not(:disabled){background:var(--strip)}
+.sw input:checked::after{transform:translateX(18px)}
+.sw input:checked:not(:disabled)::after{background:#fff}
+.note{font-size:13px;color:var(--muted);margin:0}
+#hillnote{min-height:3.1em}
+.how{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;border-top:1px solid var(--line)}
+.how h2{font-size:32px;margin-bottom:18px}
+.tech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:0;padding:0;list-style:none}
+.tech h3{font-size:18px;margin-bottom:4px}
+.tech p{margin:0;font-size:15px;color:var(--muted)}
+.bars{display:grid;gap:14px;align-content:start}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.bar .tr{height:26px;background:var(--panel);border:1px solid var(--line)}
+.bar .fl{height:100%;background:var(--strip)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:860px){.lab,.how{grid-template-columns:minmax(0,1fr)}.fig{max-width:100%}.say{min-height:0}}
+@media(max-width:600px){.tech{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.steps button{font-size:13px}}
+.embed .strip,.embed .how,.embed footer{display:none}
+.embed main.band{padding:12px}
+.embed .fig{max-width:none}
+@media(max-width:400px){.steps{gap:4px}.steps button{font-size:12px;padding:6px 2px}}
+@media(prefers-reduced-motion:reduce){.sw input,.sw input::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="strip band"><div class="wrap">
+  <h1>2.5D navigation mesh</h1>
+  <p>The triangulation and funnel I wrote in C++ for a game AI research project, ported to JavaScript so you can build a mesh step by step.</p>
+</div></header>
+
+<main class="band"><div class="wrap lab">
+  <div class="figcol">
+    <div class="steps" id="steps" role="group" aria-label="Build step"></div>
+    <div class="fig" id="fig"><canvas id="cv" role="img" aria-label="Map with walls, the navigation mesh, and a path from the start S to the goal G."></canvas></div>
+    <div class="legend" id="legend"></div>
+    <p class="hint">Drag S or G to move them. Click or drag on the map to draw or erase walls.</p>
+  </div>
+
+  <aside class="panel">
+    <div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <p class="say" id="say"></p>
+    </div>
+    <dl class="stats">
+      <div><dt>Triangles</dt><dd id="s-tri"></dd></div>
+      <div><dt>Portals</dt><dd id="s-por"></dd></div>
+      <div><dt>Average smallest angle</dt><dd id="s-ang"></dd></div>
+      <div><dt>Triangles under 15°</dt><dd id="s-thin"></dd></div>
+      <div><dt>Midpoint path</dt><dd id="s-mid"></dd></div>
+      <div><dt>Funnel path</dt><dd id="s-fun"></dd></div>
+    </dl>
+    <div class="seg">
+      <button class="btn primary" id="play">Play the build</button>
+      <button class="btn" id="walk">Walk the path</button>
+      <button class="btn" id="reset">Reset map</button>
+    </div>
+    <div class="ctl"><h2 id="maps-h">Map</h2><div class="seg" id="maps" role="group" aria-labelledby="maps-h"></div></div>
+    <div class="ctl">
+      <h2 id="hills-h">Hills</h2>
+      <div class="seg" id="hills" role="group" aria-labelledby="hills-h"></div>
+      <label class="sw"><input type="checkbox" id="climb" checked>A* counts the distance walked over the hills</label>
+      <p class="note" id="hillnote"></p>
+    </div>
+  </aside>
+</div></main>
+
+<section class="band"><div class="wrap how">
+  <div>
+    <h2>How it works</h2>
+    <ul class="tech">
+      <li><h3>Outline</h3><p>Every cell side between floor and wall becomes an arrow with the floor on its right. Following the arrows closes them into loops: clockwise for the outer border, counter-clockwise for holes.</p></li>
+      <li><h3>Bridges</h3><p>Ear clipping needs one loop, so each hole is joined to the outer loop with a zero-width cut. The cut later becomes a portal that agents can walk through.</p></li>
+      <li><h3>Ear clipping</h3><p>Three corners in a row are cut off as a triangle when the middle corner points outward and no other corner is inside. Each cut removes one corner.</p></li>
+      <li><h3>Delaunay flips</h3><p>Two triangles that share an edge swap their diagonal when the far corner is inside the circle through the other three. Wall edges belong to one triangle, so they never move.</p></li>
+      <li><h3>A* on portals</h3><p>Every shared edge is a portal, and its midpoint is a node in the graph. A* returns the portals it crossed.</p></li>
+      <li><h3>Funnel</h3><p>The path is pulled tight through those portals, so it only bends at wall corners. This is Mikko Mononen's simple stupid funnel algorithm, also used in Detour.</p></li>
+      <li><h3>Hills</h3><p>Perlin noise gives every point a height. The mesh stays flat, and only the cost of a move changes: it is the distance walked over the surface, sampled every quarter cell.</p></li>
+    </ul>
+  </div>
+  <div class="bars">
+    <h2>Measured in C++</h2>
+    <p class="note" style="margin-top:-8px">Path length after the funnel, as a share of the path through portal midpoints, using the same portal graph as this demo. Average over the three big benchmark maps, for the three mesh builders my team wrote.</p>
+    <div class="bar"><span>Triangulation</span><div class="tr"><div class="fl" style="width:79%"></div></div><b>79%</b></div>
+    <div class="bar"><span>Wavefront</span><div class="tr"><div class="fl" style="width:86%"></div></div><b>86%</b></div>
+    <div class="bar"><span>Rectangles</span><div class="tr"><div class="fl" style="width:97%"></div></div><b>97%</b></div>
+    <p class="note">The funnel takes 1 to 3 microseconds per path on those maps.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Built with Donghwan Kim, who wrote the wavefront builder and the Perlin height map, and Arvind Nambakam, who wrote the rectangle builder. The original runs on DigiPen's Rabin Engine. Rooms, Scatter, Diagonals and Maze are course test maps.</div></footer>
+
+<script>
+/* ---- Navmesh core: a JavaScript port of NavMeshTriangulation.cpp, PortalGraph.cpp,
+   PathFunnel.cpp and HeightField.cpp. Same axes as the C++: x = row (down), y = column (right). ---- */
+const Nav=(()=>{
+const orient=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+const same=(a,b)=>a.x===b.x&&a.y===b.y;
+const inTri=(p,a,b,c)=>orient(a,b,p)<=0&&orient(b,c,p)<=0&&orient(c,a,p)<=0;
+
+/* Stage 1: flood fill the floor into connected components */
+function components(isWall,W,H){
+  const comp=new Int32Array(W*H).fill(-1);let n=0;
+  for(let s=0;s<W*H;s++){
+    if(comp[s]>=0||isWall((s/W)|0,s%W))continue;
+    const q=[s];comp[s]=n;
+    while(q.length){const i=q.pop(),r=(i/W)|0,c=i%W;
+      for(const [dr,dc] of [[-1,0],[0,-1],[0,1],[1,0]]){const R=r+dr,C=c+dc;
+        if(!isWall(R,C)&&comp[R*W+C]<0){comp[R*W+C]=n;q.push(R*W+C)}}}
+    n++;
+  }
+  return {comp,n};
+}
+
+/* Stage 2: one directed edge per wall side (floor on the right), chained into closed loops */
+function outlines(isWall,W,H,comp){
+  const edges=[],out=Array.from({length:(H+1)*(W+1)},()=>[]);
+  const add=(fr,fc,tr,tc,cell)=>{out[fr*(W+1)+fc].push(edges.length);edges.push({fr,fc,tr,tc,cell,used:false})};
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+    if(isWall(r,c))continue;
+    const cell=r*W+c;
+    if(isWall(r-1,c))add(r,c,r,c+1,cell);
+    if(isWall(r,c+1))add(r,c+1,r+1,c+1,cell);
+    if(isWall(r+1,c))add(r+1,c+1,r+1,c,cell);
+    if(isWall(r,c-1))add(r+1,c,r,c,cell);
+  }
+  const nextEdge=i=>{
+    const e=edges[i],cands=out[e.tr*(W+1)+e.tc];
+    if(cands.length<2)return cands[0];
+    const dr=e.tr-e.fr,dc=e.tc-e.fc;
+    for(const k of cands){const f=edges[k];if(dr*(f.tc-f.fc)-dc*(f.tr-f.fr)<0)return k}
+    return cands[0];
+  };
+  const loops=[];
+  for(let s=0;s<edges.length;s++){
+    if(edges[s].used)continue;
+    const pts=[];let cur=s;
+    do{const e=edges[cur];e.used=true;pts.push({x:e.fr,y:e.fc,id:e.fr*(W+1)+e.fc});cur=nextEdge(cur)}while(cur!==s);
+    const n=pts.length,kept=pts.filter((p,i)=>orient(pts[(i-1+n)%n],p,pts[(i+1)%n])!==0);
+    let area2=0;
+    kept.forEach((a,i)=>{const b=kept[(i+1)%kept.length];area2+=a.x*b.y-b.x*a.y});
+    loops.push({pts:kept,isHole:area2>0,comp:comp[edges[s].cell]});
+  }
+  return loops;
+}
+
+/* Stage 4: join every hole to its outer loop with a zero-width bridge (Eberly) */
+function inTriAny(p,a,b,c){
+  const d1=orient(a,b,p),d2=orient(b,c,p),d3=orient(c,a,p);
+  if(p.x<Math.min(a.x,b.x,c.x)||p.x>Math.max(a.x,b.x,c.x)||p.y<Math.min(a.y,b.y,c.y)||p.y>Math.max(a.y,b.y,c.y))return false;
+  return !((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0));
+}
+function locallyInside(L,j,m){
+  const n=L.length,b=L[(j-1+n)%n],p=L[j],a=L[(j+1)%n];
+  return orient(b,p,a)<0?orient(b,p,m)<0&&orient(p,a,m)<0:orient(b,p,m)<0||orient(p,a,m)<0;
+}
+const bottom=h=>{let m=0;for(let i=1;i<h.length;i++)if(h[i].x>h[m].x)m=i;return m};
+function bridgeHole(L,hole,bridges){
+  const mi=bottom(hole),M=hole[mi],n=L.length;
+  let hx=Infinity,he=-1;
+  for(let i=0;i<n;i++){const A=L[i],B=L[(i+1)%n];
+    if((A.y>M.y)===(B.y>M.y))continue;
+    const x=A.x+(M.y-A.y)*(B.x-A.x)/(B.y-A.y);
+    if(x>=M.x&&x<hx){hx=x;he=i}}
+  if(he<0)return;
+  const hit={x:hx,y:M.y},ia=he,ib=(he+1)%n;
+  const guess=same(L[ia],hit)?ia:same(L[ib],hit)?ib:(L[ia].x>L[ib].x?ia:ib),P=L[guess];
+  let blocker=-1,bestA=1e30,bestD=1e30;
+  for(let j=0;j<n;j++){
+    if(j===guess||same(L[j],P))continue;
+    if(orient(L[(j-1+n)%n],L[j],L[(j+1)%n])<=0||!inTriAny(L[j],M,hit,P))continue;
+    const a=Math.atan2(Math.abs(L[j].y-M.y),L[j].x-M.x),d=Math.hypot(L[j].x-M.x,L[j].y-M.y);
+    if(a<bestA-1e-12||(Math.abs(a-bestA)<=1e-12&&d<bestD)){bestA=a;bestD=d;blocker=j}
+  }
+  let p=blocker>=0?blocker:guess;
+  for(let j=0;j<n;j++)if(same(L[j],L[p])&&locallyInside(L,j,M)){p=j;break}
+  const walk=hole.map((_,s)=>hole[(mi+s)%hole.length]);
+  walk.push(hole[mi],L[p]);
+  bridges.push([M,L[p]]);
+  L.splice(p+1,0,...walk);
+}
+function mergeHoles(loops,n,bridges){
+  const merged=Array.from({length:n},()=>[]),holes=Array.from({length:n},()=>[]);
+  for(const l of loops)if(l.isHole)holes[l.comp].push(l.pts);else merged[l.comp]=l.pts.slice();
+  holes.forEach((hs,k)=>hs.sort((a,b)=>b[bottom(b)].x-a[bottom(a)].x).forEach(h=>bridgeHole(merged[k],h,bridges)));
+  return merged;
+}
+
+/* Stage 5: ear clipping */
+function earClip(P){
+  const n=P.length,tris=[],prev=P.map((_,i)=>(i+n-1)%n),next=P.map((_,i)=>(i+1)%n);
+  const convex=i=>orient(P[prev[i]],P[i],P[next[i]])<0;
+  const isEar=i=>{
+    if(!convex(i))return false;
+    const a=P[prev[i]],b=P[i],c=P[next[i]];
+    for(let j=next[next[i]];j!==prev[i];j=next[j]){
+      if(convex(j)||same(P[j],a)||same(P[j],b)||same(P[j],c))continue;
+      if(inTri(P[j],a,b,c))return false;
+    }
+    return true;
+  };
+  let left=n,i=0;
+  while(left>3){
+    let tries=0;
+    while(!isEar(i)){i=next[i];if(++tries>left)return tris}
+    tris.push([prev[i],i,next[i]]);
+    next[prev[i]]=next[i];prev[next[i]]=prev[i];i=next[i];left--;
+  }
+  if(n>=3)tris.push([prev[i],i,next[i]]);
+  return tris;
+}
+
+/* Stage 6: Delaunay flips. Wall edges have one owner, so they never flip. */
+const KEY=2**26;
+const edgeKey=(P,u,v)=>{const a=P[u].id,b=P[v].id;return a<b?a*KEY+b:b*KEY+a};
+function inCircle(a,b,c,d){
+  const ax=a.x-d.x,ay=a.y-d.y,bx=b.x-d.x,by=b.y-d.y,cx=c.x-d.x,cy=c.y-d.y;
+  const a2=ax*ax+ay*ay,b2=bx*bx+by*by,c2=cx*cx+cy*cy;
+  return ax*(by*c2-b2*cy)-ay*(bx*c2-b2*cx)+a2*(bx*cy-by*cx);
+}
+function flips(P,tris){
+  const own=new Map(),log=[];
+  const add=t=>{for(let k=0;k<3;k++){const e=edgeKey(P,tris[t][k],tris[t][(k+1)%3]);let s=own.get(e);if(!s)own.set(e,s=[-1,-1]);s[s[0]<0?0:1]=t}};
+  const del=t=>{for(let k=0;k<3;k++){const s=own.get(edgeKey(P,tris[t][k],tris[t][(k+1)%3]));if(s)s[s[0]===t?0:1]=-1}};
+  tris.forEach((_,t)=>add(t));
+  const todo=[];
+  for(const [k,s] of own)if(s[0]>=0&&s[1]>=0)todo.push(k);
+  for(let guard=0;todo.length&&guard<1e6;guard++){
+    const k=todo.pop(),s=own.get(k);
+    if(!s||s[0]<0||s[1]<0)continue;
+    const [t1,t2]=s,T=tris[t1];
+    let e=0;while(e<3&&edgeKey(P,T[e],T[(e+1)%3])!==k)e++;
+    if(e===3)continue;
+    const a=T[e],b=T[(e+1)%3],c=T[(e+2)%3];
+    let d=-1;
+    for(const v of tris[t2])if(P[v].id!==P[a].id&&P[v].id!==P[b].id)d=v;
+    if(d<0||P[d].id===P[c].id)continue;
+    if(!(inCircle(P[a],P[c],P[b],P[d])>1e-9&&orient(P[a],P[d],P[c])<0&&orient(P[d],P[b],P[c])<0))continue;
+    del(t1);del(t2);
+    tris[t1]=[a,d,c];tris[t2]=[d,b,c];
+    add(t1);add(t2);
+    log.push([t1,tris[t1],t2,tris[t2]]);
+    todo.push(edgeKey(P,a,d),edgeKey(P,d,b),edgeKey(P,b,c),edgeKey(P,c,a));
+  }
+  return log;
+}
+
+/* All stages, then Stage 7: shared edges become portals, and every floor cell learns its triangle */
+function build(walls,W,H){
+  const isWall=(r,c)=>r<0||c<0||r>=H||c>=W||!!walls[r*W+c];
+  const {comp,n}=components(isWall,W,H);
+  const loops=outlines(isWall,W,H,comp),bridges=[];
+  const merged=mergeHoles(loops,n,bridges);
+  const P=[],ears=[];
+  for(const L of merged){const base=P.length;for(const t of earClip(L))ears.push(t.map(i=>i+base));P.push(...L)}
+  const tris=ears.map(t=>t.slice()),flipLog=flips(P,tris);
+  const portals=[],polyPortals=tris.map(()=>[]),first=new Map();
+  tris.forEach((T,t)=>{for(let k=0;k<3;k++){const u=T[k],v=T[(k+1)%3],key=edgeKey(P,u,v),o=first.get(key);
+    if(o){const id=portals.length;portals.push({left:P[o.u],right:P[o.v],a:o.t,b:t,mid:{x:(P[u].x+P[v].x)/2,y:(P[u].y+P[v].y)/2}});polyPortals[o.t].push(id);polyPortals[t].push(id)}
+    else first.set(key,{t,u,v})}});
+  const cellToPoly=new Int32Array(W*H).fill(-1);
+  tris.forEach((T,t)=>{const [a,b,c]=T.map(i=>P[i]);
+    const r0=Math.max(0,Math.ceil(Math.min(a.x,b.x,c.x)-.5)),r1=Math.min(H-1,Math.floor(Math.max(a.x,b.x,c.x)-.5));
+    const c0=Math.max(0,Math.ceil(Math.min(a.y,b.y,c.y)-.5)),c1=Math.min(W-1,Math.floor(Math.max(a.y,b.y,c.y)-.5));
+    for(let r=r0;r<=r1;r++)for(let q=c0;q<=c1;q++){const i=r*W+q;
+      if(!walls[i]&&cellToPoly[i]<0&&inTri({x:r+.5,y:q+.5},a,b,c))cellToPoly[i]=t}});
+  return {W,H,P,loops,bridges,ears,tris,flipLog,portals,polyPortals,cellToPoly,comp};
+}
+function minAngle(P,T){
+  const [a,b,c]=T.map(i=>P[i]);
+  const ang=(p,q,r)=>{const ux=q.x-p.x,uy=q.y-p.y,vx=r.x-p.x,vy=r.y-p.y;return Math.atan2(Math.abs(ux*vy-uy*vx),ux*vx+uy*vy)*180/Math.PI};
+  return Math.min(ang(a,b,c),ang(b,c,a),ang(c,a,b));
+}
+
+/* A* over the portal graph: every portal midpoint is a node, linked to the other portals of its two triangles */
+function search(m,start,goal,cost){
+  const sp=m.cellToPoly[Math.floor(start.x)*m.W+Math.floor(start.y)],gp=m.cellToPoly[Math.floor(goal.x)*m.W+Math.floor(goal.y)];
+  if(sp==null||gp==null||sp<0||gp<0)return null;
+  if(sp===gp)return {portals:[],points:[start,goal],expanded:1,startPoly:sp};
+  const N=m.portals.length,G=N,g=new Float64Array(N+1).fill(Infinity),par=new Int32Array(N+1).fill(-1),done=new Uint8Array(N+1);
+  const pos=i=>i===G?goal:m.portals[i].mid,heur=i=>{const p=pos(i);return Math.hypot(p.x-goal.x,p.y-goal.y)};
+  const heap=[];
+  const push=(f,i)=>{let k=heap.length;heap.push([f,i]);while(k){const q=(k-1)>>1;if(heap[q][0]<=f)break;heap[k]=heap[q];k=q}heap[k]=[f,i]};
+  const pop=()=>{const top=heap[0],x=heap.pop(),n=heap.length;if(n){let k=0;for(;;){let c=2*k+1;if(c>=n)break;if(c+1<n&&heap[c+1][0]<heap[c][0])c++;if(heap[c][0]>=x[0])break;heap[k]=heap[c];k=c}heap[k]=x}return top[1]};
+  const relax=(from,base,to)=>{const n=base+cost(from,pos(to));if(n<g[to]-1e-12){g[to]=n;push(n+heur(to),to);return true}return false};
+  for(const j of m.polyPortals[sp])relax(start,0,j);
+  let expanded=0;
+  while(heap.length){
+    const i=pop();if(done[i])continue;done[i]=1;expanded++;
+    if(i===G){
+      const ids=[];for(let k=par[G];k>=0;k=par[k])ids.push(k);ids.reverse();
+      return {portals:ids,points:[start,...ids.map(k=>m.portals[k].mid),goal],expanded,startPoly:sp};
+    }
+    const p=m.portals[i];
+    for(const poly of [p.a,p.b]){
+      for(const j of m.polyPortals[poly])if(j!==i&&!done[j]&&relax(p.mid,g[i],j))par[j]=i;
+      if(poly===gp&&relax(p.mid,g[i],G))par[G]=i;
+    }
+  }
+  return null;
+}
+
+/* The funnel (Mononen's simple stupid funnel algorithm) */
+function corridor(m,start,goal,startPoly,ids){
+  const gates=[{left:start,right:start}],polys=[startPoly];
+  const touches=(p,t)=>p.a===t||p.b===t;
+  const inside=(t,p)=>{const [a,b,c]=m.tris[t].map(i=>m.P[i]);return inTriAny(p,a,b,c)};
+  let cur=startPoly;
+  for(let k=0;k<ids.length;k++){
+    const p=m.portals[ids[k]];
+    if(!touches(p,cur))return null;
+    const next=p.a===cur?p.b:p.a;
+    let crossed;
+    if(k+1<ids.length){const q=m.portals[ids[k+1]];if(touches(q,next))crossed=true;else if(touches(q,cur))crossed=false;else return null}
+    else crossed=inside(next,goal)||!inside(cur,goal);
+    if(!crossed)continue;
+    const T=m.tris[cur].map(i=>m.P[i]),mid={x:(T[0].x+T[1].x+T[2].x)/3,y:(T[0].y+T[1].y+T[2].y)/3};
+    gates.push(orient(p.left,p.right,mid)>0?{left:p.right,right:p.left}:{left:p.left,right:p.right});
+    cur=next;polys.push(cur);
+  }
+  gates.push({left:goal,right:goal});
+  return {gates,polys};
+}
+function pullString(gates){
+  const out=[gates[0].left];
+  let apex=out[0],left=apex,right=apex,ai=0,li=0,ri=0,budget=gates.length**2+16;
+  const distSq=(p,a,b)=>{const x=b.x-a.x,y=b.y-a.y,l=x*x+y*y,t=l?Math.min(1,Math.max(0,((p.x-a.x)*x+(p.y-a.y)*y)/l)):0;return (p.x-a.x-t*x)**2+(p.y-a.y-t*y)**2};
+  const bend=(pt,i)=>{apex=pt;ai=i;if(!same(out[out.length-1],pt))out.push(pt);left=right=pt;li=ri=i};
+  for(let i=1;i<gates.length;i++){
+    if(budget--===0)return null;
+    const L=gates[i].left,R=gates[i].right;
+    if(i===1&&distSq(apex,L,R)<1e-6)continue;
+    if(orient(apex,right,R)>=0){
+      if(same(apex,right)||orient(apex,left,R)<0){right=R;ri=i}
+      else{bend(left,li);i=ai;continue}
+    }
+    if(orient(apex,left,L)<=0){
+      if(same(apex,left)||orient(apex,right,L)>0){left=L;li=i}
+      else{bend(right,ri);i=ai;continue}
+    }
+  }
+  const goal=gates[gates.length-1].left;
+  if(!same(out[out.length-1],goal))out.push(goal);
+  return out;
+}
+function funnel(m,start,goal,res){
+  const c=corridor(m,start,goal,res.startPoly,res.portals);if(!c)return null;
+  const p=pullString(c.gates);if(!p)return null;
+  const kept=[p[0]];
+  for(let i=1;i+1<p.length;i++)if(orient(kept[kept.length-1],p[i],p[i+1])!==0)kept.push(p[i]);
+  if(p.length>1)kept.push(p[p.length-1]);
+  return {points:kept,polys:c.polys};
+}
+
+/* Donghwan Kim's height map: two octaves of Perlin noise, one height per grid corner */
+function heightField(W,H,amplitude,wavelength,seed){
+  const perm=Array.from({length:256},(_,i)=>i);
+  let s=(Math.imul(seed,9973)+1)>>>0;
+  const rnd=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),1|t);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296};
+  for(let i=255;i>0;i--){const j=Math.floor(rnd()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]]}
+  const p=i=>perm[i&255],q=.7071,D=[[1,0],[-1,0],[0,1],[0,-1],[q,q],[-q,q],[q,-q],[-q,-q]];
+  const fade=t=>t*t*t*(t*(t*6-15)+10),lerp=(a,b,t)=>a+(b-a)*t,grad=(h,x,y)=>D[h&7][0]*x+D[h&7][1]*y;
+  const noise=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),u=x-X,v=y-Y,a=p(X)+Y,b=p(X+1)+Y;
+    return lerp(lerp(grad(p(a),u,v),grad(p(b),u-1,v),fade(u)),lerp(grad(p(a+1),u,v-1),grad(p(b+1),u-1,v-1),fade(u)),fade(v))};
+  const h=new Float32Array((H+1)*(W+1)),inv=1/wavelength;
+  for(let r=0;r<=H;r++)for(let c=0;c<=W;c++)
+    h[r*(W+1)+c]=amplitude*(noise(c*inv+.37,r*inv+.61)+.5*noise(2*c*inv+5.1,2*r*inv+3.3))/1.05;
+  const at=(x,y)=>{x=Math.min(Math.max(x,0),H-1e-4);y=Math.min(Math.max(y,0),W-1e-4);
+    const r=x|0,c=y|0,u=y-c,v=x-r,i=r*(W+1)+c,j=i+W+1;
+    return lerp(h[i]+(h[i+1]-h[i])*u,h[j]+(h[j+1]-h[j])*u,v)};
+  /* a move costs the distance walked over the surface, sampled every quarter cell */
+  const walk=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),n=Math.max(1,Math.ceil(len/.25)),ds=len/n;
+    let sum=0,prev=at(a.x,a.y);
+    for(let i=1;i<=n;i++){const z=at(a.x+dx*i/n,a.y+dy*i/n);sum+=Math.hypot(ds,z-prev);prev=z}
+    return sum};
+  return {h,at,walk,max:Math.max(...h),min:Math.min(...h)};
+}
+const flat=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const pathLength=(pts,cost)=>{let s=0;for(let i=1;i<pts.length;i++)s+=cost(pts[i-1],pts[i]);return s};
+return {build,search,funnel,heightField,minAngle,flat,pathLength};
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const rects=(W,H,rs)=>{const a=new Uint8Array(W*H);for(const [c0,r0,w,h] of rs)for(let r=r0;r<r0+h;r++)for(let c=c0;c<c0+w;c++)a[r*W+c]=1;return a};
+const rle=(n,s)=>{const a=new Uint8Array(n*n);let i=0,v=0;for(const run of s.split(',')){const k=parseInt(run,36);if(v)a.fill(1,i,i+k);i+=k;v^=1}return a};
+/* s and g are [row, column] cells */
+const MAPS=[
+  {name:'Pillars',w:20,s:[17,1],g:[2,18],make:()=>rects(20,20,[[3,11,3,4],[8,14,5,2],[7,4,2,6],[12,7,4,4],[13,1,2,4],[16,14,1,6],[2,3,3,3]])},
+  {name:'Hill route',w:20,s:[15,1],g:[7,18],hills:2,make:()=>rects(20,20,[[4,9,8,8]])},
+  {name:'Rooms',w:20,s:[18,15],g:[16,1],make:()=>rle(20,'0,l,b,1,6,2,6,4,1,1,4,1,1,2,5,1,5,1,4,1,1,2,4,1,9,3,1,2,3,1,3,1,5,1,2,1,1,2,2,1,3,1,1,5,3,1,1,2,1,1,3,1,a,1,1,3,3,1,b,1,1,2,3,1,c,1,1,2,2,1,d,1,1,2,1,1,e,1,1,2,i,2,g,1,1,2,1,4,1,9,1,4,3,1,8,1,5,2,3,1,e,2,3,1,8,1,5,2,3,1,8,1,5,l')},
+  {name:'Scatter',w:20,s:[19,0],g:[1,19],make:()=>rle(20,'5,1,4,1,5,1,6,1,n,1,c,1,3,1,7,1,d,1,8,1,6,1,f,1,1,1,8,1,e,1,8,1,c,1,c,2,7,1,7,1,5,1,2,1,5,1,f,1,c,1,3,1,d,1,3,1,5,1,3,1,d,1,8,1,5,1,1,1,5,1,g,1,d,1,3,1,m,1,4,1,6,1,2,1,2,1,4,1,4,1,4')},
+  {name:'Diagonals',w:20,s:[16,18],g:[0,0],make:()=>rle(20,'6,1,5,1,5,1,2,1,3,1,3,1,2,1,2,1,4,1,3,1,3,1,2,1,5,1,5,1,3,1,2,1,2,1,5,1,2,1,3,1,2,1,6,1,4,1,3,1,2,1,5,1,3,1,5,1,2,1,f,1,2,1,9,1,1,1,3,1,2,1,e,2,2,1,4,1,3,1,9,1,6,1,1,1,i,1,7,1,1,3,1,1,1,1,2,1,1,1,4,1,5,1,2,1,2,1,3,1,1,1,1,1,5,1,1,1,1,1,7,1,4,1,2,1,c,1,6,1,2,1,9,1,2,1,6,1,9,1,1,1,2,8,6,1,1,1,j,1,2')},
+  {name:'Maze',w:40,s:[25,0],g:[14,39],make:()=>rle(40,'6,1,5,1,5,1,7,1,5,1,5,1,2,1,3,1,3,1,2,1,2,1,5,1,3,1,3,1,2,1,2,1,4,1,3,1,3,1,2,1,5,1,2,1,3,1,3,1,2,1,5,1,5,1,3,1,2,1,2,1,5,1,3,1,3,1,2,1,2,1,5,1,2,1,3,1,2,1,6,1,5,1,3,1,2,1,6,1,4,1,3,1,2,1,5,1,3,1,2,1,3,1,2,1,5,1,3,1,5,1,2,1,g,1,2,1,f,1,2,1,9,1,1,1,4,1,2,1,9,1,1,1,3,1,2,1,g,1,2,1,e,2,2,1,4,1,3,1,6,2,2,1,4,1,3,1,9,1,6,1,1,1,a,1,6,1,1,1,i,1,7,1,b,1,7,1,1,3,1,1,1,1,2,1,1,1,4,1,3,3,1,1,1,1,2,1,1,1,4,1,5,1,2,1,2,1,3,1,1,1,1,1,5,1,2,1,2,1,3,1,1,1,1,1,5,1,1,1,1,1,7,1,7,1,1,1,1,1,7,1,4,1,2,1,c,1,3,1,2,1,c,1,6,1,2,1,9,1,2,1,3,1,2,1,9,1,2,1,6,1,9,1,1,1,7,1,9,1,1,1,2,8,6,1,1,1,3,8,6,1,1,1,j,1,j,1,8,1,5,1,5,1,7,1,5,1,5,1,2,1,3,1,3,1,2,1,2,1,5,1,3,1,3,1,2,1,2,1,4,1,3,1,3,1,2,1,5,1,2,1,3,1,3,1,2,1,5,1,5,1,3,1,2,1,2,1,5,1,3,1,3,1,2,1,2,1,5,1,2,1,3,1,2,1,6,1,5,1,3,1,2,1,6,1,4,1,3,1,2,1,5,1,3,1,2,1,3,1,2,1,5,1,3,1,5,1,2,1,g,1,2,1,f,1,2,1,9,1,1,1,4,1,2,1,9,1,1,1,3,1,2,1,g,1,2,1,e,2,2,1,4,1,3,1,6,2,2,1,4,1,3,1,9,1,6,1,1,1,a,1,6,1,1,1,i,1,7,1,b,1,7,1,1,3,1,1,1,1,2,1,1,1,4,1,3,3,1,1,1,1,2,1,1,1,4,1,5,1,2,1,2,1,3,1,1,1,1,1,5,1,2,1,2,1,3,1,1,1,1,1,5,1,1,1,1,1,7,1,7,1,1,1,1,1,7,1,4,1,2,1,c,1,3,1,2,1,c,1,6,1,2,1,9,1,2,1,3,1,2,1,9,1,2,1,6,1,9,1,1,1,7,1,9,1,1,1,2,8,6,1,1,1,3,8,6,1,1,1,j,1,j,1,2')},
+];
+const HILLS=[['Off'],['Rolling',4,16],['Rough',4,6]];
+const STEPS=[
+  {name:'Outline',ms:1300,say:'Every border between floor and wall is traced into closed loops. The outer border is orange, and a wall standing in the middle of the floor leaves a pink hole.'},
+  {name:'Bridges',ms:900,say:'Ear clipping needs a single loop, so every hole is joined to the outer border with a zero-width cut. The cut is not a wall: agents can walk across it.'},
+  {name:'Ear clipping',ms:2200,say:'Three corners in a row are cut off as a triangle when nothing but floor is inside. It repeats until only triangles are left. The thin ones are shaded pink.'},
+  {name:'Delaunay flips',ms:2200,say:'Two triangles that share an edge swap their diagonal when that gives fatter triangles. The walls never move, and the number of triangles stays the same.'},
+  {name:'Path',ms:1200,say:'A* searches the portals, the edges that two triangles share, so its path runs through their midpoints. The funnel pulls it tight, and the path only bends at wall corners.'},
+];
+const THIN=15,LAST=STEPS.length-1;
+const S={map:0,step:LAST,prog:1,hills:0,climb:true};
+let W,H,walls,start,goal,mesh,hf,route,other,walkers=null,raf=0,C={};
+const fig=$('fig'),cv=$('cv'),ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- data ---- */
+const at=c=>({x:c[0]+.5,y:c[1]+.5});
+function solve(cost){
+  const r=Nav.search(mesh,at(start),at(goal),cost);if(!r)return null;
+  const f=Nav.funnel(mesh,at(start),at(goal),r);
+  return {mid:r.points,portals:r.portals,fun:f?f.points:r.points,polys:f?f.polys:[r.startPoly]};
+}
+const measure=()=>hf?hf.walk:Nav.flat;
+function findRoute(){
+  route=solve(hf&&S.climb?hf.walk:Nav.flat);other=null;
+  if(hf&&route&&S.climb){const o=solve(Nav.flat),d=Nav.pathLength(o.fun,hf.walk)-Nav.pathLength(route.fun,hf.walk);if(Math.abs(d)>1e-6)other=o}
+  readout();draw();
+}
+function rebuild(){mesh=Nav.build(walls,W,H);findRoute()}
+function setHills(i){S.hills=i;const h=HILLS[i];hf=i?Nav.heightField(W,H,h[1],h[2],7):null;hillImg=null;press('hills',i);$('climb').disabled=!i}
+function loadMap(i){
+  stop();const m=MAPS[i];S.map=i;W=H=m.w;walls=m.make();start=m.s.slice();goal=m.g.slice();
+  press('maps',i);setHills(m.hills||0);rebuild();
+}
+
+/* ---- readout ---- */
+const press=(id,i)=>[...$(id).children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+const avg=ts=>ts.reduce((s,t)=>s+Nav.minAngle(mesh.P,t),0)/ts.length;
+function readout(){
+  const st=STEPS[S.step],lost=S.step===LAST&&!route,ts=S.step===2?mesh.ears:mesh.tris,none='–';
+  $('status').textContent=lost?'No path':st.name;$('status').classList.toggle('bad',lost);
+  $('say').textContent=lost?'The walls separate the start from the goal, so A* runs out of portals to search. Erase a wall or move S or G to connect them.':st.say;
+  const cut=S.step>=2&&ts.length;
+  $('s-tri').textContent=cut?ts.length.toLocaleString('en'):none;
+  $('s-por').textContent=cut?mesh.portals.length.toLocaleString('en'):none;
+  $('s-ang').textContent=cut?avg(ts).toFixed(1)+'°':none;
+  $('s-thin').textContent=cut?ts.filter(t=>Nav.minAngle(mesh.P,t)<THIN).length:none;
+  const on=S.step===LAST&&route,len=p=>Nav.pathLength(p,measure()).toFixed(1)+' cells';
+  $('s-mid').textContent=on?len(route.mid):none;$('s-fun').textContent=on?len(route.fun):none;
+  $('walk').disabled=!on;
+  let n='Off: the floor is flat.';
+  if(hf){
+    n='Path lengths above are the distance walked over the hills.';
+    if(on&&S.climb){
+      if(other){const r=(f)=>100*(Nav.pathLength(route.fun,f)/Nav.pathLength(other.fun,f)-1),a=r(Nav.flat),b=r(hf.walk),w=v=>`${Math.abs(v).toFixed(1)}% ${v>0?'longer':'shorter'}`;
+        n=`Compared with the route that ignores the hills, this one is ${w(a)} on the map and ${w(b)} to walk.`}
+      else n='For this start and goal, counting the hills gives the same route as ignoring them.';
+    }
+  }
+  $('hillnote').textContent=n;
+  legend();
+}
+const sw=(c,t,k='')=>`<span><i class="${k}" style="${k==='ds'?'border-color':'background'}:var(--${c})"></i>${t}</span>`;
+function legend(){
+  const L=[[sw('outer','Outer border','ln'),sw('hole','Hole','ln')],[sw('outer','Outline','ln'),sw('hole','Bridge','ds')],
+    [sw('tri','Triangle'),sw('thin','Angle under 15°')],[sw('tri','Triangle'),sw('thin','Angle under 15°')],
+    [sw('muted','Through midpoints','ds'),sw('path','After the funnel','ln'),...(hf?[]:[sw('hot','Triangles crossed')])]][S.step];
+  $('legend').innerHTML=[sw('wall','Wall'),...L,...(hf?[sw('high','Higher ground')]:[]),...(S.step===LAST&&other?[sw('ink','Ignoring the hills','ln')]:[])].join('');
+}
+
+/* ---- drawing ---- */
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+function readColors(){
+  for(const k of ['bg','ink','muted','cell','wall','grid','tri','edge','thin','hot','outer','hole','path','high','ring','strip']){probe.style.color=`var(--${k})`;C[k]=getComputedStyle(probe).color}
+  hillImg=null;draw();
+}
+let hillImg=null;
+function hillImage(){
+  const q=6,c=document.createElement('canvas');c.width=W*q;c.height=H*q;
+  const x=c.getContext('2d'),im=x.createImageData(c.width,c.height),[r,g,b]=C.high.match(/[\d.]+/g).map(Number);
+  for(let i=0;i<c.height;i++)for(let j=0;j<c.width;j++){const t=(hf.at((i+.5)/q,(j+.5)/q)-hf.min)/(hf.max-hf.min),k=4*(i*c.width+j);
+    im.data[k]=r;im.data[k+1]=g;im.data[k+2]=b;im.data[k+3]=215*Math.floor(t*8)/7.5}
+  x.putImageData(im,0,0);return c;
+}
+const geom=()=>{const d=window.devicePixelRatio||1,pad=8*d,cs=(cv.width-2*pad)/W;return {d,pad,cs,X:p=>pad+p.y*cs,Y:p=>pad+p.x*cs}};
+function draw(){
+  if(!mesh||!C.ink||!cv.width)return;
+  const {d,pad,cs,X,Y}=geom(),st=S.step,t=S.prog,fine=W>24?.6:1;
+  const line=(pts,color,w,close,dash)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p),Y(p)):ctx.moveTo(X(p),Y(p)));if(close)ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=w*d;ctx.setLineDash(dash?dash.map(v=>v*d):[]);ctx.stroke();ctx.setLineDash([])};
+  const part=(pts,f)=>{ /* the first fraction f of a polyline */
+    if(f>=1)return pts;let left=Nav.pathLength(pts,Nav.flat)*f;const out=[pts[0]];
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=Nav.flat(a,b);if(l>=left){const k=l?left/l:0;out.push({x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k});break}out.push(b);left-=l}
+    return out};
+  const tri=(T,fill,alpha=1)=>{ctx.beginPath();T.forEach((i,k)=>k?ctx.lineTo(X(mesh.P[i]),Y(mesh.P[i])):ctx.moveTo(X(mesh.P[i]),Y(mesh.P[i])));ctx.closePath();ctx.globalAlpha=alpha;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1};
+  ctx.lineJoin=ctx.lineCap='round';
+  ctx.fillStyle=C.cell;ctx.fillRect(0,0,cv.width,cv.height);
+  if(hf){hillImg=hillImg||hillImage();ctx.drawImage(hillImg,pad,pad,W*cs,H*cs)}
+  let ts=[],fresh=new Set();
+  if(st===2)ts=mesh.ears.slice(0,Math.round(mesh.ears.length*t));
+  else if(st===3&&t<1){ts=mesh.ears.slice();const n=Math.round(mesh.flipLog.length*t);
+    mesh.flipLog.slice(0,n).forEach(([a,A,b,B],i)=>{ts[a]=A;ts[b]=B;if(i===n-1)fresh=new Set([a,b])})}
+  else if(st>=3)ts=mesh.tris;
+  const used=new Set(st===LAST&&route&&!hf?route.polys:[]),veil=hf?.35:1;
+  ts.forEach((T,i)=>{const thin=st<LAST&&Nav.minAngle(mesh.P,T)<THIN;
+    if(used.has(i)||fresh.has(i))tri(T,C.hot,.75);else tri(T,thin?C.thin:C.tri,thin?Math.max(veil,.6):veil)});
+  ctx.strokeStyle=C.grid;ctx.lineWidth=d;ctx.globalAlpha=hf||ts.length?.5:1;ctx.beginPath();
+  for(let i=0;i<=W;i++){const v=Math.round(pad+i*cs)+.5;ctx.moveTo(v,pad);ctx.lineTo(v,pad+H*cs);ctx.moveTo(pad,v);ctx.lineTo(pad+W*cs,v)}
+  ctx.stroke();ctx.globalAlpha=1;
+  ctx.fillStyle=C.wall;
+  for(let i=0;i<W*H;i++)if(walls[i]){const c=i%W,r=(i/W)|0,x=Math.floor(pad+c*cs),y=Math.floor(pad+r*cs);ctx.fillRect(x,y,Math.ceil(pad+(c+1)*cs)-x,Math.ceil(pad+(r+1)*cs)-y)}
+  ctx.globalAlpha=st===LAST?.55:1;ts.forEach(T=>line(T.map(i=>mesh.P[i]),C.edge,1.2*fine,true));ctx.globalAlpha=1;
+  if(st<=1)for(const l of mesh.loops){const f=st?1:t,pts=f<1?part([...l.pts,l.pts[0]],f):l.pts;
+    line(pts,l.isHole&&!st?C.hole:C.outer,3.5*fine,f>=1);
+    if(f>=1)for(const p of l.pts){ctx.beginPath();ctx.arc(X(p),Y(p),3.4*fine*d,0,7);ctx.fillStyle=C.bg;ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=1.4*d;ctx.stroke()}}
+  if(st===1)mesh.bridges.slice(0,Math.ceil(mesh.bridges.length*t)).forEach(b=>line(b,C.hole,3*fine,false,[6,5]));
+  if(st===LAST&&route){
+    if(other&&t===1)line(other.fun,C.ink,2.2);
+    line(part(route.mid,Math.min(1,t*2)),C.muted,2,false,[6,5]);
+    if(t>.5)line(part(route.fun,(t-.5)*2),C.path,4);
+    if(t===1)for(const p of route.fun.slice(1,-1)){ctx.beginPath();ctx.arc(X(p),Y(p),4.5*d,0,7);ctx.fillStyle=C.path;ctx.fill();ctx.strokeStyle=C.ring;ctx.lineWidth=1.5*d;ctx.stroke()}
+  }
+  const R=Math.max(cs*.46,11*d),disc=(p,fill,ink,txt)=>{ctx.beginPath();ctx.arc(X(p),Y(p),R,0,7);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=C.ring;ctx.lineWidth=2*d;ctx.stroke();
+    ctx.fillStyle=ink;ctx.font=`600 ${R*1.15}px "Space Grotesk",Inter,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,X(p),Y(p)+R*.07)};
+  disc(at(start),C.ink,C.bg,'S');disc(at(goal),C.outer,'#10131a','G');
+  if(walkers)for(const w of walkers){const r=Math.max(cs*.36,8*d);ctx.beginPath();ctx.arc(X(w.p),Y(w.p),r,0,7);ctx.fillStyle=w.color();ctx.fill();ctx.strokeStyle=C.ring;ctx.lineWidth=2*d;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(X(w.p),Y(w.p));ctx.lineTo(X(w.p)+w.dir.y*r*.8,Y(w.p)+w.dir.x*r*.8);ctx.strokeStyle=C.bg;ctx.lineWidth=2.5*d;ctx.stroke()}
+}
+
+/* ---- animation ---- */
+let timer=0;
+function stop(){cancelAnimationFrame(raf);clearTimeout(timer);walkers=null;S.prog=1;$('play').textContent='Play the build'}
+function setStep(i,prog=1){S.step=i;S.prog=prog;press('steps',i);readout();draw()}
+function play(){
+  if($('play').textContent==='Stop'){stop();setStep(LAST);return}
+  stop();$('play').textContent='Stop';
+  const run=i=>{
+    const next=()=>{if(i<LAST)timer=setTimeout(()=>run(i+1),still.matches?1800:900);else{stop();draw()}};
+    if(still.matches){setStep(i);next();return}
+    setStep(i,0);let t0=0;
+    const f=t=>{t0=t0||t;S.prog=Math.min(1,(t-t0)/STEPS[i].ms);draw();if(S.prog<1)raf=requestAnimationFrame(f);else next()};
+    raf=requestAnimationFrame(f);
+  };
+  run(0);
+}
+/* both agents move at the same speed over the ground, one on each path */
+function walk(){
+  if(!route)return;stop();setStep(LAST);
+  const cost=measure(),mk=(pts,color)=>({pts,color,i:0,u:0,p:pts[0],dir:{x:0,y:1}});
+  walkers=[mk(route.mid,()=>C.muted),mk(route.fun,()=>C.path)];
+  const speed=W*(still.matches?.25:.4);let last=0;
+  const f=t=>{
+    const dt=last?Math.min(.05,(t-last)/1000):0;last=t;let busy=false;
+    for(const w of walkers){let go=speed*dt;
+      while(w.i<w.pts.length-1){const a=w.pts[w.i],b=w.pts[w.i+1],l=cost(a,b),fl=Nav.flat(a,b)||1;w.dir={x:(b.x-a.x)/fl,y:(b.y-a.y)/fl};
+        if(w.u*l+go<l){w.u+=go/l;w.p={x:a.x+(b.x-a.x)*w.u,y:a.y+(b.y-a.y)*w.u};busy=true;break}
+        go-=l*(1-w.u);w.u=0;w.i++;w.p=b}}
+    draw();if(busy)raf=requestAnimationFrame(f);else timer=setTimeout(()=>{walkers=null;draw()},900);
+  };
+  raf=requestAnimationFrame(f);
+}
+
+/* ---- input ---- */
+let grab=null;
+const cellAt=e=>{const b=cv.getBoundingClientRect(),{d,pad,cs}=geom();return [Math.floor(((e.clientY-b.top)*d-pad)/cs),Math.floor(((e.clientX-b.left)*d-pad)/cs)]};
+const ok=c=>c[0]>=0&&c[1]>=0&&c[0]<H&&c[1]<W,eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const near=(c,p)=>Math.hypot(c[0]-p[0],c[1]-p[1])<=(W>24?1.5:.5);
+function paint(c){const i=c[0]*W+c[1];if(!ok(c)||eq(c,start)||eq(c,goal)||walls[i]===grab)return;walls[i]=grab;rebuild()}
+cv.addEventListener('pointerdown',e=>{
+  if(e.button)return;const c=cellAt(e);if(!ok(c))return;stop();cv.setPointerCapture(e.pointerId);
+  if(near(c,goal))grab='g';else if(near(c,start))grab='s';else{grab=walls[c[0]*W+c[1]]?0:1;paint(c)}
+  readout();draw();
+});
+cv.addEventListener('pointermove',e=>{
+  const c=cellAt(e);
+  if(grab===null){cv.style.cursor=ok(c)&&(near(c,start)||near(c,goal))?'grab':'crosshair';return}
+  if(typeof grab==='number'){paint(c);return}
+  if(!ok(c)||walls[c[0]*W+c[1]])return;
+  const [me,it]=grab==='s'?[start,goal]:[goal,start];if(eq(c,me)||eq(c,it))return;
+  me[0]=c[0];me[1]=c[1];findRoute();
+});
+for(const ev of ['pointerup','pointercancel'])cv.addEventListener(ev,()=>{grab=null});
+
+const buttons=(id,names,fn)=>names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>fn(i);$(id).append(b)});
+buttons('steps',STEPS.map(s=>s.name),i=>{stop();setStep(i)});
+buttons('maps',MAPS.map(m=>m.name),i=>{loadMap(i);setStep(S.step)});
+buttons('hills',HILLS.map(h=>h[0]),i=>{stop();setHills(i);findRoute()});
+$('climb').onchange=e=>{stop();S.climb=e.target.checked;findRoute()};
+$('play').onclick=play;$('walk').onclick=walk;$('reset').onclick=()=>loadMap(S.map);
+
+new ResizeObserver(()=>{const d=window.devicePixelRatio||1;cv.width=cv.height=Math.round(fig.clientWidth*d);draw()}).observe(fig);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.fonts&&document.fonts.ready.then(draw);
+
+/* ---- embedding: ?embed=1&map=pillars&step=path&theme=dark, plus {type:'navmesh', theme} messages ---- */
+const Q=new URLSearchParams(location.search),root=document.documentElement,key=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const pickOf=(list,v)=>Math.max(0,list.findIndex(n=>key(n)===key(v)));
+const setTheme=t=>{if(t==='light'||t==='dark')root.dataset.theme=t};
+if(Q.get('embed')==='1')root.classList.add('embed');
+setTheme(Q.get('theme'));
+window.addEventListener('message',e=>{if(e.source===window.parent&&e.data&&e.data.type==='navmesh')setTheme(e.data.theme)});
+loadMap(pickOf(MAPS.map(m=>m.name),Q.get('map')||''));
+setStep(Q.has('step')?pickOf(STEPS.map(s=>s.name),Q.get('step')):LAST);
+readColors();
+if(window.parent!==window)window.parent.postMessage({type:'navmesh:ready'},'*');
+}
+</script>
+</body>
+</html>

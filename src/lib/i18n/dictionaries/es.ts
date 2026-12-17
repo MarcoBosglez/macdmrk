@@ -71,6 +71,8 @@ export const es: Dictionary = {
     goalsLabel: "metas",
     enlargeLabel: "ampliar",
     closeLabel: "cerrar",
+    prevSlideLabel: "Imagen anterior",
+    nextSlideLabel: "Imagen siguiente",
     fixLabel: "solución",
     problemLabel: "problema",
     allProjects: "todos los proyectos",

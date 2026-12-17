@@ -89,6 +89,8 @@ export type Dictionary = {
     goalsLabel: string;
     enlargeLabel: string;
     closeLabel: string;
+    prevSlideLabel: string;
+    nextSlideLabel: string;
     fixLabel: string;
     problemLabel: string;
     allProjects: string;

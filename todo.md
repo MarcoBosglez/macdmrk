@@ -14,3 +14,5 @@ make sure every page follows that, new and old
 add a little animation of penguins playing table tennis behind the main card when flipping it lol
 
 post to linked in with fixed project work section/photos + ai assistant fully working
+
+finish updating project work so it sounds like an interesting story each project
