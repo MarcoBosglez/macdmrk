@@ -462,8 +462,8 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "text",
             text: {
-              en: "I picked the project back up after wrapping up my role at Capgemini (mid-2025) when I had time available. This time, I treated documentation and mock-ups to track the journey of the visual direction.",
-              es: "Retomé el proyecto después de terminar mi rol en Capgemini (mediados de 2025), cuando tuve tiempo disponible. Esta vez traté la documentación y los mock-ups como una forma de dar seguimiento al rumbo de la dirección visual.",
+              en: "I picked the project back up after wrapping up my role at Capgemini (May 2026) when I had time available. This time, I treated documentation and mock-ups to track the journey of the visual direction.",
+              es: "Retomé el proyecto después de terminar mi rol en Capgemini (mayo de 2026), cuando tuve tiempo disponible. Esta vez traté la documentación y los mock-ups como una forma de dar seguimiento al rumbo de la dirección visual.",
             }
           },
            {
