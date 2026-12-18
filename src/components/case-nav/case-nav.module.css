@@ -58,35 +58,8 @@
   }
 }
 
-/* A slim themed scrollbar for the project page's own scroll container
-   ([data-project-scroll], applied there directly) and the sidebar's
-   project list — the browser's default scrollbar looked out of place
-   against the themed panel, and sat close enough to the text to feel
-   cramped. */
-.scrollArea,
-.sideNav {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
-}
-.scrollArea::-webkit-scrollbar,
-.sideNav::-webkit-scrollbar {
-  width: 8px;
-}
-.scrollArea::-webkit-scrollbar-track,
-.sideNav::-webkit-scrollbar-track {
-  background: transparent;
-}
-.scrollArea::-webkit-scrollbar-thumb,
-.sideNav::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 999px;
-}
-.scrollArea::-webkit-scrollbar-thumb:hover,
-.sideNav::-webkit-scrollbar-thumb:hover {
-  background: var(--acc);
-}
-
 .header {
+  --btn-bg: var(--bg);
   position: relative;
   z-index: 4;
   display: flex;
@@ -106,49 +79,6 @@
   }
 }
 
-.ib {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font: 700 12px var(--font-jetbrains-mono, "JetBrains Mono", monospace);
-  transition: border-color 0.15s, background 0.15s;
-}
-.ib:hover {
-  border-color: var(--acc);
-}
-.ib:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-}
-
-.allWork {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 13px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  transition: border-color 0.15s;
-}
-.allWork:hover {
-  border-color: var(--acc);
-}
-.allWork:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-}
-
 .k {
   font-size: 10.5px;
   letter-spacing: 0.18em;
@@ -158,14 +88,11 @@
 
 .pill {
   display: flex;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 14px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--line);
   background: var(--bg);
-}
-.pill .ib {
-  border: 0;
 }
 
 /* ── open mode: section rail ──────────────────────────────────────── */
@@ -322,6 +249,7 @@
 }
 
 .side {
+  --btn-bg: var(--bg);
   position: fixed;
   left: 0;
   top: 0;
@@ -356,23 +284,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-}
-
-.sideBack {
-  font-size: 12px;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 8px 11px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  transition: border-color 0.15s;
-}
-.sideBack:hover {
-  border-color: var(--acc);
-}
-.sideBack:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
 }
 
 .sideNav {
@@ -495,19 +406,11 @@
   border-top: 1px solid var(--line);
   padding-top: 14px;
 }
-.sideBottom .ib {
-  width: auto;
-  height: 40px;
-}
-.sideNextBtn {
-  background: var(--acc);
-  color: var(--accink);
-  border-color: var(--acc);
-}
 
 /* ── mobile (<900px): slim top bar + drawer ───────────────────────── */
 
 .mobileBar {
+  --btn-bg: var(--bg);
   position: fixed;
   top: 0;
   left: 0;
@@ -546,7 +449,6 @@
   }
   .content,
   .tab,
-  .ib,
   .dot .d,
   .dot .lbl {
     transition: none !important;

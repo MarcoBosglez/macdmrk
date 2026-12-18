@@ -21,9 +21,9 @@ import { useSound } from "@/components/providers/sound-provider";
 import { BackdropDim } from "@/components/chrome/backdrop-dim";
 import { SiteFooter } from "@/components/chrome/site-footer";
 import { CaseNav } from "@/components/case-nav/CaseNav";
-import caseNavStyles from "@/components/case-nav/case-nav.module.css";
 import { Band, Hero, StoryCards } from "@/components/case-study/top";
 import { Slides } from "@/components/case-study/slides";
+import { cardClass } from "@/components/ui";
 import s from "@/components/case-study/case-study.module.css";
 import { pick, resolveSlides } from "@/lib/case-study";
 import type { Project } from "@/lib/data/projects";
@@ -51,7 +51,7 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
       <CaseNav project={project} projects={projects} index={index} sections={navSections} locale={locale} t={t} onNav={onNav}>
         <div
           data-project-scroll
-          className={`flex h-full min-h-0 w-full flex-col overflow-y-auto ${caseNavStyles.scrollArea}`}
+          className="flex h-full min-h-0 w-full flex-col overflow-y-auto"
         >
           {/* This is the thing meant to visibly change on every project
               switch — Next.js remounts the whole page on a slug change,
@@ -66,7 +66,7 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
               <StoryCards project={project} locale={locale} t={t} />
               <Slides slides={slides} ctx={{ locale, t, members: project.team?.members }} />
 
-              <section aria-label={t.work.nextProjectCta} className={`${s.card} ${s.next}`}>
+              <section aria-label={t.work.nextProjectCta} className={cardClass({ tone: "deep" }, s.next)}>
                 <div>
                   <div className={s.k}>
                     {t.work.nextProjectCta} · {two(((index + 1) % total) + 1)}

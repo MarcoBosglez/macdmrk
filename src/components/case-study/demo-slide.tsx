@@ -13,7 +13,7 @@ import type { Locale } from "@/lib/i18n/dictionaries";
 import type { Copy } from "@/lib/data/projects";
 import { NAVMESH_HILLS, NAVMESH_LABELS, NAVMESH_LEGEND, NAVMESH_MAPS, NAVMESH_STEPS } from "@/lib/data/navmesh-demo";
 import { RichText } from "@/components/work/rich-text";
-import { Tabs } from "./tabs";
+import { Button, Tabs } from "@/components/ui";
 import { useDemoFrame } from "./use-demo-frame";
 import s from "./case-study.module.css";
 
@@ -145,9 +145,10 @@ export function DemoSlide({
 
           <div className={s.controls}>
             <div className={s.buttons}>
-              <button
-                type="button"
-                className={`${s.btn} ${s.primary}`}
+              <Button
+                variant="primary"
+                size="sm"
+                block
                 disabled={!ready}
                 onClick={() => {
                   playClick("toggle");
@@ -155,10 +156,10 @@ export function DemoSlide({
                 }}
               >
                 {L(state?.playing ? NAVMESH_LABELS.stop : NAVMESH_LABELS.play)}
-              </button>
-              <button
-                type="button"
-                className={s.btn}
+              </Button>
+              <Button
+                size="sm"
+                block
                 disabled={!state?.canWalk}
                 onClick={() => {
                   playClick("toggle");
@@ -166,10 +167,10 @@ export function DemoSlide({
                 }}
               >
                 {L(NAVMESH_LABELS.walk)}
-              </button>
-              <button
-                type="button"
-                className={s.btn}
+              </Button>
+              <Button
+                size="sm"
+                block
                 disabled={!ready}
                 onClick={() => {
                   playClick("toggle");
@@ -177,7 +178,7 @@ export function DemoSlide({
                 }}
               >
                 {L(NAVMESH_LABELS.reset)}
-              </button>
+              </Button>
             </div>
             <div>
               <div className={s.k}>{L(NAVMESH_LABELS.map)}</div>
@@ -187,8 +188,7 @@ export function DemoSlide({
                 value={state?.map ?? 0}
                 onChange={(i) => run("map", i)}
                 disabled={!ready}
-                className={s.options}
-                buttonClassName={s.option}
+                look="options"
               />
             </div>
             <div>
@@ -199,8 +199,7 @@ export function DemoSlide({
                 value={hills}
                 onChange={(i) => run("hills", i)}
                 disabled={!ready}
-                className={s.options}
-                buttonClassName={s.option}
+                look="options"
               />
               <label className={s.toggle}>
                 <input

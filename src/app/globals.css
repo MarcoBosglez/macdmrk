@@ -219,50 +219,36 @@ body {
   button:not(:disabled) {
     cursor: pointer;
   }
+
+  /* One scrollbar for the whole site: thin, theme-coloured thumb, no
+     track. scrollbar-color inherits, so setting it on <html> reaches
+     every element; scrollbar-width doesn't, so it goes on each one.
+     New scroll areas get this for free — don't style scrollbars in a
+     component. To hide one on purpose, set `scrollbar-width: none`
+     (component CSS and Tailwind utilities both win over this layer). */
+  html {
+    scrollbar-color: var(--line) transparent;
+  }
+  * {
+    scrollbar-width: thin;
+  }
 }
 
-/* ─── Chips: one system ──────────────────────────────────────────────
-   Lowercase everywhere (chat suggestions, project categories). The
-   presentation card styles its own uppercase variant. `chip-filled` is
-   the accent-filled state (the active question, for instance). */
-@layer components {
-  .chip {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    padding: 0 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
+/* Browsers without the standard properties (older Safari) only read the
+   -webkit- pseudo-elements. Kept outside the layer: pseudo-elements
+   can't be overridden per component there anyway, and components that
+   hide their scrollbar also set ::-webkit-scrollbar { display: none }. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
     background: transparent;
-    color: var(--ink2);
-    font: 12px var(--font-label);
-    white-space: nowrap;
-    text-transform: lowercase;
-    transition: border-color 0.15s, background 0.15s, color 0.15s;
   }
-
-  button.chip:not(:disabled):hover {
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-
-  button.chip:disabled {
-    opacity: 0.6;
-    cursor: default;
-  }
-
-  .chip-filled,
-  button.chip-filled:not(:disabled):hover {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--accink);
-  }
-
-  .chip:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: var(--radius-pill);
   }
 }
 
@@ -464,7 +450,6 @@ html.no-js .startup-veil {
 /* ─── Hub: pingu chat + social bar ──────────────────────────────────
    pingu-dot   — the three thinking-bubble dots (staggered via inline
                  animation-delay in pingu-chat.tsx)
-   .pingu-scroll — thin scrollbar for the chat's message list
    .hub-motion — feature-scoped reduced-motion opt-out: these hub
                  elements skip their hover transform only, everything
                  else on the site still always animates. */
@@ -478,17 +463,6 @@ html.no-js .startup-veil {
     transform: translateY(-4px);
     opacity: 1;
   }
-}
-
-.pingu-scroll::-webkit-scrollbar {
-  width: 5px;
-}
-.pingu-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.pingu-scroll::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: var(--radius-pill);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,6 +11,7 @@ import { isGithubUrl } from "@/components/work/project-card";
 import { GhIcon } from "@/components/chrome/link-icons";
 import { Enlargeable } from "@/components/work/project-figure";
 import { ThemeCoverImage } from "@/components/work/theme-cover-image";
+import { Button, cardClass, chipClass } from "@/components/ui";
 import { Avatar } from "./asides";
 import s from "./case-study.module.css";
 
@@ -33,15 +34,15 @@ export function Hero({ project, locale, t, index, onNav }: Props & { index: numb
         {project.demoUrl || project.url ? (
           <div className={s.heroLinks}>
             {project.demoUrl ? (
-              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" onClick={onNav} className={s.cta}>
+              <Button href={project.demoUrl} external variant="primary" onClick={onNav}>
                 {t.work.heroLiveLabel} ↗
-              </a>
+              </Button>
             ) : null}
             {project.url ? (
-              <a href={project.url} target="_blank" rel="noopener noreferrer" onClick={onNav} className={s.ghost}>
+              <Button href={project.url} external onClick={onNav}>
                 {github ? <GhIcon className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" aria-hidden="true" />}
                 {github ? t.work.viewCode : t.work.viewProject} ↗
-              </a>
+              </Button>
             ) : null}
           </div>
         ) : null}
@@ -120,14 +121,14 @@ export function Band({ project, locale, t }: Props) {
   if (!timeline && !status && !team && !part && !chips.length) return null;
 
   const statusPill = status ? (
-    <span className={`${s.chip} ${s.status}`}>
+    <span className={chipClass({ size: "sm", accent: true }, s.status)}>
       {status.live ? <i aria-hidden="true" /> : null}
       {L(status.text)}
     </span>
   ) : null;
 
   return (
-    <section aria-label={t.work.timelineLabel} className={`${s.card} ${s.band}`}>
+    <section aria-label={t.work.timelineLabel} className={cardClass({ tone: "deep" }, s.band)}>
       {timeline?.milestones?.length ? (
         <div className={s.bandTop}>
           <div className="min-w-0">
@@ -199,7 +200,7 @@ export function Band({ project, locale, t }: Props) {
         <div className={s.stackRow}>
           <span className={s.k}>{t.work.stackLabel}</span>
           {chips.map((x) => (
-            <span key={x.name} className={s.chip}>
+            <span key={x.name} className={chipClass()}>
               {x.kind ? <i style={{ color: KIND_COLOR[x.kind] }} aria-hidden="true" /> : null}
               {x.name}
             </span>
@@ -237,18 +238,18 @@ export function StoryCards({ project, locale, t }: Props) {
 
   return (
     <section aria-label={t.work.tldrSectionLabel} className={s.qa}>
-      <div className={`${s.card} ${s.question}`}>
+      <div className={cardClass({ tone: "deep" }, s.question)}>
         <div>
           <div className={s.k}>{cards.label}</div>
           <h2 data-long={story ? undefined : true}>{cards.question}</h2>
         </div>
         {cards.context ? <p>{cards.context}</p> : null}
       </div>
-      <div className={s.card}>
+      <div className={cardClass({ tone: "deep" })}>
         <div className={s.k}>{t.work.tldrBuiltLabel}</div>
         <p>{cards.built}</p>
       </div>
-      <div className={`${s.card} ${s.answer}`}>
+      <div className={cardClass({ tone: "deep" }, s.answer)}>
         <div className={s.k}>{cards.answerLabel}</div>
         <p>{cards.answer}</p>
       </div>

@@ -14,12 +14,13 @@ import { useSound } from "@/components/providers/sound-provider";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSwitchEye } from "@/components/hub/switch-eye";
 import { IconTooltip } from "@/components/chrome/icon-tooltip";
+import { buttonClass } from "@/components/ui";
 import s from "./case-nav.module.css";
 
 // `className` / `buttonClassName` let a host restyle the group (the
 // chrome bar folds these buttons into its own status pill); left out,
 // it renders as the case-nav's own bordered pill.
-export function PrefsPill({ className = s.pill, buttonClassName = s.ib }: { className?: string; buttonClassName?: string } = {}) {
+export function PrefsPill({ className = s.pill, buttonClassName = buttonClass({ variant: "ghost", size: "sm", icon: true }) }: { className?: string; buttonClassName?: string } = {}) {
   const { muted, toggleMute, playClick } = useSound();
   const { locale, setLocale } = useLocale();
   const { resolvedTheme, setTheme } = useTheme();

@@ -60,13 +60,6 @@
   color: var(--ink2);
 }
 
-.card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--card-deep);
-  box-shadow: var(--shadow);
-}
-
 .page :is(a, button):focus-visible {
   outline: 2px solid var(--acc);
   outline-offset: 2px;
@@ -107,34 +100,6 @@
   gap: 10px;
   margin-top: 26px;
 }
-.cta,
-.ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 50px;
-  padding: 0 22px;
-  border: 1px solid var(--acc);
-  border-radius: var(--radius-inner);
-  text-decoration: none;
-  transition: filter 0.15s, border-color 0.15s;
-}
-.cta {
-  background: var(--acc);
-  color: var(--accink);
-  font: 700 16px var(--font-read);
-}
-.cta:hover {
-  filter: brightness(1.1);
-}
-.ghost {
-  border-color: var(--line);
-  color: var(--ink);
-  font: 500 14px var(--font-label);
-}
-.ghost:hover {
-  border-color: var(--acc);
-}
 .heroShot {
   aspect-ratio: 2080 / 1280;
   border-radius: var(--radius-card);
@@ -157,31 +122,14 @@
   align-items: center;
   gap: 8px 14px;
 }
-.chip {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 15px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--cs-soft);
-  font: 500 13.5px var(--font-label);
-  white-space: nowrap;
-}
-.chip i {
+/* The dot before a stack item or a live status. */
+.stackRow i,
+.status i {
   flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: currentColor;
-}
-.status {
-  height: 28px;
-  padding: 0 13px;
-  color: var(--acc);
-  font-size: 12.5px;
 }
 .status i {
   box-shadow: 0 0 8px currentColor;
@@ -644,52 +592,6 @@
   letter-spacing: -0.04em;
 }
 
-/* ── tabs (demo steps, process steps, figure switch) ──────────────── */
-
-.tabs {
-  display: inline-flex;
-  max-width: 100%;
-  gap: 4px;
-  padding: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--tbg);
-}
-.tabs button {
-  display: inline-flex;
-  flex: 1 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 10px;
-  color: var(--tfg);
-  font: 600 13px var(--font-read);
-  white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
-}
-.tabs i {
-  font: 700 11px var(--font-label);
-  opacity: 0.6;
-}
-.tabs button:not([aria-pressed="true"]):hover {
-  background: color-mix(in srgb, var(--tp) 14%, transparent);
-}
-.tabs button[aria-pressed="true"] {
-  background: var(--tp);
-  color: var(--tbg);
-}
-.tabs button:focus-visible {
-  outline-color: var(--tp);
-  outline-offset: -3px;
-}
-.tabs button[aria-pressed="true"]:focus-visible {
-  outline-color: var(--tbg);
-}
-
 /* ── demo slide ───────────────────────────────────────────────────── */
 
 .demo {
@@ -800,50 +702,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-.btn,
-.option {
-  border: 1px solid var(--line);
-  color: var(--ink);
-  transition: border-color 0.15s, filter 0.15s;
-}
-.btn {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 10px;
-  font: 600 13px var(--font-read);
-}
-.btn:not(:disabled):hover,
-.option:hover {
-  border-color: var(--acc);
-}
-.btn:disabled {
-  opacity: 0.5;
-}
-.primary {
-  border-color: var(--acc);
-  background: var(--acc);
-  color: var(--accink);
-}
-.primary:not(:disabled):hover {
-  filter: brightness(1.1);
-}
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.option {
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 9px;
-  color: var(--ink2);
-  font: 500 12.5px var(--font-read);
-}
-.option[aria-pressed="true"] {
-  border-color: var(--acc);
-  background: color-mix(in srgb, var(--acc) 12%, transparent);
-  color: var(--ink);
 }
 .toggle {
   display: flex;
@@ -1338,8 +1196,6 @@
     margin-inline: -28px;
     padding: 0 28px 8px;
     overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
   }
   .rail {
     min-width: 720px;

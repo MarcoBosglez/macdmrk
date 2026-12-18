@@ -12,6 +12,7 @@ import { Aside, Stats, type SlideContext } from "./asides";
 import { arrange, Blocks, Rows, type NumberedBlock } from "./blocks";
 import { DemoSlide } from "./demo-slide";
 import { ProcessSlide } from "./process-slide";
+import { cardClass } from "@/components/ui";
 import s from "./case-study.module.css";
 
 /** A title longer than this is a sentence, and gets a smaller size. */
@@ -124,7 +125,7 @@ export function Slides({ slides, ctx }: { slides: Slide[]; ctx: SlideContext }) 
         key={slide.anchor}
         id={slide.anchor}
         aria-labelledby={slide.title ? `${slide.anchor}-heading` : `${slide.anchor}-tag`}
-        className={`${s.card} ${s.slide}`}
+        className={cardClass({ tone: "deep" }, s.slide)}
       >
         <span className={s.bar} style={{ width: `${((i + 1) / slides.length) * 100}%` }} aria-hidden="true" />
         <div className={s.slideTop}>

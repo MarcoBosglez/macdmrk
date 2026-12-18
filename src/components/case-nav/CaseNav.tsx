@@ -39,6 +39,7 @@ import type { Dictionary, Locale } from "@/lib/i18n/dictionaries";
 import type { Project } from "@/lib/data/projects";
 import { useSound } from "@/components/providers/sound-provider";
 import { PrefsPill } from "./PrefsPill";
+import { Button } from "@/components/ui";
 import { SectionRail } from "./SectionRail";
 import { NextProjectTab } from "./NextProjectTab";
 import { ProjectSidebar } from "./ProjectSidebar";
@@ -221,9 +222,8 @@ export function CaseNav({
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             {!showSidebar ? (
               <>
-                <button
-                  type="button"
-                  className={s.ib}
+                <Button
+                  icon
                   onClick={openSidebar}
                   aria-label={t.work.showSidebarLabel}
                   aria-expanded="false"
@@ -231,10 +231,10 @@ export function CaseNav({
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 5v14" />
                   </svg>
-                </button>
-                <Link href="/work" onClick={onNav} className={s.allWork}>
+                </Button>
+                <Button href="/work" onClick={onNav}>
                   {t.work.allWorkBack}
-                </Link>
+                </Button>
               </>
             ) : null}
           </div>
@@ -242,13 +242,13 @@ export function CaseNav({
         </header>
       ) : (
         <div className={s.mobileBar}>
-          <Link href="/work" onClick={onNav} className={s.ib} aria-label={t.work.allWorkBack}>
+          <Button href="/work" icon size="sm" onClick={onNav} aria-label={t.work.allWorkBack}>
             ←
-          </Link>
+          </Button>
           <span className={s.mobileSection}>{sections.find((x) => x.anchor === active)?.label}</span>
-          <button
-            type="button"
-            className={s.ib}
+          <Button
+            icon
+            size="sm"
             onClick={showSidebar ? closeSidebar : openSidebar}
             aria-label={showSidebar ? t.work.hideSidebarLabel : t.work.showSidebarLabel}
             aria-expanded={showSidebar}
@@ -256,7 +256,7 @@ export function CaseNav({
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 5v14" />
             </svg>
-          </button>
+          </Button>
         </div>
       )}
 

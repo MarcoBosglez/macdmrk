@@ -9,6 +9,7 @@ import Link from "next/link";
 import type { Project } from "@/lib/data/projects";
 import { pick } from "@/lib/case-study";
 import type { NavSection } from "./CaseNav";
+import { Button } from "@/components/ui";
 import s from "./case-nav.module.css";
 
 export function ProjectSidebar({
@@ -82,12 +83,12 @@ export function ProjectSidebar({
       />
       <aside className={animateIn ? `${s.side} ${s.sideEnter}` : s.side} aria-label={projectsLabel}>
         <div className={s.sideTop}>
-          <Link href="/work" onClick={onNav} className={s.sideBack}>
+          <Button href="/work" size="sm" onClick={onNav}>
             {allWorkBackLabel}
-          </Link>
-          <button
-            type="button"
-            className={s.ib}
+          </Button>
+          <Button
+            icon
+            size="sm"
             onClick={onClose}
             aria-label={hideSidebarLabel}
             aria-expanded="true"
@@ -95,7 +96,7 @@ export function ProjectSidebar({
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 5v14M16 10l-2 2 2 2" />
             </svg>
-          </button>
+          </Button>
         </div>
 
         <nav aria-label={projectsLabel} className={s.sideNav}>
@@ -161,17 +162,12 @@ export function ProjectSidebar({
         </nav>
 
         <div className={s.sideBottom}>
-          <Link href={`/work/${prev.slug}`} onClick={onNav} className={s.ib} style={{ width: "auto", height: 40 }}>
+          <Button href={`/work/${prev.slug}`} block onClick={onNav}>
             ← {prevLabel}
-          </Link>
-          <Link
-            href={`/work/${next.slug}`}
-            onClick={onNav}
-            className={`${s.ib} ${s.sideNextBtn}`}
-            style={{ width: "auto", height: 40 }}
-          >
+          </Button>
+          <Button href={`/work/${next.slug}`} variant="primary" block onClick={onNav}>
             {nextLabel} →
-          </Link>
+          </Button>
         </div>
       </aside>
     </>

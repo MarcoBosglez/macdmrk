@@ -11,7 +11,7 @@ import type { Dictionary, Locale } from "@/lib/i18n/dictionaries";
 import type { AsideBlock, ProcessStep, StepFigure, StepPanel } from "@/lib/data/projects";
 import { InlineText } from "@/components/work/rich-text";
 import { Enlargeable } from "@/components/work/project-figure";
-import { Tabs } from "./tabs";
+import { Tabs } from "@/components/ui";
 import s from "./case-study.module.css";
 
 /** The shape of .panel, so a crop can be fitted inside it. */
@@ -54,8 +54,7 @@ function FigureCard({ figures, locale, t }: { figures: StepFigure[]; locale: Loc
           items={figures.map((f) => pick(f.name, locale))}
           value={at.figure}
           onChange={(i) => setAt({ figure: i, panel: 0 })}
-          className={s.options}
-          buttonClassName={s.option}
+          look="options"
         />
       ) : null}
       <div className={s.figure}>

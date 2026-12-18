@@ -234,7 +234,7 @@ export function PinguChatWindow({ chat, className = "" }: { chat: PinguChatState
             </span>
           </div>
 
-          <div ref={listRef} className={`pingu-scroll ${s.log}`}>
+          <div ref={listRef} className={s.log}>
             {/* margin-top:auto on this wrapper bottom-aligns a short log
                 without breaking scroll the way justify-content:flex-end does. */}
             <div className={s.logInner}>
