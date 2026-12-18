@@ -14,6 +14,7 @@ import { ExternalLink } from "lucide-react";
 import { GhIcon } from "@/components/chrome/link-icons";
 import { useLocale } from "@/components/providers/locale-provider";
 import { ThemeCoverImage } from "@/components/work/theme-cover-image";
+import { Button, Card } from "@/components/ui";
 import { localize, type Dictionary } from "@/lib/i18n/dictionaries";
 import type { Project, ProjectCategory } from "@/lib/data/projects";
 
@@ -31,7 +32,7 @@ export function isGithubUrl(url: string) {
 const AMBER = "var(--amber)";
 const CATEGORY_COLOR: Record<ProjectCategory, string> = {
   personal: "var(--accent)",
-  academic: "#7fb2ff",
+  academic: "var(--blue)",
   professional: AMBER,
 };
 export const CATEGORY_LABEL_KEY: Record<ProjectCategory, keyof Dictionary["work"]> = {
@@ -130,9 +131,12 @@ export function ProjectCard({
   const github = project.url ? isGithubUrl(project.url) : false;
 
   return (
-    <article
+    <Card
+      as="article"
+      tone="deep"
+      interactive
       data-sound-hover="projectHover"
-      className={`group relative flex min-w-0 flex-col gap-1.5 rounded-[24px] border border-line [background:var(--card-deep)] [backdrop-filter:blur(22px)] p-2.5 transition-colors hover:border-line-hot ${l.card}`}
+      className={`group relative flex min-w-0 flex-col gap-1.5 [backdrop-filter:blur(22px)] p-2.5 ${l.card}`}
     >
       <Link
         href={`/work/${project.slug}`}
@@ -199,18 +203,19 @@ export function ProjectCard({
             card's own corner when the image is on the left and too small
             to share. */}
         {project.url ? (
-          <a
+          <Button
             href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            external
+            icon
+            size="sm"
             onClick={onNav}
             aria-label={github ? t.work.viewCode : t.work.viewProject}
-            className={`pointer-events-auto absolute top-[18px] right-[18px] z-10 flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors [background:var(--bg)] hover:border-line-hot ${l.codeLink}`}
+            className={`pointer-events-auto absolute top-[18px] right-[18px] z-10 [--btn-bg:var(--bg)] ${l.codeLink}`}
           >
             {github ? <GhIcon className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
-          </a>
+          </Button>
         ) : null}
       </div>
-    </article>
+    </Card>
   );
 }

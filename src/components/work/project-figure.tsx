@@ -9,6 +9,7 @@ import { useRef } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { Maximize2, X } from "lucide-react";
+import { Button } from "@/components/ui";
 
 const BORDER = "var(--line)";
 const BORDER_HOT = "var(--acc)";
@@ -82,15 +83,15 @@ export function Enlargeable({
             className="h-auto max-h-[90vh] w-auto max-w-[95vw] rounded-[10px] border object-contain"
             style={{ borderColor: BORDER }}
           />
-          <button
-            type="button"
+          <Button
+            icon
+            size="sm"
             onClick={() => dialogRef.current?.close()}
             aria-label={closeLabel}
-            className={`absolute right-6 top-6 flex h-8 w-8 items-center justify-center rounded-full border ${FOCUS_RING}`}
-            style={{ borderColor: BORDER_HOT, background: "color-mix(in srgb, var(--bg) 90%, transparent)", color: MUTED }}
+            className="absolute right-6 top-6 [--btn-bg:var(--bg)]"
           >
             <X size={15} />
-          </button>
+          </Button>
         </div>
       </dialog>
     </>

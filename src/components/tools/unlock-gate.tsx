@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Lock } from "lucide-react";
+import { Button, cardClass, inputClass } from "@/components/ui";
 
 // A speed bump, not real security — this is a static site with no
 // backend, so the passphrase (or any client-side check) is always
@@ -30,7 +31,6 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
   const [unlocked, setUnlocked] = useState<boolean | null>(null);
   const [input, setInput] = useState("");
   const [error, setError] = useState(false);
-  const [btnOn, setBtnOn] = useState(false);
 
   useEffect(() => {
     try {
@@ -61,7 +61,7 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
       <div className="flex h-full items-center justify-center p-6">
         <form
           onSubmit={tryUnlock}
-          className="animate-fade flex w-full max-w-[320px] flex-col gap-4 rounded-[22px] border border-line bg-panel p-6 [backdrop-filter:blur(22px)_saturate(1.3)] [box-shadow:var(--shadow)]"
+          className={cardClass({}, "animate-fade flex w-full max-w-[320px] flex-col gap-4 p-6 [backdrop-filter:blur(22px)_saturate(1.3)]")}
         >
           <div
             className="flex h-11 w-11 items-center justify-center self-start rounded-full border border-line"
@@ -97,29 +97,19 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
                 setError(false);
               }}
               placeholder="passphrase"
-              className="w-full rounded-[14px] border-2 border-transparent bg-bg py-3 pr-4 pl-10 font-mono text-[14px] text-ink placeholder-muted outline-none transition-[border-color,box-shadow] duration-300 focus:border-line-hot focus:shadow-[0_0_0_5px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
+              className={inputClass("w-full py-3 pl-10")}
             />
           </div>
 
           {error ? (
-            <span className="font-mono text-[11px]" style={{ color: "#c0453f" }}>
+            <span className="font-mono text-[11px]" style={{ color: "var(--coral)" }}>
               that's not it
             </span>
           ) : null}
 
-          <button
-            type="submit"
-            onMouseEnter={() => setBtnOn(true)}
-            onMouseLeave={() => setBtnOn(false)}
-            className="rounded-[14px] bg-accent px-4 py-2.5 font-mono text-[12px] font-bold text-bg"
-            style={{
-              transform: btnOn ? "translateY(-2px)" : undefined,
-              boxShadow: btnOn ? "0 10px 24px -8px var(--accent)" : undefined,
-              transition: "transform .2s cubic-bezier(.2,.8,.3,1), box-shadow .2s ease",
-            }}
-          >
+          <Button type="submit" variant="primary" block>
             unlock →
-          </button>
+          </Button>
         </form>
       </div>
     );

@@ -6,6 +6,7 @@ import { useSound } from "@/components/providers/sound-provider";
 import { ViewPane } from "@/components/chrome/view-pane";
 import { IgIcon, InIcon, DocIcon, MailIcon, GhIcon } from "@/components/chrome/link-icons";
 import { LINKS } from "@/lib/data/links";
+import { Button, Card } from "@/components/ui";
 
 function useClock() {
   const [clock, setClock] = useState("--:--");
@@ -51,23 +52,18 @@ function ElsewhereRow({
   name: string;
   descriptor: string;
 }) {
-  const [on, setOn] = useState(false);
   const { playClick } = useSound();
   const external = href.startsWith("http");
   return (
-    <a
+    <Card
+      as="a"
+      tone="deep"
+      inner
+      interactive
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onClick={() => playClick("nav")}
-      onMouseEnter={() => setOn(true)}
-      onMouseLeave={() => setOn(false)}
-      className="flex items-center gap-3 rounded-[14px] border border-line px-3.5 py-3 [background:var(--bg)]"
-      style={{
-        background: on ? "var(--wash)" : undefined,
-        borderColor: on ? "var(--line-hot)" : "var(--line)",
-        transform: on ? "translateY(-3px)" : undefined,
-        transition: "background .18s ease, border-color .18s ease, transform .2s cubic-bezier(.2,.8,.3,1)",
-      }}
+      className="flex items-center gap-3 px-3.5 py-3 hover:-translate-y-[3px]"
     >
       <Icon className="h-5 w-5 shrink-0 text-accent" />
       <span className="flex flex-col gap-0.5">
@@ -76,7 +72,7 @@ function ElsewhereRow({
         </span>
         <span className="font-mono text-[11px] text-muted">{descriptor}</span>
       </span>
-    </a>
+    </Card>
   );
 }
 
@@ -89,7 +85,7 @@ export function ContactView() {
     <ViewPane>
       <div className="grid w-full max-w-[1000px] items-stretch gap-3.5 md:grid-cols-2">
         {/* Left — intro + mailto button + meta row */}
-        <div className="flex flex-col gap-4 rounded-[22px] border border-line p-6 [background:var(--bg)] [box-shadow:var(--shadow)]">
+        <Card tone="deep" className="flex flex-col gap-4 p-6">
           <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-accent">
             {t.contact.eyebrow}
           </span>
@@ -106,15 +102,10 @@ export function ContactView() {
           </p>
           <p className="text-[13px] leading-relaxed text-dim">{t.contact.blurb}</p>
 
-          <a
-            href={`mailto:${LINKS.email}`}
-            onClick={() => playClick("open")}
-            style={{ background: "var(--accent)", color: "var(--bg)" }}
-            className="inline-flex items-center gap-2.5 self-start rounded-[14px] px-4 py-2.5 text-[14px] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:[box-shadow:0_12px_26px_rgba(0,0,0,.3)]"
-          >
+          <Button href={`mailto:${LINKS.email}`} variant="primary" className="self-start" onClick={() => playClick("open")}>
             <MailIcon className="h-4 w-4 shrink-0" />
-            <span style={{ fontVariationSettings: "'wght' 700" }}>{LINKS.email}</span>
-          </a>
+            {LINKS.email}
+          </Button>
 
           <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3 border-t border-line-soft pt-4">
             <Meta label={t.contact.statusLabel} value={t.contact.statusValue} accent />
@@ -126,10 +117,10 @@ export function ContactView() {
               sub={t.contact.basedInSub}
             />
           </div>
-        </div>
+        </Card>
 
         {/* Right — elsewhere: every other way to reach him */}
-        <div className="flex flex-col gap-2 rounded-[22px] border border-line p-4 [background:var(--bg)] [box-shadow:var(--shadow)]">
+        <Card tone="deep" className="flex flex-col gap-2 p-4">
           <span className="px-0.5 font-mono text-[10px] tracking-[0.14em] uppercase text-muted">
             {t.contact.elsewhereLabel}
           </span>
@@ -157,7 +148,7 @@ export function ContactView() {
             name="Résumé"
             descriptor={t.contact.elsewhere.resume}
           />
-        </div>
+        </Card>
       </div>
     </ViewPane>
   );

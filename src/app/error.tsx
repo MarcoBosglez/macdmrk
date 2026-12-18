@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
+import { Button, Card } from "@/components/ui";
 
 // Next.js renders this in place of a page whenever rendering throws
 // beneath it. Must be a Client Component per Next's error-boundary
@@ -24,7 +24,7 @@ export default function ErrorPage({
 
   return (
     <div className="animate-fade flex h-full items-center justify-center py-1.5">
-      <div className="flex max-w-[440px] flex-col items-center gap-3 rounded-[22px] border border-line bg-glass p-8 text-center [backdrop-filter:blur(22px)_saturate(1.3)] [box-shadow:var(--shadow)]">
+      <Card className="flex max-w-[440px] flex-col items-center gap-3 p-8 text-center [backdrop-filter:blur(22px)_saturate(1.3)]">
         <div className="font-mono text-[11px] tracking-[0.16em] uppercase text-accent">
           ~/ cat error.log
         </div>
@@ -35,25 +35,21 @@ export default function ErrorPage({
           {t.errorPage.title}
         </div>
         <p className="text-[13px] leading-relaxed text-dim">{t.errorPage.description}</p>
-        <div className="mt-1 flex gap-5">
-          <button
+        <div className="mt-1 flex flex-wrap justify-center gap-2.5">
+          <Button
+            variant="primary"
             onClick={() => {
               playClick("nav");
               reset();
             }}
-            className="font-mono text-[13px] font-bold text-accent hover:underline"
           >
             {t.errorPage.retry}
-          </button>
-          <Link
-            href="/"
-            onClick={() => playClick("nav")}
-            className="font-mono text-[13px] font-bold text-ink hover:underline"
-          >
+          </Button>
+          <Button href="/" onClick={() => playClick("nav")}>
             {t.errorPage.cta}
-          </Link>
+          </Button>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Home } from "lucide-react";
 import { ExportImport } from "@/components/tools/export-import";
+import { Button, Chip, buttonClass, cardClass, inputClass } from "@/components/ui";
 import { localStore } from "@/lib/local-store";
 
 // ─── Types ──────────────────────────────────────────────────────────
@@ -113,10 +114,12 @@ function conv(w: string, from: Unit, to: Unit): string {
 const setStr = (x: { w: string; r: string }, from: Unit, unit: Unit) =>
   (x.w ? conv(x.w, from, unit) : "BW") + "×" + (x.r || "–");
 
-const BTN = "rounded-[10px] border border-line bg-glass-soft px-3 py-1.5 font-mono text-[11px] font-bold text-ink transition-colors hover:border-line-hot hover:text-accent";
-const BTN_SOLID = "rounded-[10px] bg-accent px-4 py-2.5 font-mono text-[13px] font-bold text-bg";
-const CARD = "rounded-[16px] border border-line bg-panel p-3 md:p-4";
-const INPUT = "w-full rounded-[8px] border border-line bg-bg px-2.5 py-2 text-center font-mono text-[15px] text-ink outline-none focus:border-line-hot";
+// The site's shared pieces (components/ui), as class strings.
+const BTN = buttonClass({ size: "sm" });
+const BTN_SOLID = buttonClass({ variant: "primary" });
+const CARD = cardClass({ tone: "deep" }, "p-3 md:p-4");
+const INPUT = inputClass("w-full text-center");
+const FIELD = inputClass();
 
 // ─── Main component ─────────────────────────────────────────────────
 export function LiftLogApp() {
@@ -251,7 +254,7 @@ export function LiftLogApp() {
             the page reads as a single header bar instead of the title
             floating loose above a separate dark tab strip — only the
             nav stays sticky once you scroll past it. */}
-        <div className="-mx-2.5 -mt-4 flex flex-wrap items-start justify-between gap-3 bg-[rgba(4,10,8,0.94)] px-2.5 pt-4 pb-3 md:mx-0 md:mt-0 md:bg-transparent md:px-0 md:pt-0 md:pb-0">
+        <div className="-mx-2.5 -mt-4 flex flex-wrap items-start justify-between gap-3 bg-[color-mix(in_srgb,var(--bg)_94%,transparent)] px-2.5 pt-4 pb-3 md:mx-0 md:mt-0 md:bg-transparent md:px-0 md:pt-0 md:pb-0">
           <div>
             <h1 className="font-mono text-[11px] tracking-[0.16em] uppercase text-accent">~/ lift.log</h1>
             <p className="mt-1 text-[13px] text-dim">Saved on this device only.</p>
@@ -261,7 +264,7 @@ export function LiftLogApp() {
           </Link>
         </div>
 
-        <nav className="sticky top-0 z-[2] -mx-2.5 flex shrink-0 gap-1.5 overflow-x-auto bg-[rgba(4,10,8,0.94)] px-2.5 py-2 [-ms-overflow-style:none] [scrollbar-width:none] md:mx-0 md:mt-3 md:px-0 [&::-webkit-scrollbar]:hidden">
+        <nav className="sticky top-0 z-[2] -mx-2.5 flex shrink-0 gap-1.5 overflow-x-auto bg-[color-mix(in_srgb,var(--bg)_94%,transparent)] px-2.5 py-2 [-ms-overflow-style:none] [scrollbar-width:none] md:mx-0 md:mt-3 md:px-0 [&::-webkit-scrollbar]:hidden">
           {TABS.map((t) => {
             const label = PLAN[t] ? PLAN[t].name : TAB_LABEL[t];
             const isToday = PLAN[t] && PLAN[t].day === wd;
@@ -270,15 +273,11 @@ export function LiftLogApp() {
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className="shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 font-mono text-[12px] font-bold transition-colors"
-                style={{
-                  borderColor: active ? "var(--accent)" : "var(--line)",
-                  background: active ? "var(--accent)" : "var(--glass-soft)",
-                  color: active ? "var(--bg)" : "var(--dim)",
-                }}
+                aria-pressed={active}
+                className={buttonClass({ variant: active ? "primary" : "secondary", size: "sm" })}
               >
                 {label}
-                {isToday ? <span className="ml-1.5 font-sans text-[10px] font-normal opacity-70">today</span> : null}
+                {isToday ? <span className="font-normal opacity-70">today</span> : null}
               </button>
             );
           })}
@@ -305,14 +304,10 @@ export function LiftLogApp() {
           pinned on screen at all times — it only shows up once you've
           scrolled down to it. */}
       {PLAN[tab] ? (
-        <div className="mt-1 flex items-center gap-3 rounded-[14px] border border-line bg-panel px-4 py-3">
-          <Link
-            href="/"
-            aria-label="Back to home"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-line bg-glass-soft text-ink transition-colors hover:border-line-hot hover:text-accent"
-          >
+        <div className={cardClass({ tone: "deep", inner: true }, "mt-1 flex items-center gap-3 px-4 py-3")}>
+          <Button href="/" icon size="sm" aria-label="Back to home">
             <Home className="h-4 w-4" />
-          </Link>
+          </Button>
           <span className="min-h-[1.2em] flex-1 text-[13px] text-muted">{status}</span>
           <button onClick={() => saveSession(tab)} className={BTN_SOLID}>
             Save session
@@ -382,7 +377,7 @@ function WorkoutView({
             type="date"
             value={draft.date}
             onChange={(e) => setDate(e.target.value)}
-            className="rounded-[8px] border border-line bg-bg px-2 py-1.5 font-mono text-[12px] text-ink"
+            className={FIELD}
           />
         </label>
       </div>
@@ -417,12 +412,9 @@ function WorkoutView({
                 )}
               </div>
               {ready ? (
-                <span
-                  className="mt-1.5 inline-block rounded-full px-2 py-0.5 font-mono text-[11px] font-bold"
-                  style={{ background: "rgba(181,83,42,0.14)", color: "#b5532a" }}
-                >
+                <Chip size="sm" warn className="mt-1.5">
                   Top of range hit. Add weight today
-                </span>
+                </Chip>
               ) : null}
               <div className="mt-2.5 flex flex-col gap-1.5">
                 {rows.map((x, i) => (
@@ -452,12 +444,7 @@ function WorkoutView({
                       onClick={() => toggleDone(k, i)}
                       aria-pressed={x.done}
                       aria-label={`Mark set ${i + 1} done`}
-                      className="flex h-9 w-10 items-center justify-center rounded-[8px] border font-bold"
-                      style={{
-                        borderColor: x.done ? "var(--accent)" : "var(--line)",
-                        background: x.done ? "var(--accent)" : "var(--bg)",
-                        color: x.done ? "var(--bg)" : "var(--muted)",
-                      }}
+                      className={buttonClass({ variant: x.done ? "primary" : "secondary", size: "sm", icon: true })}
                     >
                       ✓
                     </button>
@@ -472,7 +459,7 @@ function WorkoutView({
       <section className="mt-3">
         <h3 className="mb-2 font-mono text-[11px] tracking-[0.16em] uppercase text-muted">Past {p.name} sessions</h3>
         {sortedSessions.length === 0 ? (
-          <div className="rounded-[12px] border border-dashed border-line px-3.5 py-3 text-[13px] text-dim">
+          <div className={cardClass({ tone: "deep", inner: true }, "border-dashed px-3.5 py-3 text-[13px] text-dim")}>
             Nothing saved yet. Fill in your sets above and tap <b>Save session</b>. Next time, your last numbers
             show on each exercise.
           </div>
@@ -524,7 +511,7 @@ function SessionDetails({
       <div className="mt-2 flex justify-end">
         <button
           onClick={() => (armed ? onDelete(s.id) : setArmed(true))}
-          className="font-mono text-[11px] text-muted hover:text-accent"
+          className={buttonClass({ variant: "ghost", size: "sm" })}
         >
           {armed ? "Tap again to delete" : "Delete session"}
         </button>
@@ -581,19 +568,19 @@ function BodyView({
         <div className="grid grid-cols-2 gap-2.5">
           <label className="flex flex-col gap-1 text-[12px] text-muted">
             Date
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required className="rounded-[8px] border border-line bg-bg px-2.5 py-2 font-mono text-[13px] text-ink" />
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required className={FIELD} />
           </label>
           <label className="flex flex-col gap-1 text-[12px] text-muted">
             Weight ({unit})
-            <input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder={unit === "kg" ? "70.5" : "155"} className="rounded-[8px] border border-line bg-bg px-2.5 py-2 font-mono text-[13px] text-ink" />
+            <input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder={unit === "kg" ? "70.5" : "155"} className={FIELD} />
           </label>
           <label className="flex flex-col gap-1 text-[12px] text-muted">
             Waist (cm)
-            <input inputMode="decimal" value={waist} onChange={(e) => setWaist(e.target.value)} placeholder="78" className="rounded-[8px] border border-line bg-bg px-2.5 py-2 font-mono text-[13px] text-ink" />
+            <input inputMode="decimal" value={waist} onChange={(e) => setWaist(e.target.value)} placeholder="78" className={FIELD} />
           </label>
           <label className="flex flex-col gap-1 text-[12px] text-muted">
             Notes
-            <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="photo taken, felt good…" className="rounded-[8px] border border-line bg-bg px-2.5 py-2 text-[13px] text-ink" />
+            <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="photo taken, felt good…" className={FIELD} />
           </label>
         </div>
         <div className="flex items-center gap-3">
@@ -650,7 +637,7 @@ function CheckinRow({ r, unit, onDelete }: { r: Checkin; unit: Unit; onDelete: (
       <td className="border-b border-line py-1.5 pr-2">{r.waist ? `${r.waist} cm` : "–"}</td>
       <td className="border-b border-line py-1.5 pr-2 font-sans text-ink">{r.notes || ""}</td>
       <td className="border-b border-line py-1.5">
-        <button onClick={() => (armed ? onDelete(r.id) : setArmed(true))} className="font-sans text-muted hover:text-accent" aria-label="Delete">
+        <button onClick={() => (armed ? onDelete(r.id) : setArmed(true))} className={buttonClass({ variant: "ghost", size: "sm", icon: !armed })} aria-label="Delete">
           {armed ? "sure?" : "✕"}
         </button>
       </td>

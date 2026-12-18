@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { ExportImport } from "@/components/tools/export-import";
+import { Button, buttonClass, cardClass, inputClass } from "@/components/ui";
 import { localStore } from "@/lib/local-store";
 
 // ─── Types ──────────────────────────────────────────────────────────
@@ -103,10 +104,12 @@ function calc(f: Food, amt: string) {
 }
 const sum = (items: DayItem[]) => items.reduce((a, x) => ({ kcal: a.kcal + (x.kcal || 0), prot: a.prot + (x.prot || 0) }), { kcal: 0, prot: 0 });
 
-const BTN = "rounded-[10px] border border-line bg-glass-soft px-3 py-1.5 font-mono text-[11px] font-bold text-ink transition-colors hover:border-line-hot hover:text-accent";
-const BTN_SOLID = "rounded-[10px] bg-accent px-3.5 py-2 font-mono text-[12px] font-bold text-bg";
-const CARD = "rounded-[16px] border border-line bg-panel p-4 [backdrop-filter:blur(18px)]";
-const PROT_COLOR = "#b5532a";
+// The site's shared pieces (components/ui), as class strings.
+const BTN = buttonClass({ size: "sm" });
+const BTN_SOLID = buttonClass({ variant: "primary", size: "sm" });
+const CARD = cardClass({ tone: "deep" }, "p-4 [backdrop-filter:blur(18px)]");
+const FIELD = inputClass("w-full");
+const PROT_COLOR = "var(--coral)";
 
 // ─── Main component ─────────────────────────────────────────────────
 export function MealLogApp() {
@@ -246,12 +249,8 @@ export function MealLogApp() {
               closeSheet();
               setTab(t);
             }}
-            className="rounded-full border px-3.5 py-1.5 font-mono text-[12px] font-bold capitalize transition-colors"
-            style={{
-              borderColor: tab === t ? "var(--accent)" : "var(--line)",
-              background: tab === t ? "var(--accent)" : "var(--glass-soft)",
-              color: tab === t ? "var(--bg)" : "var(--dim)",
-            }}
+            aria-pressed={tab === t}
+            className={buttonClass({ variant: tab === t ? "primary" : "secondary", size: "sm" }, "capitalize")}
           >
             {t === "foods" ? "My foods" : t}
           </button>
@@ -378,29 +377,21 @@ function DayView({
     <div className="flex flex-col gap-3">
       <div className="sticky top-0 z-[2] -mx-4 flex flex-col gap-2.5 bg-panel px-4 pb-2.5 [backdrop-filter:blur(18px)_saturate(1.3)] md:mx-0 md:px-0">
         <div className="flex items-center justify-between gap-2">
-          <button onClick={() => onNav(-1)} aria-label="Previous day" className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-panel text-ink">
+          <Button icon size="sm" onClick={() => onNav(-1)} aria-label="Previous day">
             ‹
-          </button>
+          </Button>
           <h2 className="flex-1 text-center font-sans text-[20px] font-bold tracking-tight text-ink">{fmtDay(date)}</h2>
-          <button onClick={() => onNav(1)} aria-label="Next day" className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-panel text-ink">
+          <Button icon size="sm" onClick={() => onNav(1)} aria-label="Next day">
             ›
-          </button>
+          </Button>
         </div>
         <div className="flex justify-center gap-1.5">
-          <button
-            onClick={() => onTrainingChange(true)}
-            className="rounded-full border px-3 py-1 font-mono text-[12px]"
-            style={training ? { borderColor: "var(--accent)", color: "var(--accent)", background: "var(--wash)", fontWeight: 600 } : { borderColor: "var(--line)", color: "var(--muted)" }}
-          >
+          <Button size="sm" aria-pressed={training} onClick={() => onTrainingChange(true)}>
             Training day
-          </button>
-          <button
-            onClick={() => onTrainingChange(false)}
-            className="rounded-full border px-3 py-1 font-mono text-[12px]"
-            style={!training ? { borderColor: "var(--accent)", color: "var(--accent)", background: "var(--wash)", fontWeight: 600 } : { borderColor: "var(--line)", color: "var(--muted)" }}
-          >
+          </Button>
+          <Button size="sm" aria-pressed={!training} onClick={() => onTrainingChange(false)}>
             Rest day
-          </button>
+          </Button>
         </div>
         <div className={`${CARD} flex flex-col gap-3`}>
           <Meter label="Calories" val={totals.kcal} target={targets.kcal} color="var(--accent)" unit="kcal" />
@@ -438,7 +429,7 @@ function DayView({
                       <br />
                       <span style={{ color: PROT_COLOR }}>{r1(x.prot)} g</span>
                     </div>
-                    <button onClick={() => onRemoveItem(x.id)} aria-label={`Remove ${x.name}`} className="p-1 text-muted hover:text-accent">
+                    <button onClick={() => onRemoveItem(x.id)} aria-label={`Remove ${x.name}`} className={buttonClass({ variant: "ghost", size: "sm", icon: true })}>
                       ✕
                     </button>
                   </div>
@@ -504,14 +495,14 @@ function FoodSheet(props: SheetProps) {
     return (
       <div className="mt-3 flex flex-col gap-2 border-t border-line pt-3">
         <Field label="Food name">
-          <input value={cName} onChange={(e) => setCName(e.target.value)} placeholder="e.g. Costco protein bar" className="sheet-input" />
+          <input value={cName} onChange={(e) => setCName(e.target.value)} placeholder="e.g. Costco protein bar" className={FIELD} />
         </Field>
         <div className="grid grid-cols-2 gap-2">
           <Field label="Amount">
-            <input inputMode="decimal" value={cAmt} onChange={(e) => setCAmt(e.target.value)} placeholder="100" className="sheet-input" />
+            <input inputMode="decimal" value={cAmt} onChange={(e) => setCAmt(e.target.value)} placeholder="100" className={FIELD} />
           </Field>
           <Field label="Measured as">
-            <select value={cPer} onChange={(e) => setCPer(e.target.value as PerMode)} className="sheet-input">
+            <select value={cPer} onChange={(e) => setCPer(e.target.value as PerMode)} className={FIELD}>
               <option value="100g">grams</option>
               <option value="unit">servings / pieces</option>
             </select>
@@ -519,10 +510,10 @@ function FoodSheet(props: SheetProps) {
         </div>
         <div className="grid grid-cols-2 gap-2">
           <Field label={`kcal ${cPer === "100g" ? "per 100 g" : "per serving"}`}>
-            <input inputMode="decimal" value={cKcal} onChange={(e) => setCKcal(e.target.value)} placeholder="0" className="sheet-input" />
+            <input inputMode="decimal" value={cKcal} onChange={(e) => setCKcal(e.target.value)} placeholder="0" className={FIELD} />
           </Field>
           <Field label={`Protein (g) ${cPer === "100g" ? "per 100 g" : "per serving"}`}>
-            <input inputMode="decimal" value={cProt} onChange={(e) => setCProt(e.target.value)} placeholder="0" className="sheet-input" />
+            <input inputMode="decimal" value={cProt} onChange={(e) => setCProt(e.target.value)} placeholder="0" className={FIELD} />
           </Field>
         </div>
         <label className="flex items-center gap-2 text-[13px] text-muted">
@@ -563,9 +554,9 @@ function FoodSheet(props: SheetProps) {
           setPick(null);
         }}
         placeholder="Search foods (chicken, rice, eggs…)"
-        className="w-full rounded-[8px] border border-line bg-bg px-2.5 py-2 text-[13px] text-ink outline-none focus:border-line-hot"
+        className={FIELD}
       />
-      <div className="flex max-h-[220px] flex-col overflow-y-auto rounded-[8px] border border-line">
+      <div className={cardClass({ tone: "deep", inner: true }, "flex max-h-[220px] flex-col overflow-y-auto")}>
         {list.length === 0 ? (
           <div className="p-2.5 text-[13px] text-muted">No match. Add it as a custom food.</div>
         ) : (
@@ -596,7 +587,7 @@ function FoodSheet(props: SheetProps) {
               value={amt}
               onChange={(e) => setAmt(e.target.value)}
               placeholder={f.per === "100g" ? "200" : "1"}
-              className="w-full rounded-[8px] border border-line bg-bg px-2.5 py-2 text-[13px] text-ink"
+              className={FIELD}
             />
           </Field>
           <Field label="Adds">
@@ -797,7 +788,7 @@ function FoodRow({ f, onDelete }: { f: Food; onDelete: (id: string) => void }) {
       <td className="border-b border-line py-1.5 pr-2 font-mono">{r1(f.prot)} g</td>
       <td className="border-b border-line py-1.5 pr-2 text-muted">{f.per === "100g" ? "100 g" : "each"}</td>
       <td className="border-b border-line py-1.5">
-        <button onClick={() => (armed ? onDelete(f.id) : setArmed(true))} className="text-muted hover:text-accent" aria-label={`Delete ${f.name}`}>
+        <button onClick={() => (armed ? onDelete(f.id) : setArmed(true))} className={buttonClass({ variant: "ghost", size: "sm", icon: !armed })} aria-label={`Delete ${f.name}`}>
           {armed ? "sure?" : "✕"}
         </button>
       </td>

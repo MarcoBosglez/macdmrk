@@ -1,19 +1,17 @@
-/* Fixed colors, not theme tokens — this bubble is always the same
-   dark terminal green regardless of the site's light/dark toggle. */
+/* The page tips bubble, bottom-left. A shared card in the theme's
+   colours, with one square corner so it reads as a speech bubble. */
 .wrap {
   position: fixed;
   left: 20px;
   bottom: 20px;
   z-index: 40;
+  --btn-bg: var(--bg);
 }
 
 .bubble {
   max-width: min(340px, calc(100vw - 40px));
-  background: #0b1c13;
-  border: 1px solid #2c5c42;
-  border-radius: 16px 16px 16px 4px;
   padding: 12px 14px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  border-bottom-left-radius: 4px;
 }
 
 .enter {
@@ -42,8 +40,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-family: var(--font-jetbrains-mono, "JetBrains Mono", monospace);
-  font-size: 10.5px;
+  font: 10.5px var(--font-label);
 }
 
 .tag {
@@ -53,86 +50,25 @@
 .topRight {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .counter {
-  color: #8fb7a0;
+  color: var(--ink2);
 }
 
-.closeBtn,
-.nextBtn,
-.reopenBtn {
-  all: unset;
-  cursor: pointer;
-  border-radius: 8px;
-}
-
-.closeBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: -6px -6px -6px 0;
-  color: #8fb7a0;
-  font-size: 16px;
-  line-height: 1;
-}
-
-.closeBtn:hover {
-  color: #e3f5ea;
+.close {
+  margin: -6px -8px -6px 0;
 }
 
 .text {
-  margin: 6px 0 0;
-  font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
-  font-size: 14px;
-  line-height: 1.5;
-  color: #e3f5ea;
+  margin: 6px 0 10px;
+  font: 14px / 1.5 var(--font-read);
+  color: var(--ink);
 }
 
-.nextBtn {
-  display: inline-block;
-  margin-top: 8px;
-  font-family: var(--font-jetbrains-mono, "JetBrains Mono", monospace);
-  font-size: 11px;
-  color: #7dffa8;
-}
-
-.nextBtn:hover {
-  color: #9dffc0;
-}
-
-.closeBtn:focus-visible,
-.nextBtn:focus-visible,
-.reopenBtn:focus-visible {
-  outline: 2px solid #7dffa8;
-  outline-offset: 2px;
-}
-
-.reopenBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: #0f2419;
-  border: 1px solid #2c5c42;
-  border-radius: 50%;
-  color: #8fb7a0;
-  font-family: var(--font-jetbrains-mono, "JetBrains Mono", monospace);
-  font-size: 15px;
-  transition: border-color 0.15s ease;
-}
-
-.reopenBtn:hover {
-  border-color: #7dffa8;
-}
-
-/* The mobile nav bubble button also lives bottom-left (fixed bottom-6
-   left-6, 48px) below the md breakpoint — sit above it instead of on
-   top of it. */
+/* The mobile menu button also sits bottom-left below md (44px at
+   bottom 24px): stay above it. */
 @media (max-width: 767px) {
   .wrap {
     bottom: 84px;

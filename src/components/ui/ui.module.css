@@ -4,211 +4,260 @@
    variables here; a page adjusts spacing or width through className,
    never colour, radius or font. */
 
-/* ── Button ───────────────────────────────────────────────────────── */
+/* In Tailwind's components layer (like globals.css's own components),
+   so a Tailwind class passed through className can adjust layout or
+   size. Page CSS modules are unlayered and win too. */
+@layer components {
+  /* ── Button ───────────────────────────────────────────────────────── */
 
-.btn {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: var(--btn-h);
-  padding: 0 var(--btn-px);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  font: 700 var(--btn-fs) / 1 var(--font-label);
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    border-color 0.15s,
-    background-color 0.15s,
-    color 0.15s,
-    filter 0.15s;
-}
-.md {
-  --btn-h: var(--control-h);
-  --btn-px: 20px;
-  --btn-fs: 13px;
-}
-.sm {
-  --btn-h: 34px;
-  --btn-px: 14px;
-  --btn-fs: 12px;
-}
-/* A round button holding only an icon. Give it an aria-label. */
-.icon {
-  width: var(--btn-h);
-  padding: 0;
-}
-/* Its text is centred, so it needs less side padding, and it may shrink
-   to share a row (the sidebar's prev / next). */
-.block {
-  width: 100%;
-  min-width: 0;
-  padding-inline: 12px;
-}
+  .btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--btn-h);
+    padding: 0 var(--btn-px);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font: 700 var(--btn-fs) / 1 var(--font-label);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      color 0.15s,
+      filter 0.15s;
+  }
+  .md {
+    --btn-h: var(--control-h);
+    --btn-px: 20px;
+    --btn-fs: 13px;
+  }
+  .sm {
+    --btn-h: 34px;
+    --btn-px: 14px;
+    --btn-fs: 12px;
+  }
+  /* A round button holding only an icon. Give it an aria-label. */
+  .icon {
+    width: var(--btn-h);
+    padding: 0;
+  }
+  /* Its text is centred, so it needs less side padding, and it may shrink
+     to share a row (the sidebar's prev / next). */
+  .block {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 12px;
+  }
 
-.primary {
-  border-color: var(--acc);
-  background: var(--acc);
-  color: var(--accink);
-}
-.primary:not(:disabled):hover {
-  filter: brightness(1.08);
-}
-/* --btn-bg lets a bar that sits over other content give its buttons a
-   solid fill (the case-study nav sets it to var(--bg)). */
-.secondary {
-  border-color: var(--line);
-  background: var(--btn-bg, transparent);
-  color: var(--ink);
-}
-.secondary:not(:disabled):hover {
-  border-color: var(--acc);
-}
-.ghost {
-  background: transparent;
-  color: var(--ink2);
-}
-.ghost:not(:disabled):hover {
-  background: color-mix(in srgb, var(--acc) 12%, transparent);
-  color: var(--ink);
-}
-/* The selected one of a group (filters, options). Not on icon buttons:
-   an on/off icon (mute, theme) already shows its state by its icon. */
-.secondary[aria-pressed="true"]:not(.icon),
-.ghost[aria-pressed="true"]:not(.icon) {
-  border-color: var(--acc);
-  background: color-mix(in srgb, var(--acc) 14%, transparent);
-  color: var(--ink);
-}
-.btn:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.btn:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-}
+  .primary {
+    border-color: var(--acc);
+    background: var(--acc);
+    color: var(--accink);
+  }
+  .primary:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+  /* --btn-bg lets a bar that sits over other content give its buttons a
+     solid fill (the case-study nav sets it to var(--bg)). */
+  .secondary {
+    border-color: var(--line);
+    background: var(--btn-bg, transparent);
+    color: var(--ink);
+  }
+  .secondary:not(:disabled):hover,
+  .secondary[aria-haspopup][aria-expanded="true"] {
+    border-color: var(--acc);
+  }
+  .ghost {
+    background: transparent;
+    color: var(--ink2);
+  }
+  .ghost:not(:disabled):hover {
+    background: color-mix(in srgb, var(--acc) 12%, transparent);
+    color: var(--ink);
+  }
+  /* The selected one of a group (filters, options). Not on icon buttons:
+     an on/off icon (mute, theme) already shows its state by its icon. */
+  .secondary[aria-pressed="true"]:not(.icon),
+  .ghost[aria-pressed="true"]:not(.icon) {
+    border-color: var(--acc);
+    background: color-mix(in srgb, var(--acc) 14%, transparent);
+    color: var(--ink);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
 
-/* ── Card ─────────────────────────────────────────────────────────── */
+  /* ── Card ─────────────────────────────────────────────────────────── */
 
-.card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
-}
-.raised {
-  background: var(--card);
-}
-.deep {
-  background: var(--card-deep);
-}
-/* A box inside a card: smaller radius, no shadow of its own. */
-.inner {
-  border-radius: var(--radius-inner);
-  box-shadow: none;
-}
+  .card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+  .raised {
+    background: var(--card);
+  }
+  .deep {
+    background: var(--card-deep);
+  }
+  /* A box inside a card: smaller radius, no shadow of its own. */
+  .inner {
+    border-radius: var(--radius-inner);
+    box-shadow: none;
+  }
+  .interactive {
+    transition:
+      border-color 0.18s,
+      transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .interactive:hover,
+  .interactive:has(:focus-visible),
+  .interactive:focus-visible {
+    border-color: var(--acc);
+  }
 
-/* ── Chip (a label, not a control) ────────────────────────────────── */
+  /* ── Chip (a label, not a control) ────────────────────────────────── */
 
-.chip {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  height: var(--chip-h);
-  padding: 0 var(--chip-px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--acc) 6%, transparent);
-  color: var(--ink);
-  font: 500 var(--chip-fs) / 1 var(--font-label);
-  white-space: nowrap;
-}
-.chipMd {
-  --chip-h: 36px;
-  --chip-px: 15px;
-  --chip-fs: 13px;
-}
-.chipSm {
-  --chip-h: 28px;
-  --chip-px: 11px;
-  --chip-fs: 12px;
-}
-.chipAccent {
-  border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
-  color: var(--acc);
-}
+  .chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: var(--chip-h);
+    padding: 0 var(--chip-px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--acc) 6%, transparent);
+    color: var(--ink);
+    font: 500 var(--chip-fs) / 1 var(--font-label);
+    white-space: nowrap;
+  }
+  .chipMd {
+    --chip-h: 36px;
+    --chip-px: 15px;
+    --chip-fs: 13px;
+  }
+  .chipSm {
+    --chip-h: 28px;
+    --chip-px: 11px;
+    --chip-fs: 12px;
+  }
+  .chipAccent {
+    border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
+    color: var(--acc);
+  }
+  .chipWarn {
+    border-color: color-mix(in srgb, var(--coral) 45%, var(--line));
+    background: color-mix(in srgb, var(--coral) 10%, transparent);
+    color: var(--coral);
+  }
 
-/* ── Tabs ─────────────────────────────────────────────────────────── */
+  /* ── Input ────────────────────────────────────────────────────── */
 
-/* Segmented: one rounded bar, the selected tab filled. For switching
-   between views of the same thing (the demo's steps). */
-.segmented {
-  display: inline-flex;
-  max-width: 100%;
-  gap: 4px;
-  padding: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--tbg);
-}
-.segmented::-webkit-scrollbar {
-  display: none;
-}
-.segmented button {
-  display: inline-flex;
-  flex: 1 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  color: var(--tfg);
-  font: 600 13px var(--font-read);
-  white-space: nowrap;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
-}
-/* A step number before the label. */
-.segmented i {
-  font: 700 11px var(--font-label);
-  font-style: normal;
-  opacity: 0.6;
-}
-.segmented button:not([aria-pressed="true"]):hover {
-  background: color-mix(in srgb, var(--tp) 14%, transparent);
-}
-.segmented button[aria-pressed="true"] {
-  background: var(--tp);
-  color: var(--tbg);
-}
-.segmented button:focus-visible {
-  outline: 2px solid var(--tp);
-  outline-offset: -3px;
-}
-.segmented button[aria-pressed="true"]:focus-visible {
-  outline-color: var(--tbg);
-}
+  /* Text, number, date and select fields. */
+  .input {
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-inner);
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px / 1.3 var(--font-label);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input::placeholder {
+    color: var(--ink2);
+    opacity: 0.7;
+  }
+  .input:hover {
+    border-color: color-mix(in srgb, var(--acc) 50%, var(--line));
+  }
+  .input:focus-visible {
+    border-color: var(--acc);
+  }
+  .input:disabled {
+    opacity: 0.5;
+  }
 
-/* Options: separate small pill buttons that wrap. For picking one of a
-   few settings (a map, a step). */
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-/* Tighter than a small button, so a few options share a row in a
-   narrow column. */
-.options button {
-  --btn-h: 30px;
-  --btn-px: 11px;
-  --btn-fs: 11.5px;
-  font-weight: 500;
+  /* ── Tabs ─────────────────────────────────────────────────────────── */
+
+  /* Segmented: one rounded bar, the selected tab filled. For switching
+     between views of the same thing (the demo's steps). */
+  .segmented {
+    display: inline-flex;
+    max-width: 100%;
+    gap: 4px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--tbg);
+  }
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+  .segmented button {
+    display: inline-flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    color: var(--tfg);
+    font: 600 13px var(--font-read);
+    white-space: nowrap;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  /* A step number before the label. */
+  .segmented i {
+    font: 700 11px var(--font-label);
+    font-style: normal;
+    opacity: 0.6;
+  }
+  .segmented button:not([aria-pressed="true"]):hover {
+    background: color-mix(in srgb, var(--tp) 14%, transparent);
+  }
+  .segmented button[aria-pressed="true"] {
+    background: var(--tp);
+    color: var(--tbg);
+  }
+  .segmented button:focus-visible {
+    outline: 2px solid var(--tp);
+    outline-offset: -3px;
+  }
+  .segmented button[aria-pressed="true"]:focus-visible {
+    outline-color: var(--tbg);
+  }
+
+  /* Options: separate small pill buttons that wrap. For picking one of a
+     few settings (a map, a step). */
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  /* Tighter than a small button, so a few options share a row in a
+     narrow column. */
+  .options button {
+    --btn-h: 30px;
+    --btn-px: 11px;
+    --btn-fs: 11.5px;
+    font-weight: 500;
+  }
 }

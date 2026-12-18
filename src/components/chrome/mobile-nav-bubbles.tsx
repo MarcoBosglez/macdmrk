@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
 import { useSound } from "@/components/providers/sound-provider";
 import { useLocale } from "@/components/providers/locale-provider";
 import { NAV_ITEMS, isMinimalChromePage } from "@/lib/data/nav";
+import { Button } from "@/components/ui";
 
 // The mobile nav: a single round button fixed at the bottom-left that
 // pops open a stack of "bubble" links above it. Hidden at md and up,
@@ -34,7 +34,7 @@ export function MobileNavBubbles() {
   return (
     // Wrapper stays button-sized (the popup list is absolute) so the
     // button doesn't shift as the list opens/closes.
-    <div className="fixed bottom-6 left-6 z-30 md:hidden">
+    <div className="fixed bottom-6 left-6 z-30 [--btn-bg:var(--bg)] md:hidden">
       <div className="pointer-events-none absolute bottom-full left-0 mb-2.5 flex flex-col items-start gap-2.5">
         <AnimatePresence>
           {open &&
@@ -49,35 +49,34 @@ export function MobileNavBubbles() {
                   transition={{ duration: 0.15, delay: index * 0.03 }}
                   className="pointer-events-auto"
                 >
-                  <Link
+                  <Button
                     href={item.href}
+                    size="sm"
+                    variant={active ? "primary" : "secondary"}
+                    aria-current={active ? "page" : undefined}
                     onClick={closeAfterNavigating}
-                    className={cn(
-                      "block rounded-full border px-4 py-2 font-mono text-xs font-bold whitespace-nowrap shadow-lg",
-                      active
-                        ? "border-accent bg-accent text-bg"
-                        : "border-line bg-panel text-ink"
-                    )}
+                    className="shadow-lg"
                   >
                     {t.nav[item.key]}
-                  </Link>
+                  </Button>
                 </motion.div>
               );
             })}
         </AnimatePresence>
       </div>
 
-      <button
+      <Button
+        icon
         onClick={() => {
           playClick("toggle");
           setOpen((wasOpen) => !wasOpen);
         }}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-panel text-lg text-ink shadow-lg"
+        className="shadow-lg"
       >
-        {open ? "✕" : "☰"}
-      </button>
+        {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+      </Button>
     </div>
   );
 }

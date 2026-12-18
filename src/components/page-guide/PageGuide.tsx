@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { pageTips, type Tip } from "@/data/page-tips";
+import { Button, Card } from "@/components/ui";
 import styles from "./PageGuide.module.css";
 
 const CLOSED_KEY = "page-guide-closed";
@@ -15,9 +16,9 @@ const TAG_LABEL: Record<Tip["tag"], string> = {
 };
 
 const TAG_COLOR: Record<Tip["tag"], string> = {
-  welcome: "#7dffa8",
-  "how-to": "#7fb2ff",
-  tip: "#ffb347",
+  welcome: "var(--acc)",
+  "how-to": "var(--blue)",
+  tip: "var(--amber)",
 };
 
 function matchTips(pathname: string): Tip[] {
@@ -120,9 +121,9 @@ export function PageGuide() {
   if (closed) {
     return (
       <div className={styles.wrap}>
-        <button type="button" aria-label="Show page tips" className={styles.reopenBtn} onClick={handleReopen}>
+        <Button icon aria-label="Show page tips" className="shadow-lg" onClick={handleReopen}>
           ?
-        </button>
+        </Button>
       </div>
     );
   }
@@ -132,7 +133,8 @@ export function PageGuide() {
 
   return (
     <div className={styles.wrap}>
-      <aside
+      <Card
+        as="aside"
         key={pathname}
         aria-label="Page tips"
         className={`${styles.bubble} ${styles.enter} ${hideForInput ? styles.hiddenForInput : ""}`}
@@ -148,20 +150,20 @@ export function PageGuide() {
                 {safeIndex + 1}/{tips.length}
               </span>
             )}
-            <button type="button" aria-label="Close page tips" className={styles.closeBtn} onClick={handleClose}>
+            <Button icon size="sm" variant="ghost" aria-label="Close page tips" className={styles.close} onClick={handleClose}>
               ×
-            </button>
+            </Button>
           </div>
         </div>
         <p className={styles.text} aria-live="polite">
           {current.text}
         </p>
         {tips.length > 1 && (
-          <button type="button" className={styles.nextBtn} onClick={handleNext}>
+          <Button size="sm" onClick={handleNext}>
             next tip →
-          </button>
+          </Button>
         )}
-      </aside>
+      </Card>
     </div>
   );
 }

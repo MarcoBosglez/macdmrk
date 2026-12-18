@@ -51,33 +51,6 @@
   gap: 2px;
 }
 
-.filter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: 34px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--ink2);
-  font: 13.5px var(--font-label);
-  text-align: left;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.filter:hover {
-  color: var(--ink);
-}
-
-.filter[aria-pressed="true"] {
-  background: var(--acc);
-  color: var(--accink);
-  font-weight: 700;
-}
-
-.filter:focus-visible,
 .link:focus-visible {
   outline: 2px solid var(--acc);
   outline-offset: 2px;
@@ -229,16 +202,10 @@
     display: none;
   }
 
-  .filter {
+  /* In a row, each filter takes its own width. */
+  .filters > button {
     flex: none;
-    height: 30px;
-    padding: 0 12px;
-    border: 1px solid var(--line);
-    font-size: 12px;
-  }
-
-  .filter[aria-pressed="true"] {
-    border-color: var(--acc);
+    width: auto;
   }
 
   .links {
@@ -313,27 +280,6 @@
 .counter {
   font: 13px var(--font-label);
   color: var(--ink2);
-}
-
-.round {
-  display: grid;
-  place-items: center;
-  width: var(--control-h);
-  height: var(--control-h);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--ink);
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.round:hover {
-  border-color: var(--acc);
-}
-
-.round:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
 }
 
 .viewerTitle {

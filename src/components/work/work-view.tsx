@@ -6,6 +6,7 @@ import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { ViewPane } from "@/components/chrome/view-pane";
 import { CATEGORY_LABEL_KEY, ProjectCard } from "@/components/work/project-card";
+import { Button, cardClass } from "@/components/ui";
 import type { Project, ProjectCategory } from "@/lib/data/projects";
 
 const PER_PAGE = 4;
@@ -68,15 +69,12 @@ function FilterMenu({
 
   return (
     <div ref={rootRef} className="relative">
-      <button
+      <Button
         ref={buttonRef}
-        type="button"
+        size="sm"
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-8 items-center gap-2 rounded-full border px-3 font-mono text-[11px] transition-colors hover:border-line-hot ${
-          filtered || open ? "border-accent" : "border-line"
-        }`}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-muted">
           <path d="M3 5h18M6 12h12M10 19h4" />
@@ -87,14 +85,14 @@ function FilterMenu({
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`text-muted transition-transform ${open ? "rotate-180" : ""}`}>
           <path d="m6 9 6 6 6-6" />
         </svg>
-      </button>
+      </Button>
 
       {open ? (
         <div
           role="menu"
           aria-label={filterLabel}
           onKeyDown={onMenuKeyDown}
-          className="absolute left-0 top-full z-20 mt-1.5 flex min-w-[190px] flex-col gap-0.5 rounded-[14px] border border-line p-1 shadow-[0_14px_34px_rgba(0,0,0,0.35)] [background:var(--bg)]"
+          className={cardClass({ inner: true }, "absolute left-0 top-full z-20 mt-1.5 flex min-w-[190px] flex-col gap-0.5 p-1 shadow-lg")}
         >
           {FILTERS.map((f, i) => {
             const active = f === value;
@@ -264,41 +262,31 @@ export function WorkView({ projects }: { projects: Project[] }) {
                 className={`flex items-center gap-1.5 font-mono text-[12px] ${pageCount <= 1 ? "invisible" : ""}`}
               >
                 <span className="mr-1 text-[11px] text-muted">{t.work.pageLabel.toLowerCase()}</span>
-                <button
-                  type="button"
-                  aria-label={t.work.prevPageLabel}
-                  disabled={current === 0}
-                  onClick={() => goToPage(current - 1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-hot disabled:cursor-default disabled:opacity-35"
-                >
+                <Button icon size="sm" aria-label={t.work.prevPageLabel} disabled={current === 0} onClick={() => goToPage(current - 1)}>
                   ←
-                </button>
+                </Button>
                 {Array.from({ length: Math.max(pageCount, 1) }, (_, n) => (
-                  <button
+                  <Button
                     key={n}
-                    type="button"
+                    icon
+                    size="sm"
+                    variant={n === current ? "primary" : "secondary"}
                     aria-label={`${t.work.pageLabel} ${n + 1}`}
                     aria-current={n === current ? "page" : undefined}
                     onClick={() => goToPage(n)}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border font-bold transition-colors hover:border-line-hot"
-                    style={{
-                      background: n === current ? "var(--accent)" : "var(--bg)",
-                      color: n === current ? "var(--bg)" : "var(--ink)",
-                      borderColor: n === current ? "var(--accent)" : "var(--line)",
-                    }}
                   >
                     {n + 1}
-                  </button>
+                  </Button>
                 ))}
-                <button
-                  type="button"
+                <Button
+                  icon
+                  size="sm"
                   aria-label={t.work.nextPageLabel}
                   disabled={current >= pageCount - 1}
                   onClick={() => goToPage(current + 1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-hot disabled:cursor-default disabled:opacity-35"
                 >
                   →
-                </button>
+                </Button>
               </nav>
             ) : null}
           </div>

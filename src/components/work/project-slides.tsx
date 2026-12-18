@@ -8,12 +8,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Enlargeable } from "@/components/work/project-figure";
+import { Button } from "@/components/ui";
 
 const MUTED = "var(--ink2)";
 const AMBER = "var(--amber)";
 const MONO = "var(--font-jetbrains-mono, ui-monospace, monospace)";
-const PAGER_BUTTON =
-  "flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-hot disabled:cursor-default disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)]";
 
 export function ProjectSlides({
   items,
@@ -66,24 +65,18 @@ export function ProjectSlides({
           — {current.caption}
         </span>
         <span className="flex shrink-0 gap-1.5">
-          <button
-            type="button"
-            aria-label={prevLabel}
-            disabled={index === 0}
-            onClick={() => setIndex(index - 1)}
-            className={PAGER_BUTTON}
-          >
+          <Button icon size="sm" aria-label={prevLabel} disabled={index === 0} onClick={() => setIndex(index - 1)}>
             ←
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            icon
+            size="sm"
             aria-label={nextLabel}
             disabled={index === items.length - 1}
             onClick={() => setIndex(index + 1)}
-            className={PAGER_BUTTON}
           >
             →
-          </button>
+          </Button>
         </span>
       </figcaption>
     </figure>

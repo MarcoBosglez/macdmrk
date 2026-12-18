@@ -106,7 +106,7 @@ export function ChromeBar() {
       <span className="hidden text-accent sm:inline">{t.chrome.openToWork}</span>
       <span className="text-muted tabular-nums">{mounted ? clock : "--:--"}</span>
       <span className={s.divider} aria-hidden="true" />
-      <PrefsPill className={s.prefs} buttonClassName={s.ib} />
+      <PrefsPill className={s.prefs} />
     </div>
   );
 

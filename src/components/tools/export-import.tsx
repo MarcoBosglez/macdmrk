@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Button } from "@/components/ui";
 
 // A plain JSON download + a file picker that hands the parsed object
 // back to the caller — used identically by /lift (sessions + check-ins)
@@ -55,20 +56,12 @@ export function ExportImport({
 
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      <button
-        type="button"
-        onClick={handleExport}
-        className="rounded-[10px] border border-line bg-glass-soft px-3 py-1.5 font-mono text-[11px] font-bold text-ink transition-colors hover:border-line-hot hover:text-accent"
-      >
+      <Button size="sm" onClick={handleExport}>
         export json
-      </button>
-      <button
-        type="button"
-        onClick={handleImportClick}
-        className="rounded-[10px] border border-line bg-glass-soft px-3 py-1.5 font-mono text-[11px] font-bold text-ink transition-colors hover:border-line-hot hover:text-accent"
-      >
+      </Button>
+      <Button size="sm" onClick={handleImportClick}>
         import json
-      </button>
+      </Button>
       <input ref={fileRef} type="file" accept="application/json" hidden onChange={handleFileChange} />
       {status ? <span className="font-mono text-[11px] text-muted">{status}</span> : null}
     </div>

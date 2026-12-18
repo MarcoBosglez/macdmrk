@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
+import { Button, Card } from "@/components/ui";
 
 export function NotFoundContent() {
   const { t } = useLocale();
@@ -10,7 +10,7 @@ export function NotFoundContent() {
 
   return (
     <div className="animate-fade flex h-full items-center justify-center py-1.5">
-      <div className="flex max-w-[440px] flex-col items-center gap-3 rounded-[22px] border border-line bg-glass p-8 text-center [backdrop-filter:blur(22px)_saturate(1.3)] [box-shadow:var(--shadow)]">
+      <Card className="flex max-w-[440px] flex-col items-center gap-3 p-8 text-center [backdrop-filter:blur(22px)_saturate(1.3)]">
         <div className="font-mono text-[11px] tracking-[0.16em] uppercase text-accent">
           ~/ cat 404.txt
         </div>
@@ -21,14 +21,10 @@ export function NotFoundContent() {
           {t.notFound.title}
         </div>
         <p className="text-[13px] leading-relaxed text-dim">{t.notFound.description}</p>
-        <Link
-          href="/"
-          onClick={() => playClick("nav")}
-          className="mt-1 font-mono text-[13px] font-bold text-accent hover:underline"
-        >
+        <Button href="/" variant="primary" className="mt-1" onClick={() => playClick("nav")}>
           {t.notFound.cta}
-        </Link>
-      </div>
+        </Button>
+      </Card>
     </div>
   );
 }

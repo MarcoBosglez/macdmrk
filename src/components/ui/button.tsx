@@ -11,7 +11,7 @@
 // Selected state in a group: pass aria-pressed.
 
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type Ref } from "react";
 import s from "./ui.module.css";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
@@ -39,16 +39,22 @@ type AsLink = Look &
     external?: boolean;
   };
 
-export function Button(props: AsButton | AsLink) {
+// forwardRef so a caller can focus it (the work filter returns focus to
+// its button when the menu closes). React 18 doesn't pass ref as a prop.
+export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, AsButton | AsLink>(function Button(props, ref) {
   if (props.href !== undefined) {
     const { variant, size, icon, block, className, href, external, ...rest } = props as AsLink;
     const cls = buttonClass({ variant, size, icon, block }, className);
-    return external ? (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} {...rest} />
+    if (external) {
+      return <a ref={ref as Ref<HTMLAnchorElement>} href={href} target="_blank" rel="noopener noreferrer" className={cls} {...rest} />;
+    }
+    // mailto:, tel: and full URLs aren't pages of this site: a plain link.
+    return /^[a-z][a-z0-9+.-]*:/i.test(href) ? (
+      <a ref={ref as Ref<HTMLAnchorElement>} href={href} className={cls} {...rest} />
     ) : (
-      <Link href={href} className={cls} {...rest} />
+      <Link ref={ref as Ref<HTMLAnchorElement>} href={href} className={cls} {...rest} />
     );
   }
   const { variant, size, icon, block, className, type = "button", ...rest } = props as AsButton;
-  return <button type={type} className={buttonClass({ variant, size, icon, block }, className)} {...rest} />;
-}
+  return <button ref={ref as Ref<HTMLButtonElement>} type={type} className={buttonClass({ variant, size, icon, block }, className)} {...rest} />;
+});

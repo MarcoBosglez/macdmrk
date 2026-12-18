@@ -17,14 +17,14 @@ import { useSound } from "@/components/providers/sound-provider";
 
 // Same candy colours as the project page's terminal accents.
 const REACTIONS: Record<string, string> = {
-  "<3": "#ff8a7a",
-  "^_^": "#ffb347",
-  ">_<": "#ffb347",
-  ":)": "#ffb347",
-  ":D": "#ffb347",
-  xD: "#c792ea",
-  "o_O": "#c792ea",
-  "T_T": "#7fb2ff",
+  "<3": "var(--coral)",
+  "^_^": "var(--amber)",
+  ">_<": "var(--amber)",
+  ":)": "var(--amber)",
+  ":D": "var(--amber)",
+  xD: "var(--ai-lav)",
+  "o_O": "var(--ai-lav)",
+  "T_T": "var(--blue)",
 };
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

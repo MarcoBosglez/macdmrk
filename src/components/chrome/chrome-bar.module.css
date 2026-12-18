@@ -81,30 +81,6 @@
   gap: 2px;
 }
 
-.ib {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-pill);
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font: 700 11px var(--font-label);
-  transition: background 0.15s, color 0.15s;
-}
-
-.ib:hover {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent);
-}
-
-.ib:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
 /* Explicit grid columns, so the status pill stays on the right even
    when the nav (centre) is hidden below md and takes no cell. */
 .logoLink {

@@ -32,15 +32,21 @@ Try to avoid having to scroll in all main sections.
 
 ## Design system: reuse the site's pieces
 
-Anything new (a button, a card, a scrolling list, a panel) has to look
-like the rest of the site in all three themes: dark, mint and electric.
-Before styling something, look for the shared piece below and use it.
-Don't restyle it locally. This includes the tools (lift log, meal log):
-they follow the site themes too.
+These rules are for new work. Anything new (a button, a card, a
+scrolling list, a panel) has to look like the rest of the site in all
+three themes: dark, mint and electric. Before styling something, look
+for the shared piece below and use it. Don't restyle it locally. This
+includes the tools (lift log, meal log): they follow the site themes too.
+
+Not everything has to match. Existing pieces with their own design keep
+it: the hub presentation card and its social buttons, Pingu's chat, the
+about portrait card, the experience receipt and the eye animation.
+Don't convert existing work to the shared pieces unless I ask.
 
 - Colours: only the theme variables in `src/styles/themes.css`
   (`--bg --card --card-deep --line --ink --ink2 --acc --accink --tbg
-  --tfg --tp --amber --shadow`, plus `--ai-*` for Pingu). No hex or rgb
+  --tfg --tp --amber --blue --coral --shadow`, plus `--ai-*` for
+  Pingu). `--coral` is for warnings and errors. No hex or rgb
   values in components. If a colour is missing, add a variable for all
   three themes in `themes.css`. The older names (`--accent`, `--dim`,
   `--glass`…) are aliases kept for old code; new code uses the names
@@ -63,12 +69,18 @@ they follow the site themes too.
     and `sm` (34px); `icon` for a round icon-only button (give it an
     aria-label); `href` makes it a link, `external` opens a new tab.
   - `Card`: every panel. `tone="raised"` or `"deep"`; `inner` for a box
-    inside a card.
+    inside a card; `interactive` when the whole card is a link (accent
+    border on hover); `as` sets the element (`section`, `a`…).
   - `Chip`: a small label that isn't clickable (tags, stack, status).
+    `accent` or `warn` (coral) for one that needs attention.
+  - `Input`: every text, number and date field; `inputClass()` for a
+    `<select>` or `<textarea>`.
   - `Tabs`: a row where one is selected (aria-pressed, ← and → keys).
     `look="segmented"` or `"options"`.
-  - `buttonClass`, `cardClass` and `chipClass` give the same classes for
-    an element that can't be the component.
+  - `buttonClass`, `cardClass`, `chipClass` and `inputClass` give the
+    same classes for an element that can't be the component.
+  - These styles sit in Tailwind's `components` layer, so a Tailwind
+    class in `className` can change layout or size.
 
   Pass `className` for layout and spacing only, never colour, radius or
   font. If none of these fits, add a variant to the shared piece rather

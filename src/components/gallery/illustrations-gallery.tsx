@@ -9,6 +9,7 @@ import { useSound } from "@/components/providers/sound-provider";
 import { useLocale } from "@/components/providers/locale-provider";
 import { ViewPane } from "@/components/chrome/view-pane";
 import { SectionLabel } from "@/components/chrome/section-label";
+import { Button } from "@/components/ui";
 import { LINKS } from "@/lib/data/links";
 import { SPAN, layoutShapes } from "@/lib/gallery-layout";
 import type { Illustration } from "@/lib/data/illustrations";
@@ -133,16 +134,18 @@ export function IllustrationsGallery({
             </SectionLabel>
             <div role="group" aria-labelledby="gallery-type" className={s.filters}>
               {[{ id: "all", count: illustrations.length }, ...categories].map((c) => (
-                <button
+                <Button
                   key={c.id}
-                  type="button"
+                  size="sm"
+                  block
+                  variant={c.id === type ? "primary" : "ghost"}
                   aria-pressed={c.id === type}
                   onClick={() => pickType(c.id)}
-                  className={s.filter}
+                  className="justify-between"
                 >
                   <span>{label(c.id)}</span>
                   <span className={s.filterCount}>{c.count}</span>
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -321,9 +324,9 @@ function Viewer({
           <span className={s.counter}>
             {pad(index + 1)} / {pad(total)}
           </span>
-          <button ref={closeRef} type="button" onClick={onClose} aria-label={t.gallery.close} className={s.round}>
+          <Button ref={closeRef} icon onClick={onClose} aria-label={t.gallery.close}>
             <X className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
 
         <h2 className={s.viewerTitle}>{piece.title}</h2>
@@ -347,12 +350,12 @@ function Viewer({
 
         {total > 1 ? (
           <div className={s.navRow}>
-            <button type="button" onClick={() => onStep(-1)} aria-label={t.gallery.prev} className={s.round}>
+            <Button icon onClick={() => onStep(-1)} aria-label={t.gallery.prev}>
               <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button type="button" onClick={() => onStep(1)} aria-label={t.gallery.next} className={s.round}>
+            </Button>
+            <Button icon onClick={() => onStep(1)} aria-label={t.gallery.next}>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
         ) : null}
       </div>

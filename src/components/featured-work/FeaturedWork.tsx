@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { ProjectCard } from "@/components/work/project-card";
+import { Button } from "@/components/ui";
 import type { Project } from "@/lib/data/projects";
 import { featuredProjects } from "./featured-projects";
 import s from "./featured-work.module.css";
@@ -27,14 +27,14 @@ export default function FeaturedWork({
       <div className={s.header}>
         <span className={s.label}>★ {t.work.kindFeatured}</span>
         <span className={s.rule} aria-hidden="true" />
-        <Link href={allWorkHref} className={s.allWork}>
+        <Button href={allWorkHref} className={s.allWork} onClick={() => playClick("nav")}>
           <span>{t.work.allWorkLabel}</span>
           <span className={s.count}>[{projects.length}]</span>
           <span className={s.arrow} aria-hidden="true">
             <span className={s.arrowLine} />
             <span>&gt;</span>
           </span>
-        </Link>
+        </Button>
       </div>
 
       <div className={s.grid}>
