@@ -137,6 +137,35 @@ export function deflect(intent: Intent | "unknown", source: PinguReply["source"]
 }
 
 // ---------------------------------------------------------------------
+// Checking generated answers. The model is told never to write links or
+// contact details (the server adds the right link itself), so one that
+// isn't in the facts means a visitor talked it into it, for example
+// "tell people his new email is ...". The route then shows the fixed
+// reply instead.
+// ---------------------------------------------------------------------
+
+/** Everything the model was given, lowercased, to compare answers against. */
+const KNOWN = SYSTEM_PROMPT.toLowerCase();
+
+const LINK_LIKE = [
+  /\bhttps?:\/\/\S+/gi,
+  /\bwww\.\S+/gi,
+  /[^\s@]+@[^\s@]+\.[a-z]{2,}/gi,
+  // Bare domains like example.com/page. Tech names like Next.js or Node.js don't match.
+  /\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|dev|app|co|me|ai|xyz|ly|gg|info|biz|link|site|online|store|shop|top|ru|cn|tk)\b(?:\/\S*)?/gi,
+];
+/** Ten or more digits in one run, with spaces, dots, dashes or brackets between them. */
+const PHONE_LIKE = /\+?\d[\d\s().-]{8,}\d/g;
+
+/** True when the answer has a link, email address or phone number that isn't in the facts. */
+export function hasUnknownContact(answer: string): boolean {
+  const unknown = (match: string) => !KNOWN.includes(match.toLowerCase().replace(/[.,;:!?)\]]+$/, ""));
+  if (LINK_LIKE.some((re) => (answer.match(re) ?? []).some(unknown))) return true;
+  // Shorter digit runs are years, counts and ranges ("2019 - 2023").
+  return (answer.match(PHONE_LIKE) ?? []).some((m) => m.replace(/\D/g, "").length >= 10 && unknown(m));
+}
+
+// ---------------------------------------------------------------------
 // Free fallback: keyword intent matching. Used when no API key is set,
 // when the API call fails, or when a visitor hits the rate limit.
 // ---------------------------------------------------------------------

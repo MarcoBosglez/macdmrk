@@ -104,7 +104,8 @@ export const OFFLINE = "I can't reach my notes right now. Suggestion chips still
 /**
  * Why a typed question was answered without the model.
  * - rate_limit: this visitor sent more than 20 questions in 10 minutes
- * - quota: the provider's limit (Gemini free-tier quota, Claude spend limit) — HTTP 429
+ * - quota: the provider's limit (Gemini free-tier quota, Claude spend limit) — HTTP 429,
+ *   or the site's own cap on model calls per server instance (route.ts)
  * - busy: the provider is overloaded or down — HTTP 5xx / 529
  * - error: anything else (bad key, retired model, invalid answer)
  * No API key configured isn't a fallback: keyword mode is then the normal mode.

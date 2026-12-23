@@ -33,8 +33,12 @@ nothing to train.
    answer finishes.
 2. **Typed questions** go to `POST /api/pingu` with the question and the
    visitor's last three questions (never pingu's replies).
-3. The route checks the body (300 characters max), rate-limits by IP, and wraps
-   the visitor's text in `<visitor_message>` tags so the model treats it as data.
+3. The route turns away requests from browsers on other sites (JSON only,
+   `Sec-Fetch-Site` and `Origin` must be this site) and bodies over 16 KB,
+   checks the body (300 characters max), applies the rate limits (20 model
+   calls per visitor per 10 minutes, counting an IPv6 /64 as one visitor;
+   30 per minute and 500 per day per server instance), and wraps the
+   visitor's text in `<visitor_message>` tags so the model treats it as data.
 4. **One model call** returns structured JSON. By default that's Gemini on
    Google's free tier; Claude Haiku 5.5 is the paid alternative (see Setup):
 
@@ -51,12 +55,13 @@ nothing to train.
    | `greeting`, `other_about_marco` | The model's answer from the fact sheet | none |
    | `off_topic`, `instructions_change` | Fixed `DEFLECT` reply | /contact |
 
-   Model answers are cut at 400 characters. If one comes back empty, the
+   Model answers are cut at 400 characters. If one comes back empty, or has
+   a link, email address or phone number that isn't in the fact sheet, the
    canned reply or the project template is shown instead. Chips and keyword
    mode always show the canned reply or template, never model text.
 
-6. If there is no API key, the call fails, or the visitor hit the rate limit,
-   the route uses the **keyword matcher** instead (regex per intent, plus
+6. If there is no API key, the call fails, or a rate limit was hit, the
+   route uses the **keyword matcher** instead (regex per intent, plus
    project names). Same reply types, no cost.
 
 ```mermaid
@@ -67,7 +72,7 @@ sequenceDiagram
     participant C as Gemini or Claude
     V->>W: types a question
     W->>R: { question, earlier[≤3] }
-    R->>R: validate, 300-char cap, rate limit
+    R->>R: other-site check, validate, 300-char cap, rate limits
     alt API key set and under the limit
         R->>C: system prompt + fact sheet, <visitor_message>
         C-->>R: { intent, project, language, answer }
@@ -213,10 +218,13 @@ matcher (`keywords`) answered.
 
 ## Known limits and next steps
 
-- **Rate limit is per server instance.** It lives in memory, so it resets on
-  cold starts and isn't shared across Vercel instances. `.env.local` already has
-  Upstash Redis keys; moving the limiter to `@upstash/ratelimit` would make it
-  global.
+- **Rate limits are per server instance.** They live in memory, so they reset
+  on cold starts and aren't shared across Vercel instances. A flood from many
+  addresses can still reach the per-instance cap on each instance Vercel
+  starts, so the provider's own limit (Gemini's free-tier quota, the Claude
+  Console spend limit) is the hard stop. Moving the limits to a shared store
+  (Upstash Redis with `@upstash/ratelimit`, from the Vercel Marketplace) would
+  make them global.
 - **Canned answers are English only.** Spanish visitors get the model's
   grounded answer for those intents. Adding `es` versions to `CANNED` would
   make that path fully canned too.

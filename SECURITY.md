@@ -1,21 +1,31 @@
-# Security Policy
+# Security
 
-## Supported Versions
+This repository is the code for my portfolio site, https://www.macdmrk.dev.
+It has no releases or versions: only the live site and the `main` branch are
+kept up to date.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Reporting a problem
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+If you find a security issue in the site, please report it privately instead
+of opening a public issue:
 
-## Reporting a Vulnerability
+- through GitHub: the **Security** tab of this repository, then
+  **Report a vulnerability**, or
+- by email, to the address on https://www.macdmrk.dev/contact.
 
-Use this section to tell people how to report a vulnerability.
+It helps to include the page or request involved, the steps to reproduce it,
+and what you were able to see or do. I'll reply as soon as I can and let you
+know when it's fixed.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## What's covered
+
+- the site's pages, including the demos under `/demos`
+- the chat assistant's endpoint, `/api/pingu`
+- the code and history of this repository
+
+Getting the chat assistant to say something odd in your own chat isn't a
+security issue on its own, since only you see your chat. It is one if it
+shows information it shouldn't have, or affects other visitors.
+
+Please don't run load tests or send large numbers of requests to
+`/api/pingu`. Each question can cost money.
