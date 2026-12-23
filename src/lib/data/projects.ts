@@ -1021,7 +1021,7 @@ const ALL_PROJECTS: Project[] = [
   {
     slug: "how-predictable-is-mma",
     category: "academic", // swap for whatever your school/coursework category is called
-    featured: true,
+    featured: false,
     title: { en: "How Predictable Is MMA?", es: "¿Qué tan predecible es el MMA?" },
     kindLabel: { en: "Data Science", es: "Ciencia de Datos" },
     url: "https://github.com/MarcoBosglez/mma-predictions",
@@ -1187,6 +1187,294 @@ const ALL_PROJECTS: Project[] = [
       },
     ],
   }, // MMA PREDICT
+  {
+    slug: "raven-ufc-predictions",
+    category: "personal",
+    title: { en: "Raven: UFC Predictions Website", es: "Raven: sitio de predicciones de UFC" },
+    kindLabel: { en: "Machine Learning + Web", es: "Machine Learning + Web" },
+    url: "https://github.com/MarcoBosglez/mma-predictions",
+    demoUrl: "https://www.mmaraven.com",
+    years: "2026",
+    startYear: 2026,
+    heroImage: "/work/raven-window.webp",
+    heroImageLight: "/work/raven-window-light.webp",
+    tags: ["Python", "scikit-learn", "pandas", "Next.js", "TypeScript", "Web Scraping"],
+    pitch: {
+      en: "A website that predicts every upcoming UFC card with my own machine learning model and keeps score of every pick",
+      es: "Un sitio que predice cada cartelera de UFC con mi propio modelo de machine learning y lleva la cuenta de cada predicción",
+    },
+    story: {
+      question: {
+        en: "Could the model from my class project pick every UFC fight before it happens, and keep up with the betting favorite?",
+        es: "¿Podía el modelo de mi proyecto de clase predecir cada pelea de UFC antes de que pase, y mantenerse cerca del favorito de las apuestas?",
+      },
+      context: {
+        en: "My CS-545 project, How Predictable Is MMA?, tested models on fights that had already happened. A real prediction has to be made before the fight, with only what is known that week.",
+        es: "Mi proyecto de CS-545, ¿Qué tan predecible es el MMA?, probó modelos con peleas que ya habían pasado. Una predicción real se tiene que hacer antes de la pelea, solo con lo que se sabe esa semana.",
+      },
+      built: {
+        en: "A Python pipeline that runs on my PC every Monday and on fight weekends, a stats-only logistic regression trained again before every card, and a Next.js site in English and Spanish that shows each pick and its result.",
+        es: "Un pipeline en Python que corre en mi PC cada lunes y los fines de semana de pelea, una regresión logística que solo usa estadísticas y se vuelve a entrenar antes de cada cartelera, y un sitio en Next.js en inglés y español que muestra cada predicción y su resultado.",
+      },
+      answer: {
+        en: "Scored the way the site works, on 1,824 fights from 2023 to December 2026, the model picked 67.9% of the winners. The betting favorite won 69.7%. The site went live at mmaraven.com in December 2026.",
+        es: "Evaluado como funciona el sitio, en 1,824 peleas de 2023 a diciembre de 2026, el modelo acertó al ganador en 67.9%. El favorito de las apuestas ganó 69.7%. El sitio salió en vivo en mmaraven.com en diciembre de 2026.",
+      },
+      answerLabel: { en: "The answer: close", es: "La respuesta: cerca" },
+    },
+    role: { en: "data pipeline, modeling, design, frontend", es: "pipeline de datos, modelado, diseño, frontend" },
+    timeline: {
+      label: { en: "Dec 2026 – now", es: "dic 2026 – presente" },
+      milestones: [
+        { label: { en: "Class project", es: "Proyecto de clase" }, date: { en: "Fall 2026", es: "otoño 2026" }, state: "done" },
+        { label: { en: "Pipeline + model", es: "Pipeline + modelo" }, date: { en: "Dec 8, 2026", es: "8 dic 2026" }, state: "done" },
+        { label: { en: "Live at mmaraven.com", es: "En vivo en mmaraven.com" }, date: { en: "Dec 22, 2026", es: "22 dic 2026" }, state: "now" },
+        { label: { en: "Picks posted to X", es: "Predicciones en X" }, date: { en: "Jan 2027", es: "ene 2027" }, state: "todo" },
+      ],
+    },
+    status: { text: { en: "live, updated weekly", es: "en vivo, se actualiza cada semana" }, live: true },
+    team: { label: { en: "solo", es: "solo" } },
+    stack: [
+      { name: "Machine Learning", kind: "field" },
+      { name: "Web Development", kind: "field" },
+      { name: "Logistic Regression", kind: "algorithm" },
+      { name: "Web Scraping", kind: "technique" },
+      { name: "Walk-forward Testing", kind: "technique" },
+      { name: "Python", kind: "language" },
+      { name: "TypeScript", kind: "language" },
+    ],
+    sections: [
+      {
+        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        title: { en: "From a Class Project to a Live Website", es: "De un proyecto de clase a un sitio en vivo" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: `This website started as [How Predictable Is MMA?](${LINKS.site}/work/how-predictable-is-mma), my graduate mini-project for CS-545 Data Science at DigiPen. That project tested models on fights that had already happened.\nI wanted to see how a model does when it has to pick each fight before it happens, with only what is known that week, and with every result there for anyone to check. It also gave me a reason to build a whole product by myself: the data pipeline, the model, the website and its design.`,
+              es: `Este sitio empezó como [¿Qué tan predecible es el MMA?](${LINKS.site}/work/how-predictable-is-mma), mi mini proyecto de posgrado para CS-545 Data Science en DigiPen. Ese proyecto probó modelos con peleas que ya habían pasado.\nQuería ver cómo le va a un modelo cuando tiene que elegir cada pelea antes de que pase, solo con lo que se sabe esa semana, y con cada resultado a la vista de cualquiera. También me dio una razón para construir un producto completo yo solo: el pipeline de datos, el modelo, el sitio y su diseño.`,
+            },
+          },
+          {
+            type: "beforeAfter",
+            goal: {
+              en: [
+                "Pick every fight on every UFC card before it happens",
+                "Train the model on fight stats only, with the betting odds shown next to it for comparison",
+                "Show every pick and its result, right or wrong",
+                "Update the site every week without me running anything",
+                "Have the whole site in English and Spanish",
+              ],
+              es: [
+                "Predecir cada pelea de cada cartelera de UFC antes de que pase",
+                "Entrenar el modelo solo con estadísticas de peleas, con los momios al lado para comparar",
+                "Mostrar cada predicción y su resultado, acierto o fallo",
+                "Actualizar el sitio cada semana sin que yo tenga que correr nada",
+                "Tener todo el sitio en inglés y español",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        kicker: { en: "What It Does", es: "Qué hace" },
+        title: { en: "What the Site Shows", es: "Qué muestra el sitio" },
+        blocks: [
+          {
+            type: "bullets",
+            style: "dot",
+            items: {
+              en: [
+                "The next UFC card, with my model's chance for each fighter, the most likely way each fight ends and the betting odds next to it.",
+                "A page for every fight and fighter: tale of the tape, record, rank and last five fights.",
+                "Past cards with every pick marked right or wrong, and the model's record by year.",
+                "Fantasy fights: any two active fighters, with the model's chance for each.",
+                "Share images with both fighters' photos for Discord and X.",
+              ],
+              es: [
+                "La próxima cartelera de UFC, con la probabilidad de mi modelo para cada peleador, la forma más probable en que termina cada pelea y los momios al lado.",
+                "Una página para cada pelea y cada peleador: frente a frente, récord, ranking y últimas cinco peleas.",
+                "Carteleras pasadas con cada predicción marcada como acierto o fallo, y el récord del modelo por año.",
+                "Peleas de fantasía: cualquier par de peleadores activos, con la probabilidad del modelo para cada uno.",
+                "Imágenes para compartir con las fotos de los dos peleadores, para Discord y X.",
+              ],
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/raven-next-card.webp",
+            caption: {
+              en: "The next card. My model's pick is in yellow and the betting odds are in blue underneath, so the two can be compared on every fight.",
+              es: "La próxima cartelera. La predicción de mi modelo va en amarillo y los momios en azul debajo, para poder compararlos en cada pelea.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/raven-fight-page.webp",
+            caption: {
+              en: "A fight page: the tale of the tape, the most likely outcome and my own note on the fight, kept apart from the model's numbers.",
+              es: "La página de una pelea: el frente a frente, el resultado más probable y mi propia nota sobre la pelea, separada de los números del modelo.",
+            },
+          },
+        ],
+      },
+      {
+        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        title: { en: "How the Weekly Update Works", es: "Cómo funciona la actualización semanal" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "Everything runs from one script on my PC, started by Windows Task Scheduler. On Mondays at 9am it makes the picks for the next card. On fight weekends it runs again on Friday evening and Saturday morning to catch late changes to the card, and on Sunday morning for the results.",
+              es: "Todo corre desde un solo script en mi PC, que arranca el Programador de tareas de Windows. Los lunes a las 9am hace las predicciones de la próxima cartelera. Los fines de semana de pelea vuelve a correr el viernes en la noche y el sábado en la mañana para tomar los cambios de último momento, y el domingo en la mañana para los resultados.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/raven-weekly-update.webp",
+            caption: {
+              en: "The weekly job. Only the site's data leaves my PC: GitHub stores it and Vercel rebuilds the site from it.",
+              es: "El proceso semanal. Solo los datos del sitio salen de mi PC: GitHub los guarda y Vercel vuelve a construir el sitio con ellos.",
+            },
+          },
+          {
+            type: "bullets",
+            title: { en: "What keeps it reliable", es: "Qué lo hace confiable" },
+            items: {
+              en: [
+                "It only reads what is new. Fights, events and odds it has already saved are never opened again, and everything is saved by its ufcstats id, so nothing is added twice.",
+                "A pick stops changing once the card's first fight starts, so every pick on the site was made before the result was known.",
+                "When the betting odds arrive late, the pick doesn't wait for them. The site shows the odds once a later run finds them.",
+                "It commits only the site's data folder, and it doesn't push if GitHub is ahead or I have changes of my own waiting. If nothing changed, nothing is pushed.",
+              ],
+              es: [
+                "Solo lee lo nuevo. Las peleas, eventos y momios que ya guardó no se vuelven a abrir, y todo se guarda con su id de ufcstats, así nada se agrega dos veces.",
+                "Una predicción deja de cambiar cuando empieza la primera pelea de la cartelera, así que cada predicción del sitio se hizo antes de conocer el resultado.",
+                "Cuando los momios llegan tarde, la predicción no los espera. El sitio muestra los momios cuando una ejecución posterior los encuentra.",
+                "Solo hace commit de la carpeta de datos del sitio, y no hace push si GitHub va adelante o tengo cambios míos pendientes. Si nada cambió, no se sube nada.",
+              ],
+            },
+          },
+        ],
+      },
+      {
+        kicker: { en: "The Model", es: "El modelo" },
+        title: { en: "How One Pick Is Made", es: "Cómo se hace una predicción" },
+        blocks: [
+          {
+            type: "figure",
+            src: "/work/raven-one-pick.webp",
+            caption: {
+              en: "From two fighters' records to the pick on the site. The model is the orange box; the coin flip rule is applied after it.",
+              es: "De los récords de dos peleadores a la predicción del sitio. El modelo es el cuadro naranja; la regla de la moneda al aire se aplica después.",
+            },
+          },
+          {
+            type: "text",
+            text: {
+              en: "For each fighter, the pipeline rebuilds their stats from every UFC fight before that night, so the model only knows what anyone could have known before the fight. A logistic regression turns both fighters' stats into a chance for each, and a second model splits that chance into KO, submission and decision. The betting odds are not one of its inputs: the site shows them next to the pick for comparison.\nTwo rules sit on top of it. A fighter making their UFC debut is rated from their fights outside the UFC, from Fight Canon. When the chance is within 3 points of 50%, the betting favorite becomes the pick, because on 2023–2026 the model was right on only 47% of those fights and the favorite on 60%.\nThe stats the model uses are the part I keep private. The public repo runs on the class project's version instead.",
+              es: "Para cada peleador, el pipeline reconstruye sus estadísticas con todas sus peleas de UFC antes de esa noche, así el modelo solo sabe lo que cualquiera podía saber antes de la pelea. Una regresión logística convierte las estadísticas de los dos peleadores en una probabilidad para cada uno, y un segundo modelo divide esa probabilidad en KO, sumisión y decisión. Los momios no son una de sus entradas: el sitio los muestra junto a la predicción para comparar.\nEncima hay dos reglas. Un peleador que debuta en UFC se evalúa con sus peleas fuera de UFC, de Fight Canon. Cuando la probabilidad está a menos de 3 puntos del 50%, el favorito de las apuestas se vuelve la predicción, porque de 2023 a 2026 el modelo acertó solo 47% de esas peleas y el favorito 60%.\nLas estadísticas que usa el modelo son la parte que mantengo privada. El repositorio público corre con la versión del proyecto de clase.",
+            },
+          },
+        ],
+      },
+      {
+        kicker: { en: "Testing", es: "Pruebas" },
+        title: { en: "How Past Cards Were Scored", es: "Cómo se evaluaron las carteleras pasadas" },
+        blocks: [
+          {
+            type: "text",
+            text: {
+              en: "A model scored on fights it has already seen looks better than it is. So every card from 2023 on was picked by a model trained only on the fights before that card, the same way the weekly job works. The record on the site comes from those picks.",
+              es: "Un modelo evaluado con peleas que ya vio parece mejor de lo que es. Por eso cada cartelera desde 2023 se predijo con un modelo entrenado solo con las peleas anteriores a esa cartelera, igual que funciona el proceso semanal. El récord del sitio sale de esas predicciones.",
+            },
+          },
+          {
+            type: "figure",
+            src: "/work/raven-past-cards.webp",
+            caption: {
+              en: "Walk-forward testing: each card gets a model trained on everything before it, then the card is scored.",
+              es: "Prueba walk-forward: cada cartelera tiene un modelo entrenado con todo lo anterior, y después se evalúa la cartelera.",
+            },
+          },
+        ],
+      },
+      {
+        kicker: { en: "Challenges", es: "Retos" },
+        title: { en: "Problems I Ran Into", es: "Problemas que encontré" },
+        blocks: [
+          {
+            type: "challenges",
+            items: [
+              {
+                problem: {
+                  en: "The Kaggle dataset from the class project had \"pre-fight\" averages that, from 2019–2020 on, were often collected after the fight. Strikes also switched from per fight to per minute during 2019.",
+                  es: "El dataset de Kaggle del proyecto de clase tenía promedios \"antes de la pelea\" que, desde 2019–2020, muchas veces se calcularon después de la pelea. Los golpes también cambiaron de por pelea a por minuto durante 2019.",
+                },
+                fix: {
+                  en: "I rebuilt every fighter's stats from every earlier UFC fight since 1993. With the clean stats the class project's models scored a little lower, and its conclusion held.",
+                  es: "Reconstruí las estadísticas de cada peleador con todas sus peleas anteriores en UFC desde 1993. Con las estadísticas limpias, los modelos del proyecto de clase salieron un poco más bajos, y su conclusión se mantuvo.",
+                },
+              },
+              {
+                problem: {
+                  en: "Fighters making their UFC debut have no UFC stats for the model to use.",
+                  es: "Los peleadores que debutan en UFC no tienen estadísticas de UFC que el modelo pueda usar.",
+                },
+                fix: {
+                  en: "For them the pipeline uses their fights outside the UFC, from Fight Canon. Debuts are still harder: the model gets 64.5% of them right.",
+                  es: "Para ellos el pipeline usa sus peleas fuera de UFC, de Fight Canon. Los debuts siguen siendo más difíciles: el modelo acierta 64.5% de ellos.",
+                },
+              },
+              {
+                problem: {
+                  en: "When the model's chance is within 3 points of 50%, its pick was right only 47% of the time from 2023 to 2026.",
+                  es: "Cuando la probabilidad del modelo está a menos de 3 puntos del 50%, su predicción acertó solo 47% de las veces de 2023 a 2026.",
+                },
+                fix: {
+                  en: "On those fights the betting favorite becomes the pick, and the fight page says so. The favorite won 60% of them.",
+                  es: "En esas peleas el favorito de las apuestas se vuelve la predicción, y la página de la pelea lo dice. El favorito ganó 60% de ellas.",
+                },
+              },
+              {
+                problem: {
+                  en: "ufcstats.com refuses requests that don't come from a real browser window, so the job can't run on GitHub Actions.",
+                  es: "ufcstats.com rechaza las solicitudes que no vienen de una ventana real de navegador, así que el proceso no puede correr en GitHub Actions.",
+                },
+                fix: {
+                  en: "It runs on my PC and pushes only the data folder to GitHub. It waits 15 seconds between ufc.com requests and skips anything it has already saved.",
+                  es: "Corre en mi PC y solo sube la carpeta de datos a GitHub. Espera 15 segundos entre solicitudes a ufc.com y se salta todo lo que ya guardó.",
+                },
+              },
+              {
+                problem: {
+                  en: "Fantasy fights needed the model's chance for any two fighters, while the model and its stats stay private.",
+                  es: "Las peleas de fantasía necesitaban la probabilidad del modelo para cualquier par de peleadores, sin que el modelo ni sus estadísticas salieran de mi PC.",
+                },
+                fix: {
+                  en: "Every Monday the pipeline scores all 119,000 allowed pairs of 800 active fighters on my PC. The site only downloads the percentages, about 2 KB per fighter.",
+                  es: "Cada lunes el pipeline calcula los 119,000 pares permitidos de 800 peleadores activos en mi PC. El sitio solo descarga los porcentajes, unos 2 KB por peleador.",
+                },
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    outcome: {
+      title: { en: "Results So Far", es: "Resultados hasta ahora" },
+      body: {
+        en: "Tested the way the site works, trained again before every card with only the fights up to then, the model picked 67.9% of the winners on 1,824 fights from 2023 to December 2026. The betting favorite won 69.7%.\nOn the same clean data, the class project's stats-only model got 63.6% and the site's model 67.5%, so the new model closed most of the gap to the favorite without using the odds. The site went live in December 2026 and updates itself every week.",
+        es: "Evaluado como funciona el sitio, entrenado de nuevo antes de cada cartelera solo con las peleas hasta entonces, el modelo acertó al ganador en 67.9% de 1,824 peleas de 2023 a diciembre de 2026. El favorito de las apuestas ganó 69.7%.\nCon los mismos datos limpios, el modelo de solo estadísticas del proyecto de clase llegó a 63.6% y el del sitio a 67.5%, así que el nuevo modelo cerró la mayor parte de la distancia con el favorito sin usar los momios. El sitio salió en vivo en diciembre de 2026 y se actualiza solo cada semana.",
+      },
+      stats: [
+        { value: "67.9%", label: { en: "Winners picked, 1,824 fights", es: "Ganadores acertados, 1,824 peleas" } },
+        { value: "69.7%", label: { en: "Betting favorite, same fights", es: "Favorito de las apuestas, mismas peleas" } },
+        { value: "9,000+", label: { en: "UFC fights in the history", es: "Peleas de UFC en el historial" } },
+        { value: "2", label: { en: "Languages, English and Spanish", es: "Idiomas, inglés y español" } },
+      ],
+    },
+  }, // RAVEN
 
   {
     slug: "steam-dataset-project",
