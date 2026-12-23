@@ -14,12 +14,12 @@
 // prev/next, section progress) isn't on this page's own content — it's
 // CaseNav, wrapping everything below.
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { BackdropDim } from "@/components/chrome/backdrop-dim";
-import { PageTransition } from "@/components/chrome/page-transition";
+import { PageTransition, usePopIn } from "@/components/chrome/page-transition";
 import { SiteFooter } from "@/components/chrome/site-footer";
 import { CaseNav } from "@/components/case-nav/CaseNav";
 import { Band, Hero, StoryCards } from "@/components/case-study/top";
@@ -40,6 +40,9 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
   const next = projects[(index + 1) % total];
   const two = (n: number) => String(n).padStart(2, "0");
 
+  const root = useRef<HTMLElement>(null);
+  usePopIn(root);
+
   const slides = useMemo(() => resolveSlides(project), [project]);
   const navSections = useMemo(
     () => slides.map((x) => ({ anchor: x.anchor, num: x.num, label: pick(x.kicker, locale) })),
@@ -48,7 +51,7 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
 
   return (
     <PageTransition>
-    <article className="relative flex h-full min-h-0 w-full justify-center overflow-hidden text-ink">
+    <article ref={root} className="relative flex h-full min-h-0 w-full justify-center overflow-hidden text-ink">
       <BackdropDim />
       <CaseNav project={project} projects={projects} index={index} sections={navSections} locale={locale} t={t} onNav={onNav}>
         <div
@@ -65,7 +68,7 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
               <StoryCards project={project} locale={locale} t={t} />
               <Slides slides={slides} ctx={{ locale, t, members: project.team?.members }} />
 
-              <section aria-label={t.work.nextProjectCta} className={cardClass({ tone: "deep" }, s.next)}>
+              <section aria-label={t.work.nextProjectCta} className={cardClass({ tone: "deep" }, `${s.next} reveal`)}>
                 <div>
                   <div className={s.k}>
                     {t.work.nextProjectCta} · {two(((index + 1) % total) + 1)}

@@ -144,6 +144,21 @@
   right: 0;
   background: color-mix(in srgb, var(--acc) 12%, transparent);
 }
+/* The rail fills from the left when the page opens. */
+.railFill {
+  transform-origin: left center;
+  animation: rail-fill 900ms var(--ease-soft) 350ms both;
+}
+@keyframes rail-fill {
+  from {
+    scale: 0 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .railFill {
+    animation: none;
+  }
+}
 .railFill {
   background: linear-gradient(90deg, var(--cs-blue), var(--ai-mint));
 }

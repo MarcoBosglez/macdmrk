@@ -351,7 +351,7 @@ const ALL_PROJECTS: Project[] = [
       {
         id: "needs",
         kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        title: { en: "Paths Over Hills, Not Just Floors", es: "Rutas sobre Colinas, No Solo sobre el Piso" },
+        title: { en: "Navmeshes on Maps With Hills", es: "Navmeshes en Mapas con Colinas" },
         body: {
           en: "This was the final research project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. It grew out of the A* pathfinding project from the same course.\nOn a grid, A* has to search cell by cell. A **navigation mesh** (navmesh) cuts the walkable floor into a few big convex regions instead, so an agent can walk straight across any of them and A* only searches the doorways between them. It's how games like StarCraft II move their units.\nThe catch: our maps are 2D grids, so our navmeshes treated the world as perfectly flat. We wanted to know if a navmesh could path over hills without rebuilding everything in 3D.",
           es: "Este fue el proyecto final de investigación del curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. Nació del proyecto de búsqueda de rutas con A* del mismo curso.\nEn una cuadrícula, A* tiene que buscar celda por celda. Una **malla de navegación** (navmesh) divide el piso caminable en unas cuantas regiones convexas grandes, así que un agente puede cruzar cualquiera en línea recta y A* solo busca entre las puertas que las conectan. Así es como juegos como StarCraft II mueven a sus unidades.\nEl detalle: nuestros mapas son cuadrículas 2D, así que nuestras navmeshes trataban el mundo como si fuera completamente plano. Queríamos saber si una navmesh podía encontrar rutas sobre colinas sin reconstruir todo en 3D.",
@@ -383,13 +383,13 @@ const ALL_PROJECTS: Project[] = [
             items: {
               en: [
                 "Build navmeshes three different ways and compare them",
-                "Smooth the paths so agents walk like people, not robots",
+                "Straighten every path with a funnel so agents take the shortest line",
                 "Add procedural height without breaking A*",
                 "Back every claim with real benchmarks",
               ],
               es: [
                 "Construir navmeshes de tres formas distintas y compararlas",
-                "Suavizar las rutas para que los agentes caminen como personas, no como robots",
+                "Enderezar cada ruta con un embudo para que los agentes tomen la línea más corta",
                 "Agregar altura procedural sin romper A*",
                 "Respaldar cada afirmación con benchmarks reales",
               ],

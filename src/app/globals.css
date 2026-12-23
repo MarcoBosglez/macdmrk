@@ -513,6 +513,41 @@ html[data-nav-dir="none"]::view-transition-new(.page-in) {
   }
 }
 
+/* ─── Pop-in ────────────────────────────────────────────────────────
+   When a page arrives, the cards on screen pop in one after another
+   (data-pop and --pop-i are set by usePopIn in chrome/page-transition.tsx;
+   --pop-base is when the first one starts: right away after a swipe, or
+   as the intro's circle opens on the first page). */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+[data-pop] {
+  animation: pop-in 460ms var(--ease-soft) both;
+  animation-delay: calc(var(--pop-base, 90ms) + var(--pop-i, 0) * 55ms);
+}
+
+/* ─── Reveal on scroll ──────────────────────────────────────────────
+   .reveal rises in as it scrolls into view, driven by its own scroll
+   position (a view timeline), not by time. Browsers without scroll
+   timelines just show it. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.97;
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
 /* ─── Floating cards ────────────────────────────────────────────────
    The hub's cards drift up and down slowly. --float-i sets where in the
    drift each one starts, so neighbours never move together. They stop
@@ -537,6 +572,12 @@ html[data-nav-dir="none"]::view-transition-new(.page-in) {
   .float-card:hover,
   .float-card:focus-within {
     animation-play-state: paused;
+  }
+  /* Both at once: popping in, then drifting. */
+  .float-card[data-pop] {
+    animation:
+      pop-in 460ms var(--ease-soft) calc(var(--pop-base, 90ms) + var(--pop-i, 0) * 55ms) both,
+      card-float 6.5s ease-in-out calc(var(--float-i, 0) * -1.3s) infinite;
   }
 }
 
@@ -667,8 +708,11 @@ html.no-js .startup-veil {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
-  .float-card {
-    animation: none;
+  .float-card,
+  .float-card[data-pop],
+  [data-pop],
+  .reveal {
+    animation: none !important;
   }
   .startup-veil {
     display: none !important;

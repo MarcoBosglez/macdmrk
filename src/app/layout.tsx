@@ -15,6 +15,7 @@ import { MainShell } from "@/components/chrome/main-shell";
 import { MobileNavBubbles } from "@/components/chrome/mobile-nav-bubbles";
 import { StartupAnimation } from "@/components/chrome/startup-animation";
 import { NavDirection } from "@/components/chrome/nav-direction";
+import { CardTilt } from "@/components/chrome/card-tilt";
 import { PROJECTS } from "@/lib/data/projects";
 import { ILLUSTRATIONS } from "@/lib/data/illustrations";
 import { SwitchEyeProvider } from "@/components/hub/switch-eye";
@@ -124,6 +125,7 @@ export default function RootLayout({
                     <MainShell>{children}</MainShell>
                     <MobileNavBubbles />
                   </div>
+                  <CardTilt />
                   <NavDirection
                     projects={PROJECTS.map((p) => p.slug)}
                     gallery={ILLUSTRATIONS.map((i) => i.slug)}

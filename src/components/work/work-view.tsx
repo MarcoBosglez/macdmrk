@@ -295,7 +295,10 @@ export function WorkView({ projects }: { projects: Project[] }) {
             ) : null}
           </div>
 
-          <div className="relative overflow-hidden">
+          {/* Clips only sideways, where the pages of the grid slide. Up and
+              down stay open so a card lifting on hover isn't cut off, and
+              the 12px each side (-mx-3 px-3) leaves room for its tilt. */}
+          <div className="relative -mx-3 overflow-x-clip px-3">
             <AnimatePresence mode="popLayout" initial={false} custom={direction}>
               <motion.div
                 key={`${filter}-${current}`}

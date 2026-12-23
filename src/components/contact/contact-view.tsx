@@ -63,7 +63,7 @@ function ElsewhereRow({
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onClick={() => playClick("nav")}
-      className="flex items-center gap-3 px-3.5 py-3 hover:-translate-y-[3px]"
+      className="flex items-center gap-3 px-3.5 py-3"
     >
       <Icon className="h-5 w-5 shrink-0 text-accent" />
       <span className="flex flex-col gap-0.5">

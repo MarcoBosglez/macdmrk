@@ -125,7 +125,7 @@ export function Slides({ slides, ctx }: { slides: Slide[]; ctx: SlideContext }) 
         key={slide.anchor}
         id={slide.anchor}
         aria-labelledby={slide.title ? `${slide.anchor}-heading` : `${slide.anchor}-tag`}
-        className={cardClass({ tone: "deep" }, s.slide)}
+        className={cardClass({ tone: "deep" }, `${s.slide} reveal`)}
       >
         <span className={s.bar} style={{ width: `${((i + 1) / slides.length) * 100}%` }} aria-hidden="true" />
         <div className={s.slideTop}>

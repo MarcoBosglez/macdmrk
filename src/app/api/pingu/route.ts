@@ -203,11 +203,15 @@ export async function POST(req: Request) {
  * `err.status`: 429 is a quota or rate limit (Gemini free tier, Claude
  * limits), 5xx and Anthropic's 529 mean the service is overloaded or down.
  * A call that hits our time limit has no status and counts as overloaded.
+ * Gemini also says RESOURCE_EXHAUSTED when the project's prepaid credits
+ * or billing run out, without a 429 (402 is "payment required"): that's
+ * a quota too.
  */
 function fallbackReason(err: unknown): FallbackReason {
   const status =
     typeof err === "object" && err !== null && "status" in err ? Number((err as { status: unknown }).status) : NaN;
-  if (status === 429) return "quota";
+  const message = err instanceof Error ? err.message : "";
+  if (status === 429 || status === 402 || /RESOURCE_EXHAUSTED|credit balance|billing/i.test(message)) return "quota";
   if (status >= 500) return "busy";
   if (err instanceof Error && /abort|timed? ?out/i.test(`${err.name} ${err.message}`)) return "busy";
   return "error";

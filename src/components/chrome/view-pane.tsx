@@ -1,6 +1,7 @@
 "use client";
 
-import { PageTransition } from "@/components/chrome/page-transition";
+import { useRef } from "react";
+import { PageTransition, usePopIn } from "@/components/chrome/page-transition";
 import { SiteFooter } from "@/components/chrome/site-footer";
 
 // The frame every route renders into: a column that slides in on
@@ -22,9 +23,12 @@ export function ViewPane({
   footer?: boolean;
   children: React.ReactNode;
 }) {
+  const root = useRef<HTMLDivElement>(null);
+  usePopIn(root);
+
   return (
     <PageTransition>
-    <div className="flex min-h-full flex-col items-center py-1.5 md:h-full">
+    <div ref={root} className="flex min-h-full flex-col items-center py-1.5 md:h-full">
       <div className="flex w-full min-h-0 flex-1 flex-col items-center md:overflow-y-auto">
         <div className={`flex w-full flex-col items-center gap-[var(--gap)] ${center ? "my-auto" : "flex-1"}`}>
           {children}
