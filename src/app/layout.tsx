@@ -14,6 +14,9 @@ import { ChromeBar } from "@/components/chrome/chrome-bar";
 import { MainShell } from "@/components/chrome/main-shell";
 import { MobileNavBubbles } from "@/components/chrome/mobile-nav-bubbles";
 import { StartupAnimation } from "@/components/chrome/startup-animation";
+import { NavDirection } from "@/components/chrome/nav-direction";
+import { PROJECTS } from "@/lib/data/projects";
+import { ILLUSTRATIONS } from "@/lib/data/illustrations";
 import { SwitchEyeProvider } from "@/components/hub/switch-eye";
 
 // Archivo as a variable font (wdth + wght axes live) — the kinetic type
@@ -69,9 +72,9 @@ export const metadata: Metadata = {
 };
 
 // The whole site is one fixed-viewport shell: an aurora field behind, a
-// glass chrome bar on top, and a "stage" that each route renders into
-// with a cross-fade. Below ~900px the stage scrolls and the pill nav is
-// replaced by MobileNavBubbles.
+// glass chrome bar on top, and a "stage" that each route slides into
+// (see "Page transitions" in globals.css). Below ~900px the stage
+// scrolls and the pill nav is replaced by MobileNavBubbles.
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -121,12 +124,16 @@ export default function RootLayout({
                     <MainShell>{children}</MainShell>
                     <MobileNavBubbles />
                   </div>
+                  <NavDirection
+                    projects={PROJECTS.map((p) => p.slug)}
+                    gallery={ILLUSTRATIONS.map((i) => i.slug)}
+                  />
+                  <StartupAnimation projects={PROJECTS.length} gallery={ILLUSTRATIONS.length} />
                 </SwitchEyeProvider>
               </CursorProvider>
             </LocaleProvider>
           </SoundProvider>
         </ThemeProvider>
-        <StartupAnimation />
       </body>
     </html>
   );

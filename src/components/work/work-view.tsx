@@ -159,6 +159,9 @@ export function WorkView({ projects }: { projects: Project[] }) {
   );
 
   const featured = useMemo(() => sorted.filter((p) => p.featured), [sorted]);
+  // A cover can only be named once per page (see ProjectCard's morph),
+  // so a project already in the featured row isn't named again below.
+  const inFeaturedRow = useMemo(() => new Set(featured.slice(0, 3).map((p) => p.slug)), [featured]);
 
   const bento = featured.length >= 3;
 
@@ -217,6 +220,7 @@ export function WorkView({ projects }: { projects: Project[] }) {
                   project={p}
                   layout={!bento ? "grid" : i === 0 ? "lead" : "side"}
                   priority={i === 0}
+                  morph
                   onNav={onNav}
                 />
               ))}
@@ -305,7 +309,7 @@ export function WorkView({ projects }: { projects: Project[] }) {
                 style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}
               >
                 {visible.map((p) => (
-                  <ProjectCard key={p.slug} project={p} onNav={onNav} />
+                  <ProjectCard key={p.slug} project={p} morph={!inFeaturedRow.has(p.slug)} onNav={onNav} />
                 ))}
                 {/* Invisible filler cards pad the grid out to a full page
                     of rows, so a filter that leaves only a handful of

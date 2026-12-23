@@ -359,13 +359,200 @@ body {
   animation: flash-pulse 0.4s ease-out;
 }
 
+/* ─── Motion ────────────────────────────────────────────────────────
+   Two springs, sampled into linear() easings (a damped spring, 40
+   steps), for motion that overshoots a little and settles back.
+   bouncy: overshoots about 23%. A page rising in place.
+   soft:   overshoots about 8%. Things that change size, like a project
+           cover growing into its page's header.
+   swipe:  overshoots about 2.5%. Swiping from one page to the next. */
+:root {
+  --ease-bouncy: linear(0, 0.061, 0.215, 0.419, 0.636, 0.838, 1.004, 1.126, 1.2, 1.232, 1.228, 1.198, 1.154, 1.103, 1.054, 1.012, 0.979, 0.958, 0.947, 0.946, 0.951, 0.96, 0.972, 0.983, 0.994, 1.002, 1.008, 1.012, 1.013, 1.012, 1.01, 1.008, 1.005, 1.002, 1, 0.998, 0.997, 0.997, 0.997, 0.997, 1);
+  --ease-soft: linear(0, 0.028, 0.101, 0.203, 0.32, 0.443, 0.562, 0.674, 0.773, 0.857, 0.927, 0.982, 1.024, 1.053, 1.071, 1.081, 1.084, 1.081, 1.075, 1.066, 1.057, 1.046, 1.036, 1.027, 1.019, 1.012, 1.006, 1.001, 0.998, 0.996, 0.994, 0.993, 0.993, 0.993, 0.994, 0.994, 0.995, 0.996, 0.997, 0.998, 1);
+  --ease-swipe: linear(0, 0.029, 0.1, 0.197, 0.306, 0.418, 0.524, 0.622, 0.709, 0.784, 0.846, 0.896, 0.936, 0.967, 0.989, 1.005, 1.015, 1.022, 1.025, 1.025, 1.025, 1.023, 1.02, 1.017, 1.015, 1.012, 1.009, 1.007, 1.005, 1.004, 1.003, 1.002, 1);
+}
+
+/* ─── Page transitions ──────────────────────────────────────────────
+   Route changes run through the browser's View Transitions API (see
+   chrome/page-transition.tsx). Moving between pages is a swipe: the
+   pages sit side by side like screens on a tablet, and the whole strip
+   moves at once, so the old page leaves one side while the new one comes
+   in from the other, with no fading. <html data-nav-dir> (from
+   chrome/nav-direction.tsx) says which way: forward, back, swap (no side
+   to come from: the new page rises in place) or none (the browser
+   already animated it, e.g. a swipe back on a phone). <html
+   data-nav-skip> counts the sections passed on the way (hub to about
+   passes work): the strip is that many screens longer and each one goes
+   by as an empty glass panel, a little slower so it can still be seen.
+   A clicked project cover grows into its page's header on top of all
+   this (.cover-morph). Browsers without view transitions just change
+   the page. */
+::view-transition {
+  /* Clicks during the swipe reach the new page instead of being lost. */
+  pointer-events: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: page-leave 160ms ease-in both;
+}
+::view-transition-new(.page-in) {
+  animation:
+    page-rise 420ms var(--ease-bouncy) both,
+    page-show 200ms ease-out both;
+}
+
+::view-transition-old(.page-out),
+::view-transition-new(.page-in) {
+  --span: 1;
+  --swipe-time: calc(380ms + var(--span) * 70ms);
+  /* A plain colour in every theme (--card is a gradient in dark, which
+     a shadow can't use). */
+  --ghost: var(--card-deep);
+}
+html[data-nav-skip="1"]::view-transition-old(.page-out),
+html[data-nav-skip="1"]::view-transition-new(.page-in) {
+  --span: 2;
+}
+html[data-nav-skip="2"]::view-transition-old(.page-out),
+html[data-nav-skip="2"]::view-transition-new(.page-in) {
+  --span: 3;
+}
+html[data-nav-skip="3"]::view-transition-old(.page-out),
+html[data-nav-skip="3"]::view-transition-new(.page-in) {
+  --span: 4;
+}
+
+/* Forward: the strip moves left. Back: it moves right. */
+html[data-nav-dir="forward"]::view-transition-old(.page-out) {
+  --side: -1;
+  animation: swipe-out var(--swipe-time) var(--ease-swipe) both;
+}
+html[data-nav-dir="forward"]::view-transition-new(.page-in) {
+  --side: 1;
+  animation: swipe-in var(--swipe-time) var(--ease-swipe) both;
+}
+html[data-nav-dir="back"]::view-transition-old(.page-out) {
+  --side: 1;
+  animation: swipe-out var(--swipe-time) var(--ease-swipe) both;
+}
+html[data-nav-dir="back"]::view-transition-new(.page-in) {
+  --side: -1;
+  animation: swipe-in var(--swipe-time) var(--ease-swipe) both;
+}
+
+/* The sections passed on the way: panels trailing the new page, one
+   screen apart, on the side it came from. */
+html[data-nav-dir="forward"][data-nav-skip="1"]::view-transition-new(.page-in) {
+  border-radius: var(--radius-card);
+  box-shadow: -100vw 0 0 0 var(--ghost);
+}
+html[data-nav-dir="forward"][data-nav-skip="2"]::view-transition-new(.page-in) {
+  border-radius: var(--radius-card);
+  box-shadow:
+    -100vw 0 0 0 var(--ghost),
+    -200vw 0 0 0 var(--ghost);
+}
+html[data-nav-dir="forward"][data-nav-skip="3"]::view-transition-new(.page-in) {
+  border-radius: var(--radius-card);
+  box-shadow:
+    -100vw 0 0 0 var(--ghost),
+    -200vw 0 0 0 var(--ghost),
+    -300vw 0 0 0 var(--ghost);
+}
+html[data-nav-dir="back"][data-nav-skip="1"]::view-transition-new(.page-in) {
+  border-radius: var(--radius-card);
+  box-shadow: 100vw 0 0 0 var(--ghost);
+}
+html[data-nav-dir="back"][data-nav-skip="2"]::view-transition-new(.page-in) {
+  border-radius: var(--radius-card);
+  box-shadow:
+    100vw 0 0 0 var(--ghost),
+    200vw 0 0 0 var(--ghost);
+}
+html[data-nav-dir="back"][data-nav-skip="3"]::view-transition-new(.page-in) {
+  border-radius: var(--radius-card);
+  box-shadow:
+    100vw 0 0 0 var(--ghost),
+    200vw 0 0 0 var(--ghost),
+    300vw 0 0 0 var(--ghost);
+}
+
+html[data-nav-dir="none"]::view-transition-old(.page-out),
+html[data-nav-dir="none"]::view-transition-new(.page-in) {
+  animation: none;
+}
+
+::view-transition-group(.cover-morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-soft);
+}
+
+@keyframes swipe-out {
+  to {
+    translate: calc(var(--side) * var(--span) * 100vw) 0;
+  }
+}
+@keyframes swipe-in {
+  from {
+    translate: calc(var(--side) * var(--span) * 100vw) 0;
+  }
+}
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-rise {
+  from {
+    translate: 0 18px;
+  }
+}
+@keyframes page-show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ─── Floating cards ────────────────────────────────────────────────
+   The hub's cards drift up and down slowly. --float-i sets where in the
+   drift each one starts, so neighbours never move together. They stop
+   while hovered or focused, so they hold still when you aim at them.
+   Desktop only: on a phone the hub scrolls, and moving glass cards cost
+   battery there. Uses `translate`, which adds to any `transform` the
+   card already has. */
+@keyframes card-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+@media (min-width: 900px) {
+  .float-card {
+    animation: card-float 6.5s ease-in-out infinite;
+    animation-delay: calc(var(--float-i, 0) * -1.3s);
+  }
+  .float-card:hover,
+  .float-card:focus-within {
+    animation-play-state: paused;
+  }
+}
+
 /* ─── Startup animation ─────────────────────────────────────────────
-   A once-per-tab intro (see chrome/startup-animation.tsx): the name
-   assembles letter by letter — each glyph snaps from wide+heavy to its
-   rest width/weight, an accent wave washing across via the staggered
-   animation-delay — then the whole veil fades to the hub. ~2.6s total.
+   A once-per-tab intro (see chrome/startup-animation.tsx). A terminal
+   pops in, types the start command (160 to 460ms) and prints three
+   lines (520 to 660ms). At 800ms it shrinks away while a circle opens
+   from the middle of the screen onto the page (820 to 1440ms).
    Hidden with no JS and on repeat visits this tab session (the
    mb-skip-startup pre-paint class from layout.tsx). */
+@property --iris {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 .startup-veil {
   position: fixed;
   inset: 0;
@@ -373,68 +560,92 @@ body {
   display: grid;
   place-items: center;
   background: var(--bg);
-  animation: startup-veil-out 2.6s ease forwards;
+  /* Fully closed at 0: the hole ends 1px before the edge starts. */
+  mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 1px), black var(--iris));
+  animation: startup-iris 620ms cubic-bezier(0.65, 0, 0.35, 1) 820ms forwards;
 }
 
-.startup-veil__name {
-  display: flex;
-  flex-direction: column;
-  line-height: 0.9;
-  animation: startup-name-in 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-}
-
-.startup-veil__row {
-  display: flex;
-}
-
-.startup-veil__row span {
-  font-family: var(--font-sans);
-  font-size: clamp(40px, 8vw, 92px);
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  font-variation-settings: "wdth" 100, "wght" 600;
-  animation: startup-letter 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-}
-
-@keyframes startup-letter {
-  0% {
-    opacity: 0;
-    transform: translateY(16px);
-    font-variation-settings: "wdth" 125, "wght" 900;
-    color: var(--accent);
-  }
-  55% {
-    opacity: 1;
-    color: var(--accent);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    font-variation-settings: "wdth" 100, "wght" 600;
-    color: var(--ink);
-  }
-}
-
-@keyframes startup-name-in {
-  from {
-    opacity: 0.5;
-    transform: scale(0.96);
-  }
+@keyframes startup-iris {
   to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes startup-veil-out {
-  0%,
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
+    --iris: 80vmax;
     visibility: hidden;
   }
+}
+
+.startup-term {
+  width: min(420px, calc(100vw - 48px));
+  padding: 18px 20px;
+  font-family: var(--font-label);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink);
+  animation:
+    startup-term-in 360ms var(--ease-soft) both,
+    startup-term-out 200ms ease-in 800ms forwards;
+}
+
+@keyframes startup-term-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes startup-term-out {
+  to {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+.startup-term__line {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.startup-term__prompt {
+  margin-right: 1ch;
+  color: var(--acc);
+}
+
+/* Typed one letter at a time: the box widens a character per step (the
+   font is monospaced, so 1ch is one letter). */
+.startup-term__command {
+  display: inline-block;
+  overflow: hidden;
+  width: 0;
+  animation: startup-type 300ms steps(var(--chars)) 160ms forwards;
+}
+@keyframes startup-type {
+  to {
+    width: calc(var(--chars) * 1ch);
+  }
+}
+
+.startup-term__cursor {
+  color: var(--acc);
+}
+
+.startup-term__out {
+  animation: startup-line 160ms ease-out both;
+}
+@keyframes startup-line {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+.startup-term__label {
+  flex: none;
+  min-width: 12ch;
+  color: var(--ink2);
+}
+
+.startup-term__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 html.mb-skip-startup .startup-veil {
@@ -445,6 +656,23 @@ html.mb-skip-startup .startup-veil {
    it. (JS-off visitors just land straight on the hub.) */
 html.no-js .startup-veil {
   display: none !important;
+}
+
+/* Reduced motion: no slides, no drifting, no intro. Pages change
+   instantly, the way the browser does it without transitions. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  .float-card {
+    animation: none;
+  }
+  .startup-veil {
+    display: none !important;
+  }
 }
 
 /* ─── Hub: pingu chat + social bar ──────────────────────────────────

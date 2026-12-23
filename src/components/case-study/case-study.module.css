@@ -122,19 +122,6 @@
   align-items: center;
   gap: 8px 14px;
 }
-/* The dot before a stack item or a live status. */
-.stackRow i,
-.status i {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.status i {
-  box-shadow: 0 0 8px currentColor;
-}
-
 .railScroll {
   margin-top: 18px;
   /* Room for the halo of the current milestone. */

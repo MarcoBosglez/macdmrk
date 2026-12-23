@@ -191,4 +191,9 @@ export const es: Dictionary = {
     retry: "→ intentar de nuevo",
     cta: "→ volver al inicio",
   },
+  startup: {
+    projects: "proyectos",
+    gallery: "galería",
+    opening: "abriendo",
+  },
 };

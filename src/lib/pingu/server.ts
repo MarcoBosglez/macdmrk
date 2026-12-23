@@ -160,9 +160,9 @@ const PHONE_LIKE = /\+?\d[\d\s().-]{8,}\d/g;
 /** True when the answer has a link, email address or phone number that isn't in the facts. */
 export function hasUnknownContact(answer: string): boolean {
   const unknown = (match: string) => !KNOWN.includes(match.toLowerCase().replace(/[.,;:!?)\]]+$/, ""));
-  if (LINK_LIKE.some((re) => (answer.match(re) ?? []).some(unknown))) return true;
+  if (LINK_LIKE.some((re) => (answer.match(re) ?? ([] as string[])).some(unknown))) return true;
   // Shorter digit runs are years, counts and ranges ("2019 - 2023").
-  return (answer.match(PHONE_LIKE) ?? []).some((m) => m.replace(/\D/g, "").length >= 10 && unknown(m));
+  return (answer.match(PHONE_LIKE) ?? ([] as string[])).some((m) => m.replace(/\D/g, "").length >= 10 && unknown(m));
 }
 
 // ---------------------------------------------------------------------

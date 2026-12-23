@@ -3,12 +3,14 @@
 // The top of a case study: the hero, the band with the facts (timeline,
 // status, team, stack) and the question → answer cards.
 
+import { ViewTransition } from "react";
 import { ExternalLink } from "lucide-react";
 import { pick } from "@/lib/case-study";
 import type { Dictionary, Locale } from "@/lib/i18n/dictionaries";
 import type { Copy, Milestone, Project, StackItem } from "@/lib/data/projects";
 import { isGithubUrl } from "@/components/work/project-card";
 import { GhIcon } from "@/components/chrome/link-icons";
+import { coverTransitionName } from "@/components/chrome/page-transition";
 import { Enlargeable } from "@/components/work/project-figure";
 import { ThemeCoverImage } from "@/components/work/theme-cover-image";
 import { Button, cardClass, chipClass } from "@/components/ui";
@@ -50,6 +52,7 @@ export function Hero({ project, locale, t, index, onNav }: Props & { index: numb
       {project.heroImage ? (
         // The box has the cover art's own 2080×1280 shape, so nothing is
         // cropped. The art already has its window dots drawn in.
+        <ViewTransition name={coverTransitionName(project.slug)} share="cover-morph" default="none">
         <Enlargeable
           src={project.heroImage}
           alt={title}
@@ -66,6 +69,7 @@ export function Hero({ project, locale, t, index, onNav }: Props & { index: numb
             priority
           />
         </Enlargeable>
+        </ViewTransition>
       ) : null}
     </section>
   );
@@ -104,13 +108,6 @@ function Rail({ milestones, locale, t }: { milestones: Milestone[]; locale: Loca
   );
 }
 
-const KIND_COLOR: Record<StackItem["kind"], string> = {
-  field: "var(--ai-mint)",
-  algorithm: "var(--cs-blue)",
-  technique: "var(--cs-coral)",
-  language: "var(--cs-amber)",
-};
-
 export function Band({ project, locale, t }: Props) {
   const { timeline, status, team, stack, role, tags } = project;
   const L = (c: Copy | undefined) => pick(c, locale);
@@ -122,7 +119,6 @@ export function Band({ project, locale, t }: Props) {
 
   const statusPill = status ? (
     <span className={chipClass({ size: "sm", accent: true }, s.status)}>
-      {status.live ? <i aria-hidden="true" /> : null}
       {L(status.text)}
     </span>
   ) : null;
@@ -201,7 +197,6 @@ export function Band({ project, locale, t }: Props) {
           <span className={s.k}>{t.work.stackLabel}</span>
           {chips.map((x) => (
             <span key={x.name} className={chipClass()}>
-              {x.kind ? <i style={{ color: KIND_COLOR[x.kind] }} aria-hidden="true" /> : null}
               {x.name}
             </span>
           ))}

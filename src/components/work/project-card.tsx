@@ -9,9 +9,11 @@
 // cropped. When a card has to be shorter, the whole box gets smaller
 // instead of trimming the art.
 
+import { ViewTransition, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { GhIcon } from "@/components/chrome/link-icons";
+import { coverTransitionName } from "@/components/chrome/page-transition";
 import { useLocale } from "@/components/providers/locale-provider";
 import { ThemeCoverImage } from "@/components/work/theme-cover-image";
 import { Button, Card } from "@/components/ui";
@@ -118,17 +120,50 @@ export function ProjectCard({
   project,
   layout = "grid",
   priority,
+  morph,
+  float,
   onNav,
 }: {
   project: Project;
   layout?: CardLayout;
   priority?: boolean;
+  /** On click, the cover grows into the project page's header. Only one card per project on a page may have it. */
+  morph?: boolean;
+  /** Drift up and down slowly; the number sets where in the drift this card starts, so neighbours don't move together. */
+  float?: number;
   onNav?: () => void;
 }) {
   const { locale, t } = useLocale();
   const l = LAYOUT[layout];
   const color = CATEGORY_COLOR[project.category];
   const github = project.url ? isGithubUrl(project.url) : false;
+  // The cover only gets its shared name once this card is clicked. Named
+  // from the start, the same project's card on the hub and on /work would
+  // pair up and fly across whenever you moved between those two pages.
+  const [armed, setArmed] = useState(false);
+
+  // Dashed placeholder fallback: same convention as the project's own
+  // page, so a card can exist before its cover.
+  const cover = (
+    <div
+      className={`relative flex aspect-[2080/1280] items-center justify-center overflow-hidden rounded-[14px] border border-line bg-bg p-2 text-center font-mono text-[11px] text-muted ${
+        project.heroImage ? "" : "border-dashed"
+      } ${l.cover}`}
+    >
+      {project.heroImage ? (
+        <ThemeCoverImage
+          srcDark={project.heroImage}
+          srcLight={project.heroImageLight}
+          alt=""
+          sizes={l.sizes}
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          priority={priority}
+        />
+      ) : (
+        <span>[ img: {project.slug}/cover.png ]</span>
+      )}
+    </div>
+  );
 
   return (
     <Card
@@ -136,35 +171,28 @@ export function ProjectCard({
       tone="deep"
       interactive
       data-sound-hover="projectHover"
-      className={`group relative flex min-w-0 flex-col gap-1.5 [backdrop-filter:blur(22px)] p-2.5 ${l.card}`}
+      className={`group relative flex min-w-0 flex-col gap-1.5 [backdrop-filter:blur(22px)] p-2.5 ${l.card} ${
+        float === undefined ? "" : "float-card"
+      }`}
+      style={float === undefined ? undefined : ({ "--float-i": float } as React.CSSProperties)}
     >
       <Link
         href={`/work/${project.slug}`}
-        onClick={onNav}
+        onClick={() => {
+          if (morph) setArmed(true);
+          onNav?.();
+        }}
         aria-label={localize(project.title, locale)}
         className="absolute inset-0 z-0 rounded-[24px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
       />
       <div className="pointer-events-none contents">
-        {/* Dashed placeholder fallback — same convention as the
-            project's own page, so a card can exist before its cover. */}
-        <div
-          className={`relative flex aspect-[2080/1280] items-center justify-center overflow-hidden rounded-[14px] border border-line bg-bg p-2 text-center font-mono text-[11px] text-muted ${
-            project.heroImage ? "" : "border-dashed"
-          } ${l.cover}`}
-        >
-          {project.heroImage ? (
-            <ThemeCoverImage
-              srcDark={project.heroImage}
-              srcLight={project.heroImageLight}
-              alt=""
-              sizes={l.sizes}
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              priority={priority}
-            />
-          ) : (
-            <span>[ img: {project.slug}/cover.png ]</span>
-          )}
-        </div>
+        {morph ? (
+          <ViewTransition name={armed ? coverTransitionName(project.slug) : undefined} share="cover-morph" default="none">
+            {cover}
+          </ViewTransition>
+        ) : (
+          cover
+        )}
 
         <div className={`flex flex-1 flex-col gap-1 px-1.5 pt-1 ${l.body}`}>
           <div

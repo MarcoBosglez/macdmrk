@@ -38,8 +38,8 @@ export default function FeaturedWork({
       </div>
 
       <div className={s.grid}>
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} layout="hub" onNav={() => playClick("nav")} />
+        {projects.map((p, i) => (
+          <ProjectCard key={p.slug} project={p} layout="hub" morph float={i} onNav={() => playClick("nav")} />
         ))}
       </div>
     </div>

@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { BackdropDim } from "@/components/chrome/backdrop-dim";
+import { PageTransition } from "@/components/chrome/page-transition";
 import { SiteFooter } from "@/components/chrome/site-footer";
 import { CaseNav } from "@/components/case-nav/CaseNav";
 import { Band, Hero, StoryCards } from "@/components/case-study/top";
@@ -46,6 +47,7 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
   );
 
   return (
+    <PageTransition>
     <article className="relative flex h-full min-h-0 w-full justify-center overflow-hidden text-ink">
       <BackdropDim />
       <CaseNav project={project} projects={projects} index={index} sections={navSections} locale={locale} t={t} onNav={onNav}>
@@ -53,13 +55,10 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
           data-project-scroll
           className="flex h-full min-h-0 w-full flex-col overflow-y-auto"
         >
-          {/* This is the thing meant to visibly change on every project
-              switch — Next.js remounts the whole page on a slug change,
-              which replays this fade automatically. The nav around it
-              stays static on purpose (see CaseNav/ProjectSidebar's
-              `animateIn` — it skips the sidebar's own entrance animation
-              on that same remount). */}
-          <div className={`animate-fade self-center py-6 ${s.page}`}>
+          {/* The page slides in on every project switch (PageTransition
+              above). The nav around it skips its own entrance animation
+              on that remount (see CaseNav/ProjectSidebar's `animateIn`). */}
+          <div className={`self-center py-6 ${s.page}`}>
             <div className={s.stack}>
               <Hero project={project} locale={locale} t={t} index={index} onNav={onNav} />
               <Band project={project} locale={locale} t={t} />
@@ -94,5 +93,6 @@ export function ProjectPage({ project, projects }: { project: Project; projects:
         </div>
       </CaseNav>
     </article>
+    </PageTransition>
   );
 }

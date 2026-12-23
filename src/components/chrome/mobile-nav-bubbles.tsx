@@ -34,7 +34,7 @@ export function MobileNavBubbles() {
   return (
     // Wrapper stays button-sized (the popup list is absolute) so the
     // button doesn't shift as the list opens/closes.
-    <div className="fixed bottom-6 left-6 z-30 [--btn-bg:var(--bg)] md:hidden">
+    <div className="fixed bottom-6 left-6 z-30 [--btn-bg:var(--bg)] md:hidden" style={{ viewTransitionName: "mobile-nav" }}>
       <div className="pointer-events-none absolute bottom-full left-0 mb-2.5 flex flex-col items-start gap-2.5">
         <AnimatePresence>
           {open &&
