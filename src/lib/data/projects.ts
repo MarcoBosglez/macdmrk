@@ -1195,6 +1195,7 @@ const ALL_PROJECTS: Project[] = [
     url: "https://github.com/MarcoBosglez/mma-predictions",
     demoUrl: "https://www.mmaraven.com",
     years: "2026",
+    featured: true,
     startYear: 2026,
     heroImage: "/work/raven-window.webp",
     heroImageLight: "/work/raven-window-light.webp",
