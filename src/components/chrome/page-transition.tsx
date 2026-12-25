@@ -36,7 +36,8 @@ let firstPage = true;
  *
  * The first page of a visit is already showing when this runs, so popping
  * it would make it vanish and come back. It only pops when the intro
- * still covers it, timed to the circle opening.
+ * still covers it (<html class="intro-open">, which keeps the animations
+ * paused until the visitor enters), timed to the intro lifting away.
  */
 export function usePopIn(ref: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
@@ -44,10 +45,7 @@ export function usePopIn(ref: RefObject<HTMLElement | null>) {
     const initial = firstPage;
     firstPage = false;
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const intro =
-      initial &&
-      document.querySelector(".startup-veil") !== null &&
-      !document.documentElement.classList.contains("mb-skip-startup");
+    const intro = initial && document.documentElement.classList.contains("intro-open");
     if (initial && !intro) return;
 
     const found = [...root.querySelectorAll<HTMLElement>(`.${ui.card}, [data-hub], [data-pop-target]`)];
@@ -58,7 +56,7 @@ export function usePopIn(ref: RefObject<HTMLElement | null>) {
       .filter(({ box }) => box.width > 0 && box.top < height && box.bottom > 0)
       .sort((a, b) => a.box.top - b.box.top || a.box.left - b.box.left);
 
-    root.style.setProperty("--pop-base", intro ? "760ms" : "90ms");
+    root.style.setProperty("--pop-base", intro ? "250ms" : "90ms");
     onScreen.forEach(({ el }, i) => {
       el.style.setProperty("--pop-i", String(Math.min(i, 10)));
       el.dataset.pop = "";

@@ -72,6 +72,10 @@ export const metadata: Metadata = {
   },
 };
 
+// The once-per-tab intro (chrome/startup-animation.tsx). Set to false to
+// turn it off.
+const SHOW_INTRO = true;
+
 // The whole site is one fixed-viewport shell: an aurora field behind, a
 // glass chrome bar on top, and a "stage" that each route slides into
 // (see "Page transitions" in globals.css). Below ~900px the stage
@@ -98,16 +102,19 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {/* Runs before paint: drop the no-js guard, and if the startup
-            intro already played this tab session, hide it via CSS now so
-            repeat navigations never flash it (the component also checks,
-            this just wins the race). */}
+        {/* Runs before paint: drop the no-js guard. If the startup intro
+            already played this tab session, hide it via CSS now so repeat
+            navigations never flash it (the component also checks, this
+            just wins the race). Otherwise mark it open, which holds the
+            page's pop-in until the visitor enters. Adding ?intro to the
+            address plays it again. */}
         <Script id="startup-check" strategy="beforeInteractive">
-          {`document.documentElement.classList.remove("no-js");
+          {`var root = document.documentElement;
+            root.classList.remove("no-js");
             try {
-              if (sessionStorage.getItem("mb-booted")) {
-                document.documentElement.classList.add("mb-skip-startup");
-              }
+              if (/[?&]intro(=|&|$)/.test(location.search)) sessionStorage.removeItem("mb-booted");
+              if (sessionStorage.getItem("mb-booted")) root.classList.add("mb-skip-startup");
+              else if (${SHOW_INTRO} && !matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("intro-open");
             } catch (e) {}`}
         </Script>
         <ThemeProvider
@@ -130,7 +137,7 @@ export default function RootLayout({
                     projects={PROJECTS.map((p) => p.slug)}
                     gallery={ILLUSTRATIONS.map((i) => i.slug)}
                   />
-                  <StartupAnimation projects={PROJECTS.length} gallery={ILLUSTRATIONS.length} />
+                  {SHOW_INTRO ? <StartupAnimation projects={PROJECTS.length} /> : null}
                 </SwitchEyeProvider>
               </CursorProvider>
             </LocaleProvider>

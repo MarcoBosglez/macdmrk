@@ -42,7 +42,7 @@ export const EXPERIENCE: Role[] = [
   {
     id: "scale-ai",
     type: "work",
-    role: { en: "Back-End Intern", es: "Pasante Back-End" },
+    role: { en: "Back-End Contractor", es: "Contratista Back-End" },
     org: "Scale AI",
     dates: "2022–2024",
     notes: {

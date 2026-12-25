@@ -582,111 +582,251 @@ html[data-nav-dir="none"]::view-transition-new(.page-in) {
 }
 
 /* ─── Startup animation ─────────────────────────────────────────────
-   A once-per-tab intro (see chrome/startup-animation.tsx). A terminal
-   pops in, types the start command (160 to 460ms) and prints three
-   lines (520 to 660ms). At 800ms it shrinks away while a circle opens
-   from the middle of the screen onto the page (820 to 1440ms).
-   Hidden with no JS and on repeat visits this tab session (the
-   mb-skip-startup pre-paint class from layout.tsx). */
-@property --iris {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
+   The once-per-tab intro (see chrome/startup-animation.tsx), on the
+   theme's background colour.
+   Loading, 0 to about 5000ms: status lines tick upward with the middle one
+   highlighted, a percent counter runs to 100 (ending on "done" at
+   4500ms) and a short intro types itself out.
+   Then a notice that the site uses audio (about 2.8s), and the screen
+   lifts away (1100ms). A click or key lifts it early.
+   Hidden with no JS and on repeat visits this tab
+   session (the mb-skip-startup pre-paint class from layout.tsx). While
+   it is up, <html class="intro-open"> holds the page's pop-in. */
 .startup-veil {
   position: fixed;
   inset: 0;
   z-index: 200;
-  display: grid;
-  place-items: center;
   background: var(--bg);
-  /* Fully closed at 0: the hole ends 1px before the edge starts. */
-  mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 1px), black var(--iris));
-  animation: startup-iris 620ms cubic-bezier(0.65, 0, 0.35, 1) 820ms forwards;
-}
-
-@keyframes startup-iris {
-  to {
-    --iris: 80vmax;
-    visibility: hidden;
-  }
-}
-
-.startup-term {
-  width: min(420px, calc(100vw - 48px));
-  padding: 18px 20px;
-  font-family: var(--font-label);
-  font-size: 13px;
-  line-height: 1.75;
   color: var(--ink);
-  animation:
-    startup-term-in 360ms var(--ease-soft) both,
-    startup-term-out 200ms ease-in 800ms forwards;
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-@keyframes startup-term-in {
+.startup-veil[data-leaving] {
+  pointer-events: none;
+  animation: startup-leave 1100ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+@keyframes startup-leave {
   from {
-    opacity: 0;
-    scale: 0.9;
+    clip-path: inset(0 0 0 0);
   }
-}
-@keyframes startup-term-out {
   to {
-    opacity: 0;
-    scale: 0.85;
+    clip-path: inset(0 0 100% 0);
   }
 }
 
-.startup-term__line {
-  display: flex;
-  min-width: 0;
+html.intro-open [data-pop] {
+  animation-play-state: paused;
+}
+
+.startup-load {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 32px;
+  height: 100%;
+  padding: 0 clamp(20px, 5vw, 80px);
+}
+
+/* Seven rows show at once; the list is the six lines three times over,
+   so moving it up six rows lands on the same picture it started from. */
+.startup-ticker-wrap {
+  position: relative;
+  height: 168px;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+}
+
+.startup-ticker {
+  position: absolute;
+  inset: 0;
+}
+
+.startup-ticker__list {
+  animation: startup-tick 4800ms cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.startup-ticker__line {
+  height: 24px;
   white-space: nowrap;
 }
 
-.startup-term__prompt {
-  margin-right: 1ch;
-  color: var(--acc);
+.startup-ticker__line > span {
+  padding: 3px 4px;
+  margin-left: -4px;
 }
 
-/* Typed one letter at a time: the box widens a character per step (the
-   font is monospaced, so 1ch is one letter). */
-.startup-term__command {
-  display: inline-block;
-  overflow: hidden;
-  width: 0;
-  animation: startup-type 300ms steps(var(--chars)) 160ms forwards;
+/* The second copy draws every line inverted, but only its middle row
+   shows. */
+.startup-ticker--hl {
+  clip-path: inset(72px 0 72px 0);
 }
-@keyframes startup-type {
-  to {
-    width: calc(var(--chars) * 1ch);
+.startup-ticker--hl .startup-ticker__line > span {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+@keyframes startup-tick {
+  0%,
+  11.667% {
+    translate: 0 -72px;
+  }
+  16.667%,
+  28.333% {
+    translate: 0 -96px;
+  }
+  33.333%,
+  45% {
+    translate: 0 -120px;
+  }
+  50%,
+  61.667% {
+    translate: 0 -144px;
+  }
+  66.667%,
+  78.333% {
+    translate: 0 -168px;
+  }
+  83.333%,
+  95% {
+    translate: 0 -192px;
+  }
+  100% {
+    translate: 0 -216px;
   }
 }
 
-.startup-term__cursor {
-  color: var(--acc);
+.startup-theme::after {
+  content: "dark";
+}
+[data-theme="mint"] .startup-theme::after {
+  content: "mint";
+}
+[data-theme="electric"] .startup-theme::after {
+  content: "electric";
 }
 
-.startup-term__out {
-  animation: startup-line 160ms ease-out both;
+@property --pct {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
 }
-@keyframes startup-line {
+
+.startup-count {
+  display: grid;
+  justify-items: center;
+}
+.startup-count > span {
+  grid-area: 1 / 1;
+}
+/* The swap to "done" uses opacity: a visibility keyframe that ends on
+   hidden stayed visible in Chromium. The component waits for this
+   animation to end before lifting the screen. */
+.startup-count__num {
+  animation: startup-off 1ms linear 4500ms forwards;
+}
+.startup-count__done {
+  opacity: 0;
+  animation: startup-on 1ms linear 4500ms forwards;
+}
+.startup-pct {
+  counter-reset: pct var(--pct);
+  animation: startup-pct 4400ms cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+.startup-pct::after {
+  content: counter(pct) "%";
+}
+@keyframes startup-pct {
+  to {
+    --pct: 100;
+  }
+}
+@keyframes startup-off {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes startup-on {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes startup-show {
+  to {
+    visibility: visible;
+  }
+}
+
+/* One letter at a time; each span's delay is set inline. The block
+   caret blinks at the end. */
+.startup-about {
+  justify-self: end;
+  max-width: 36ch;
+  margin: 0;
+  text-align: right;
+  line-height: 16px;
+}
+.startup-about > span {
+  visibility: hidden;
+  animation: startup-show 1ms linear forwards;
+}
+.startup-about::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--ink);
+  animation: startup-caret 0.9s steps(1) infinite;
+}
+@keyframes startup-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 699px) {
+  .startup-load {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 28px;
+  }
+  .startup-count {
+    justify-items: start;
+  }
+  .startup-about {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+.startup-notice {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 0 24px;
+  text-align: center;
+  animation: startup-fade 320ms ease-out both;
+}
+.startup-notice__icon {
+  width: 20px;
+  height: 20px;
+}
+.startup-notice__text {
+  max-width: 44ch;
+  margin: 0;
+  line-height: 16px;
+}
+@keyframes startup-fade {
   from {
     opacity: 0;
-    translate: 0 4px;
   }
-}
-
-.startup-term__label {
-  flex: none;
-  min-width: 12ch;
-  color: var(--ink2);
-}
-
-.startup-term__value {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 html.mb-skip-startup .startup-veil {

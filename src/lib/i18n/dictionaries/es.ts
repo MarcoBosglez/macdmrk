@@ -193,8 +193,14 @@ export const es: Dictionary = {
     cta: "→ volver al inicio",
   },
   startup: {
-    projects: "proyectos",
-    gallery: "galería",
-    opening: "abriendo",
+    frontend: "cargando frontend · next.js 16",
+    hosting: "conectando · vercel",
+    chatbot: "iniciando chatbot de ia · pingu",
+    model: "conectando modelo · claude api",
+    projects: "cargando proyectos",
+    theme: "aplicando tema",
+    done: "listo",
+    about: "iniciando portafolio web...",
+    audio: "Este sitio usa audio. Los botones y enlaces reproducen sonidos cortos; el botón del altavoz en la barra superior los apaga.",
   },
 };

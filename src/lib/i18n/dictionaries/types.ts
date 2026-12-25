@@ -219,10 +219,18 @@ export type Dictionary = {
     retry: string;
     cta: string;
   };
-  /** The start-up lines on a visitor's first page of the tab (chrome/startup-animation.tsx). */
+  /** The intro on a visitor's first page of the tab (chrome/startup-animation.tsx). */
   startup: {
+    frontend: string;
+    hosting: string;
+    chatbot: string;
+    model: string;
     projects: string;
-    gallery: string;
-    opening: string;
+    theme: string;
+    done: string;
+    /** Typed out on the right while loading. */
+    about: string;
+    /** The notice shown after loading. */
+    audio: string;
   };
 };
