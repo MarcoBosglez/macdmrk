@@ -584,9 +584,9 @@ html[data-nav-dir="none"]::view-transition-new(.page-in) {
 /* ─── Startup animation ─────────────────────────────────────────────
    The once-per-tab intro (see chrome/startup-animation.tsx), on the
    theme's background colour.
-   Loading, 0 to about 5000ms: status lines tick upward with the middle one
+   Loading, 0 to about 3800ms: status lines tick upward with the middle one
    highlighted, a percent counter runs to 100 (ending on "done" at
-   4500ms) and a short intro types itself out.
+   3300ms) and a short intro types itself out.
    Then a notice that the site uses audio (about 2.8s), and the screen
    lifts away (1100ms). A click or key lifts it early.
    Hidden with no JS and on repeat visits this tab
@@ -646,7 +646,7 @@ html.intro-open [data-pop] {
 }
 
 .startup-ticker__list {
-  animation: startup-tick 4800ms cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  animation: startup-tick 3500ms cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
 }
 
 .startup-ticker__line {
@@ -726,15 +726,15 @@ html.intro-open [data-pop] {
    hidden stayed visible in Chromium. The component waits for this
    animation to end before lifting the screen. */
 .startup-count__num {
-  animation: startup-off 1ms linear 4500ms forwards;
+  animation: startup-off 1ms linear 3300ms forwards;
 }
 .startup-count__done {
   opacity: 0;
-  animation: startup-on 1ms linear 4500ms forwards;
+  animation: startup-on 1ms linear 3300ms forwards;
 }
 .startup-pct {
   counter-reset: pct var(--pct);
-  animation: startup-pct 4400ms cubic-bezier(0.5, 0, 0.3, 1) forwards;
+  animation: startup-pct 3200ms cubic-bezier(0.5, 0, 0.3, 1) forwards;
 }
 .startup-pct::after {
   content: counter(pct) "%";

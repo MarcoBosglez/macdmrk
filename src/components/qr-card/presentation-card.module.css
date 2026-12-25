@@ -22,33 +22,6 @@
 
 /* ─── The flip card ──────────────────────────────────────────────── */
 
-.flipWrap {
-  perspective: 1400px;
-  width: 100%;
-}
-
-/* Height comes from .front's own content (it's the only in-flow
-   child — see .front below), not a fixed aspect-ratio: the chips row
-   now adds a third grid row to the front face, and a ratio sized for
-   the original two-column-only layout doesn't have room for it. .back
-   still matches exactly, since position:absolute + inset:0 sizes to
-   whatever height that ends up being, fixed or content-driven alike. */
-.flip {
-  position: relative;
-  width: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.3, 1.2, 0.4, 1);
-}
-
-.flipped {
-  transform: rotateY(180deg);
-}
-
-.face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
 .card {
   box-sizing: border-box;
   width: 100%;
@@ -69,15 +42,14 @@
   position: relative;
 }
 
-.back {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(180deg);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: var(--bbg);
-  color: var(--bfg);
+/* Corner tab that turns the card (FlipCornerTab), in the front's dark
+   chip colour. It grows less than the back's on hover so it doesn't
+   cover the QR code's corner. */
+.frontTab {
+  --tab-bg: var(--ts);
+  --tab-fg: var(--tsf);
+  --tab-focus: var(--cfg);
+  --tab-grow: 46px;
 }
 
 /* front — left column */
@@ -170,20 +142,6 @@
   padding: 6px;
   border-radius: var(--radius-inner);
   box-shadow: var(--qsh);
-}
-
-/* back face */
-
-.sm {
-  font-size: 9.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--bk);
-}
-
-.intro {
-  font: var(--iw) 21px/1.22 var(--nf);
-  letter-spacing: -0.02em;
 }
 
 @media (max-width: 560px) {
@@ -425,12 +383,6 @@
   --ssh: none;
   --shbg: #ffffff;
   --shi: #2440ff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip {
-    transition: none !important;
-  }
 }
 
 /* A narrow two-column hub (~900–1000px wide) leaves the links row too

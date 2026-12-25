@@ -59,7 +59,7 @@ export const EXPERIENCE: Role[] = [
   {
     id: "nds-cognitive-labs",
     type: "work",
-    role: { en: "Full-Stack Intern, First Author", es: "Pasante Full-Stack, Primer Autor" },
+    role: { en: "Full-Stack Intern, First Author", es: "Estancia Profesional Full-Stack, Primer Autor" },
     org: "NDS Cognitive Labs",
     dates: "Aug 2022",
     notes: {
@@ -80,8 +80,8 @@ export const EXPERIENCE: Role[] = [
     org: "Tecnológico de Monterrey, CCM",
     dates: "2018–2023",
     notes: {
-      en: ["[project, award or focus area]"],
-      es: ["[proyecto, premio o área de enfoque]"],
+      en: ["Academic Internship at NDS Cognitive Labs"],
+      es: ["Estancia profesional en NDS Cognitive Labs"],
     },
   },
 ];

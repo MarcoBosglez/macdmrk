@@ -36,6 +36,18 @@ export type Dictionary = {
       stopMusicLabel: string;
       pauseMusicLabel: string;
     };
+    // Flip card: the card's own label (says how to flip it) and the
+    // achievements screen on its back.
+    flipCard: {
+      cardLabel: string;
+      flipLabel: string;
+      flipBackLabel: string;
+      achievements: string;
+      unlocked: string;
+      locked: string;
+      classLine: string;
+      mapLine: string;
+    };
     // Pingu chat card: header status, thinking bubble, sources label and
     // the disclaimer under the card.
     pingu: {

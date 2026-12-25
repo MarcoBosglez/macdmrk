@@ -2359,7 +2359,7 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         kicker: { en: "outcome", es: "resultado" },
-        title: { en: "Amazon Mexico Liked It!", es: "¡A Amazon México le gustó!" },
+        title: { en: "The Final Platform and Demo", es: "La Plataforma Final y la Demo" },
         blocks: [
           {
             type: "text",
@@ -2608,7 +2608,7 @@ const ALL_PROJECTS: Project[] = [
     sections: [
       {
         kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        title: { en: "A Real Internship, a Real Chatbot", es: "Una pasantía real, un chatbot real" },
+        title: { en: "The Internship and the Chatbot", es: "La estancia y el chatbot" },
         blocks: [
           {
             type: "text",

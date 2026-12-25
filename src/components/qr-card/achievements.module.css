@@ -1,0 +1,345 @@
+/* Back of the hub's presentation card: a retro pixel achievements
+   screen. Like the front (presentation-card.module.css), the card has
+   its own palette per theme, set as --ach-* variables at the bottom. */
+
+.screen {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  border: 3px solid var(--ach-ink);
+  border-radius: var(--radius-card);
+  background: var(--ach-bg);
+  color: var(--ach-ink);
+  box-shadow:
+    0 0 0 4px var(--ach-bg),
+    0 0 0 6px var(--ach-ring),
+    0 26px 60px var(--ach-drop);
+  font-family: var(--font-silkscreen), var(--font-label), monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-align: left;
+  overflow: hidden;
+  container-type: inline-size;
+  cursor: pointer;
+}
+
+/* Faint scanlines over everything but the corner tab. */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: repeating-linear-gradient(0deg, var(--ach-scan) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 34px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bar {
+  position: relative;
+  flex: none;
+  margin-top: 6px;
+  height: 8px;
+  border: 2px solid var(--ach-ink);
+  background: var(--ach-track);
+}
+
+.barFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ach-ink);
+}
+
+/* Identity row */
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.portrait {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ach-ink);
+  background: var(--ach-tile);
+}
+
+.logo {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+:global([data-theme="dark"]) .logoDark,
+:global([data-theme="mint"]) .logoMint,
+:global([data-theme="electric"]) .logoElectric {
+  display: block;
+}
+
+.who {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.meta {
+  margin: 5px 0 0;
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--ach-sub);
+}
+
+/* Badge grid */
+
+/* The grid takes whatever height is left and splits it between its
+   rows, so the bottom row is never cut off by the card edge. */
+.grid {
+  list-style: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.badge {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 5px 8px;
+  border: 2px solid var(--ach-ink);
+  background: var(--ach-tile);
+  transition: border-color 0.15s ease;
+}
+
+.badge:hover {
+  border-color: var(--ach-hi);
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ach-ink);
+  color: var(--ach-icon);
+  font-size: 13px;
+}
+
+.icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.iconCut {
+  fill: var(--ach-ink);
+}
+
+.text {
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  font-size: 10px;
+  line-height: 1.05;
+}
+
+/* Mixed case, as in the design: Silkscreen draws lower case as small
+   capitals, which reads easier at this size. Two lines at most; the
+   badge title attribute has the full text. */
+.desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  margin-top: 2px;
+  font-size: 8.5px;
+  line-height: 1.15;
+  color: var(--ach-sub);
+  text-transform: none;
+  overflow: hidden;
+}
+
+.locked {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.locked .icon {
+  background: transparent;
+  border: 2px solid var(--ach-ink);
+  color: var(--ach-ink);
+}
+
+/* When the card turns to this side, the badges pop in one by one. */
+.pop .badge {
+  animation: pop 0.28s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: calc(300ms + var(--i) * 40ms);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Colours for the shared corner tab (FlipCornerTab in FlipCard.tsx). */
+.tab {
+  --tab-bg: var(--ach-ink);
+  --tab-fg: var(--ach-bg);
+  --tab-focus: var(--ach-hi);
+  --tab-radius: calc(var(--radius-card) - 3px);
+}
+
+/* A narrow card (two-column hub around 900–1000px): tighter padding,
+   smaller badge squares, so all six still fit without scrolling. */
+@container (max-width: 470px) {
+  .screen {
+    padding: 14px 16px;
+  }
+  .header {
+    font-size: 11px;
+  }
+  .portrait {
+    width: 44px;
+    height: 44px;
+  }
+  .logo {
+    width: 34px;
+    height: 34px;
+  }
+  .name {
+    font-size: 16px;
+  }
+  .grid {
+    gap: 6px;
+  }
+  .badge {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 6px;
+    padding: 5px 6px;
+  }
+  .icon {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+  .icon svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Phones: the front stacks the QR above the name, so the card is tall.
+   One badge per row, at full size. */
+@container (max-width: 380px) {
+  .grid {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    margin-top: 14px;
+  }
+  .badge {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px 10px;
+  }
+  .icon {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .icon svg {
+    width: 19px;
+    height: 19px;
+  }
+  .title {
+    font-size: 11px;
+  }
+  .desc {
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop .badge {
+    animation: none;
+  }
+}
+
+/* ─── Per-theme palette ─────────────────────────────────────────── */
+
+:global([data-theme="dark"]) .screen {
+  --ach-bg: #0a1a10;
+  --ach-ink: #7dffa8;
+  --ach-tile: #0f2818;
+  --ach-track: #163a24;
+  --ach-sub: #bff7d2;
+  --ach-hi: #ffe28a;
+  --ach-icon: #0a1a10;
+  --ach-ring: rgba(125, 255, 168, 0.35);
+  --ach-scan: rgba(0, 0, 0, 0.25);
+  --ach-drop: rgba(0, 0, 0, 0.45);
+}
+
+:global([data-theme="mint"]) .screen {
+  --ach-bg: #141414;
+  --ach-ink: #9afb98;
+  --ach-tile: #1c261c;
+  --ach-track: #22381f;
+  --ach-sub: #d2fdd1;
+  --ach-hi: #ffe28a;
+  --ach-icon: #141414;
+  --ach-ring: rgba(154, 251, 152, 0.35);
+  --ach-scan: rgba(0, 0, 0, 0.3);
+  --ach-drop: rgba(0, 0, 0, 0.35);
+}
+
+:global([data-theme="electric"]) .screen {
+  --ach-bg: #f3f2ee;
+  --ach-ink: #2440ff;
+  --ach-tile: #e8e9f4;
+  --ach-track: #d6dbfb;
+  --ach-sub: #2f3256;
+  --ach-hi: #111111;
+  --ach-icon: #f3f2ee;
+  --ach-ring: rgba(36, 64, 255, 0.35);
+  --ach-scan: rgba(36, 64, 255, 0.07);
+  --ach-drop: rgba(0, 0, 0, 0.3);
+}

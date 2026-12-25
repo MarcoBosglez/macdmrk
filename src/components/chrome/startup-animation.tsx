@@ -21,7 +21,7 @@ const HOLD_MS = 600;
 /** How long the audio notice stays up before the screen lifts. */
 const NOTICE_MS = 2800;
 /** Fallback in case the counter's animationend never fires. */
-const LOAD_MAX_MS = 8000;
+const LOAD_MAX_MS = 6000;
 const LEAVE_MS = 1100;
 /** Gap between typed letters and when typing starts, in ms (set inline on each letter). */
 const TYPE_STEP = 30;

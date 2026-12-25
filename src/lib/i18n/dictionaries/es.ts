@@ -23,6 +23,16 @@ export const es: Dictionary = {
       stopMusicLabel: "Detener la música",
       pauseMusicLabel: "Pausar música",
     },
+    flipCard: {
+      cardLabel: "Tarjeta de Marco Bosquez. Presiona Enter o F para voltearla.",
+      flipLabel: "Voltear la tarjeta",
+      flipBackLabel: "Voltear de vuelta al frente",
+      achievements: "LOGROS",
+      unlocked: "DESBLOQUEADOS",
+      locked: "Bloqueado",
+      classLine: "CLASE: INGENIERO / ARTISTA",
+      mapLine: "MAPA: REDMOND, WA",
+    },
     pingu: {
       online: "en línea",
       thinking: "pensando…",

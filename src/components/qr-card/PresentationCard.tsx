@@ -1,30 +1,20 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo } from "react";
 import QRCode from "qrcode";
 import { SwitchEyeMusicControl, SwitchEyeName } from "@/components/hub/switch-eye";
 import { useLocale } from "@/components/providers/locale-provider";
-import { useSound } from "@/components/providers/sound-provider";
 import { LINKS } from "@/lib/data/links";
+import { AchievementsBack } from "./AchievementsBack";
+import { FlipCard, FlipCornerTab } from "./FlipCard";
 import s from "./presentation-card.module.css";
 
-// Content ported 1:1 from the reference's "L" flip card — see
+// Front ported 1:1 from the reference's "L" flip card — see
 // card-reference/qr-presentation-cards.html. This is the hub's main
 // "who am I" card (not a modal/popup) — it replaced the old plain
-// about-card + a separate QR-button overlay. Chips/role/bio come from
-// the dictionary (t.hub.*) so the card is fully localized.
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-  return reduced;
-}
+// about-card + a separate QR-button overlay. Chips and role come from
+// the dictionary (t.hub.*) so the card is fully localized. The back is
+// the achievements screen (AchievementsBack).
 
 // A single <path> of 1x1 squares, one per dark module — same technique
 // the reference's own mockup QR uses. `qrcode`'s `create()` is a pure,
@@ -45,31 +35,9 @@ function useQrPath(url: string) {
 
 export function PresentationCard() {
   const { t } = useLocale();
-  const { playClick } = useSound();
-  const reducedMotion = useReducedMotion();
-  const [flipped, setFlipped] = useState(false);
   const nameId = useId();
   const url = LINKS.site;
   const qr = useQrPath(url);
-
-  const frontRef = useRef<HTMLDivElement>(null);
-  const backRef = useRef<HTMLDivElement>(null);
-
-  // backface-visibility only hides a face visually — its buttons stay
-  // in the tab order and are still clickable unless something else
-  // takes them out, so whichever face isn't showing gets `inert`
-  // (removes it from both focus and the a11y tree). Set as a DOM
-  // property via ref rather than a JSX prop: older @types/react don't
-  // all know the `inert` attribute yet.
-  useEffect(() => {
-    if (frontRef.current) (frontRef.current as HTMLElement & { inert: boolean }).inert = flipped;
-    if (backRef.current) (backRef.current as HTMLElement & { inert: boolean }).inert = !flipped;
-  }, [flipped]);
-
-  function toggleFlip() {
-    playClick("cardFlip");
-    setFlipped((f) => !f);
-  }
 
   async function handleShare() {
     try {
@@ -83,8 +51,10 @@ export function PresentationCard() {
     }
   }
 
+  // Clicking the QR doesn't turn the card, so it can be pointed at or
+  // long-pressed without the card flipping away.
   const qrGraphic = (
-    <span className={s.qrCol}>
+    <span className={s.qrCol} onClick={(e) => e.stopPropagation()}>
       <span className={s.qrBox}>
         <svg
           viewBox={`0 0 ${qr.size} ${qr.size}`}
@@ -102,22 +72,16 @@ export function PresentationCard() {
 
   return (
     <div className={s.scope}>
-      <div className={s.flipWrap}>
-        {/* The whole card flips on click now (no dedicated flip button)
-            — the eyes and the music-pause control stop their own
-            clicks from bubbling up to this, since they do something
-            else entirely. */}
-        <div
-          className={`${s.flip} ${flipped && !reducedMotion ? s.flipped : ""}`}
-          style={flipped && reducedMotion ? { transform: "rotateY(180deg)" } : undefined}
-          role="group"
-          aria-labelledby={nameId}
-          onClick={toggleFlip}
-        >
-          <div ref={frontRef} className={`${s.card} ${s.front} ${s.face}`}>
+      {/* A click anywhere on the front turns the card over; the eyes,
+          the music control and the QR stop their own clicks. A click
+          anywhere on the back (achievements) turns it back. */}
+      <FlipCard
+        label={t.hub.flipCard.cardLabel}
+        frontClassName={`${s.card} ${s.front}`}
+        front={
+          <>
             <div className={s.frontLeft}>
               <span className={s.kicker}>
-                <span>(01)</span>
                 <SwitchEyeMusicControl />
               </span>
               <div className={s.nameWrap}>
@@ -133,14 +97,11 @@ export function PresentationCard() {
                 </span>
               ))}
             </span>
-          </div>
-
-          <div ref={backRef} className={`${s.card} ${s.back} ${s.face}`}>
-            <span className={s.sm}>(02)</span>
-            <span className={s.intro}>{t.hub.bio}</span>
-          </div>
-        </div>
-      </div>
+            <FlipCornerTab label={t.hub.flipCard.flipLabel} className={s.frontTab} />
+          </>
+        }
+        back={<AchievementsBack />}
+      />
 
       <div className={s.shareRow}>
         <button type="button" className={s.shareBtn} onClick={handleShare}>
