@@ -204,6 +204,7 @@ export type Dictionary = {
       github: string;
       instagram: string;
       resume: string;
+      coffee: string;
     };
     note: string;
   };

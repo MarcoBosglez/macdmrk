@@ -10,4 +10,7 @@ export const LINKS = {
   github: "https://github.com/MarcoBosglez",
   email: "mark.bosglez@gmail.com",
   resume: "/resume.pdf",
-} as const;
+  // Your Buy Me a Coffee page, like "https://buymeacoffee.com/yourname".
+  // Its card on /contact stays hidden while this is empty.
+  coffee: "https://buymeacoffee.com/macdmrk",
+} as const satisfies Record<string, string>;

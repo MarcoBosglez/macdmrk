@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Coffee } from "lucide-react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useSound } from "@/components/providers/sound-provider";
 import { ViewPane } from "@/components/chrome/view-pane";
@@ -48,7 +49,7 @@ function ElsewhereRow({
   descriptor,
 }: {
   href: string;
-  Icon: (p: { className?: string }) => React.ReactElement;
+  Icon: React.ComponentType<{ className?: string }>;
   name: string;
   descriptor: string;
 }) {
@@ -148,6 +149,14 @@ export function ContactView() {
             name="Résumé"
             descriptor={t.contact.elsewhere.resume}
           />
+          {LINKS.coffee ? (
+            <ElsewhereRow
+              href={LINKS.coffee}
+              Icon={Coffee}
+              name="Buy Me a Coffee"
+              descriptor={t.contact.elsewhere.coffee}
+            />
+          ) : null}
         </Card>
       </div>
     </ViewPane>

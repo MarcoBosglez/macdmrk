@@ -177,6 +177,7 @@ export const en: Dictionary = {
       github: "MarcoBosglez — code & projects",
       instagram: "@marcobglz — 3D & illustration",
       resume: "download pdf — one page",
+      coffee: "macdmrk — support my work",
     },
     note: "→ contact me!",
   },
