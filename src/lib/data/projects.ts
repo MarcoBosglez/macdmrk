@@ -319,14 +319,14 @@ const ALL_PROJECTS: Project[] = [
           initial: "A",
           role: {
             en: "rectangular builder, presentation, research paper",
-            es: "",
+            es: "constructor rectangular, presentación, artículo de investigación",
           },
         },
         {
           name: "Donghwan Kim",
           url: "https://www.linkedin.com/in/donghwan-kim-a11447199/",
           initial: "D",
-          role: { en: "wavefront builder, perlin height map, A* pathfinding", es: "constructor wavefront · mapa de alturas con Perlin" },
+          role: { en: "wavefront builder, perlin height map, A* pathfinding", es: "constructor wavefront, mapa de alturas con Perlin, búsqueda de rutas con A*" },
         },
         {
           name: "Marco",
@@ -334,7 +334,7 @@ const ALL_PROJECTS: Project[] = [
           isMe: true,
           role: {
             en: "I built the **triangulation** builder (tracing the outline, bridging holes, ear clipping and Delaunay flips), the **funnel** that straightens every path, the mesh drawing in the simulator, and the funnel benchmark. I also presented the triangulation, A* and funnel sections, and ran a live demo.",
-            es: "Construí el constructor de **triangulación** (trazar el contorno, unir los huecos, ear clipping y flips de Delaunay), el **embudo** que endereza cada ruta, el dibujo de las mallas en el simulador y el benchmark del embudo. También presenté las secciones de triangulación, A* y embudo, e hice la demo en vivo.",
+            es: "Construí el constructor de **triangulación** (trazar el contorno, unir los huecos, ear clipping y flips de Delaunay), el **embudo** que endereza cada ruta, el dibujo de las mallas en el simulador y el benchmark del embudo. También presenté las secciones de triangulación, A* y embudo, e hice una demo en vivo.",
           },
         },
       ],
@@ -400,7 +400,7 @@ const ALL_PROJECTS: Project[] = [
       {
         id: "idea",
         kicker: { en: "The Idea", es: "La Idea" },
-        title: { en: "Adding Perlin Noise for Height", es: "La Altura Solo Cambia el Costo de Moverse" },
+        title: { en: "Adding Perlin Noise for Height", es: "Agregando Ruido Perlin para la Altura" },
         // The line that starts with "> " is the quote card.
         body: {
           en: "Our whole idea fits in one line:\n> A navmesh can path over hills when height enters only through the cost of a move.\nWe give every point of the map a height with Perlin noise, the same smooth randomness games use for terrain. The meshes, the graphs and the funnel never look at it. Only the cost of a move does: we walk along the line in quarter-cell steps and add up the real distance, climbs and drops included.\nThat's why we call it 2.5D: one height per point, no voxels.",
@@ -434,7 +434,7 @@ const ALL_PROJECTS: Project[] = [
         title: { en: "Try It in Your Browser", es: "Pruébalo en tu Navegador" },
         body: {
           en: "This is a JavaScript port the project. On the course test maps it builds the same number of triangles and portals as the engine.\nUse the buttons above the map to see each step, or press **Play the build** to run them in order. You can also move the start and goal, draw walls and turn on the hills. **Walk the path** sends one agent along the portal midpoints and another along the funnel path, at the same speed.",
-          es: "Este es un port a JavaScript de mi triangulación y mi embudo en C++, con el mapa de alturas de Donghwan. En los mapas de prueba del curso construye la misma cantidad de triángulos y portales que el motor.\nUsa los botones arriba del mapa para ver cada paso, o presiona **Ver la construcción** para verlos en orden. También puedes mover el inicio y la meta, dibujar muros y activar las colinas. **Recorrer la ruta** manda a un agente por los puntos medios de los portales y a otro por la ruta del embudo, a la misma velocidad.",
+          es: "Este es un port a JavaScript del proyecto. En los mapas de prueba del curso construye la misma cantidad de triángulos y portales que el motor.\nUsa los botones arriba del mapa para ver cada paso, o presiona **Ver la construcción** para verlos en orden. También puedes mover el inicio y la meta, dibujar muros y activar las colinas. **Recorrer la ruta** manda a un agente por los puntos medios de los portales y a otro por la ruta del embudo, a la misma velocidad.",
         },
         // Labels, step texts and map names: src/lib/data/navmesh-demo.ts
         aside: {
@@ -446,7 +446,7 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         id: "process",
-        kicker: { en: "Process", es: "Proceso (Cómo)" },
+        kicker: { en: "Process", es: "Proceso" },
         title: { en: "Building It Step by Step", es: "Construyéndolo Paso a Paso" },
         aside: {
           type: "steps",
@@ -644,7 +644,7 @@ const ALL_PROJECTS: Project[] = [
                   "Every number in our reports comes from a saved benchmark run and an analysis script, so the results in the paper can be reproduced.",
                 ],
                 es: [
-                  "",
+                  "Conecté el mapa de alturas al costo de moverse y verifiqué que el embudo siguiera funcionando encima.",
                   "Cada número en nuestros reportes sale de una corrida de benchmark guardada y un script de análisis, para que los resultados del artículo se puedan reproducir.",
                 ],
               },
@@ -809,7 +809,7 @@ const ALL_PROJECTS: Project[] = [
     status: { text: { en: "shipped, iterating", es: "lanzado, en iteración" }, live: true },
     sections: [
       {
-        kicker: { en: "Background", es: "" },
+        kicker: { en: "Background", es: "Antecedentes" },
         title: { en: "Building a Personal Hub", es: "Construyendo un Hub Personal" },
         blocks: [
           {
@@ -860,16 +860,16 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "callout",
             tone: "note",
-            title: { en: "Fun Fact", es: "" },
+            title: { en: "Fun Fact", es: "Dato Curioso" },
             text: {
               en: "You might've noticed that most of this site's pages have a scrolless fixed layout style. This was because when I was first desigining macdmrk, my mouse's scroll wheel wasn't working!!! Mocking up large pages was... not ideal. I still like the fixed layout style, so I kept it :)",
-              es: "Dato curioso: el diseño de una sola pantalla fija no fue solo una decisión estética — en esa época la rueda de mi mouse estaba fallando, así que un diseño que no dependiera de hacer scroll también resolvió un problema muy real (y muy molesto). Se quedó como una restricción deliberada incluso después de comprar un mouse nuevo.",
+              es: "Tal vez notaste que la mayoría de las páginas de este sitio tienen un diseño fijo, sin scroll. Esto fue porque cuando empecé a diseñar macdmrk, ¡la rueda de mi mouse no funcionaba! Hacer mockups de páginas largas fue... poco ideal. Me sigue gustando el diseño fijo, así que lo dejé :)",
             },
           },
         ],
       },
       {
-        kicker: { en: "Process", es: "Proceso (Cómo)" },
+        kicker: { en: "Process", es: "Proceso" },
         title: { en: "Execution & Timeline", es: "Ejecución y Cronología" },
         blocks: [
           {
@@ -907,14 +907,14 @@ const ALL_PROJECTS: Project[] = [
             src: "/work/pic2.png",
             caption: {
               en: "The very first implementation.",
-              es: "La primera implementación: el hub organizado en una cuadrícula de tarjetas, antes de convertirse en lo que está en línea hoy.",
+              es: "La primera implementación.",
             },
           },
           {
             type: "text",
             text: {
               en: "**2. Wireframes, Mock-ups & Task Tracking**\n - Because the visual identity leaned heavily into my background as a hobbyist digital artist, I managed the core aesthetic myself. I went for a modern, terminal-like, glass panel look with dark-green colors. Brainstormed component/button variations, spacing, and sizing. \n - Once I picked the correct palette and layout, I listed the tasks on a JIRA board (ToDo, InProgress, Done) to keep scope moving.",
-              es: "**2. Wireframes, Mock-ups y Seguimiento de Tareas**\n - Como la identidad visual se apoyaba mucho en mi trayectoria como artista digital aficionado, yo mismo manejé la estética central. Opté por un look moderno, tipo terminal, con paneles de cristal y tonos verde oscuro. Usé Claude Design para explorar variaciones de componentes/botones, espaciado y tamaños. \n - Una vez que elegí la paleta y el layout correctos, anoté las tareas en un tablero de JIRA (Por Hacer, En Progreso, Hecho) para mantener el alcance avanzando.",
+              es: "**2. Wireframes, Mock-ups y Seguimiento de Tareas**\n - Como la identidad visual se apoyaba mucho en mi trayectoria como artista digital aficionado, yo mismo manejé la estética central. Opté por un look moderno, tipo terminal, con paneles de cristal y tonos verde oscuro. Hice una lluvia de ideas de variaciones de componentes/botones, espaciado y tamaños. \n - Una vez que elegí la paleta y el layout correctos, anoté las tareas en un tablero de JIRA (Por Hacer, En Progreso, Hecho) para mantener el alcance avanzando.",
             }
           },
           {
@@ -951,7 +951,7 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         kicker: { en: "AI Assistant", es: "Asistente de IA" },
-        title: { en: "Adding an AI Assistant 'Pingu'", es: "Agregando a Pingu, el Asistente de IA" },
+        title: { en: "Adding an AI Assistant 'Pingu'", es: "Agregando un Asistente de IA: 'Pingu'" },
         blocks: [
           {
             type: "text",
@@ -966,6 +966,7 @@ const ALL_PROJECTS: Project[] = [
             size: "medium",
             caption: {
               en: "Final result.",
+              es: "Resultado final.",
             },
           },
           {
@@ -978,7 +979,7 @@ const ALL_PROJECTS: Project[] = [
         ],
       },
       {
-        kicker: { en: "Outcome", es: "resultado" },
+        kicker: { en: "Outcome", es: "Resultado" },
         title: {
           en: "A multifunctional personal hub!",
           es: "¡Un hub personal multifuncional!",
@@ -2761,7 +2762,7 @@ const ALL_PROJECTS: Project[] = [
             en: "The city we built: a top-down view of the intersection, and the 3D scene with its two parking garages.",
             es: "La ciudad que construimos: una vista aérea de la intersección, y la escena 3D con sus dos estacionamientos.",
           },
-          alt: { en: "Top-down and 3D views of the Unity city intersection with parks, trees and parking garages" },
+          alt: { en: "Top-down and 3D views of the Unity city intersection with parks, trees and parking garages", es: "Vistas desde arriba y en 3D de la intersección de la ciudad en Unity, con parques, árboles y estacionamientos de varios pisos" },
         },
         blocks: [
           {
@@ -2840,7 +2841,7 @@ const ALL_PROJECTS: Project[] = [
             en: "The environment in code: roads with their directions, walls, and parking lots that track their own capacity.",
             es: "El entorno en código: calles con sus direcciones, paredes, y estacionamientos que llevan el registro de su propia capacidad.",
           },
-          alt: { en: "Python code defining Road, Wall and ParkingLot agent classes with Mesa" },
+          alt: { en: "Python code defining Road, Wall and ParkingLot agent classes with Mesa", es: "Código en Python que define las clases de agentes Road, Wall y ParkingLot con Mesa" },
         },
       },
       {
@@ -2861,7 +2862,7 @@ const ALL_PROJECTS: Project[] = [
               en: "The plan: 13 tasks across November 2021, from the first diagrams to the final presentation.",
               es: "El plan: 13 tareas a lo largo de noviembre de 2021, desde los primeros diagramas hasta la presentación final.",
             },
-            alt: { en: "Gantt chart of the project's tasks and their status across November 2021" },
+            alt: { en: "Gantt chart of the project's tasks and their status across November 2021", es: "Diagrama de Gantt con las tareas del proyecto y su estado durante noviembre de 2021" },
           },
           {
             type: "text",
@@ -2878,7 +2879,7 @@ const ALL_PROJECTS: Project[] = [
               en: "The 2D Mesa version: cars (blue) waiting at a traffic light, with two parking lots (orange) that still have space.",
               es: "La versión 2D en Mesa: autos (azul) esperando en un semáforo, con dos estacionamientos (naranja) que todavía tienen espacio.",
             },
-            alt: { en: "Mesa grid simulation with black walls, a white crossroads, blue car agents, traffic lights and orange parking lots" },
+            alt: { en: "Mesa grid simulation with black walls, a white crossroads, blue car agents, traffic lights and orange parking lots", es: "Simulación de cuadrícula en Mesa con muros negros, un cruce blanco, agentes de autos azules, semáforos y estacionamientos naranjas" },
           },
           {
             type: "text",
@@ -2902,7 +2903,7 @@ const ALL_PROJECTS: Project[] = [
               en: "The scene in the Unity editor: the intersection, two parking garages, and the cars waiting to spawn.",
               es: "La escena en el editor de Unity: la intersección, dos estacionamientos, y los autos esperando a aparecer.",
             },
-            alt: { en: "Unity editor showing the 3D intersection scene and its hierarchy of roads, parking garages and cars" },
+            alt: { en: "Unity editor showing the 3D intersection scene and its hierarchy of roads, parking garages and cars", es: "Editor de Unity mostrando la escena 3D de la intersección y su jerarquía de calles, estacionamientos y autos" },
           },
           {
             type: "callout",
@@ -2970,7 +2971,7 @@ const ALL_PROJECTS: Project[] = [
               en: "The final simulation: cars driving through the intersection toward the parking garages.",
               es: "La simulación final: autos circulando por la intersección hacia los estacionamientos.",
             },
-            alt: { en: "3D Unity simulation with blue and yellow cars driving through a city intersection" },
+            alt: { en: "3D Unity simulation with blue and yellow cars driving through a city intersection", es: "Simulación 3D en Unity con autos azules y amarillos circulando por una intersección de la ciudad" },
           },
           {
             type: "stats",
