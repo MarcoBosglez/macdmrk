@@ -153,8 +153,8 @@ export type AsideBlock =
   | { type: "slides"; title: Copy; aspect: string; items: { src: string; caption: Copy }[] }
   /** The interactive navmesh demo, with its controls drawn by the page. */
   | { type: "demo"; name: "navmesh"; src: string; title: Copy }
-  /** A process with one tab per step. `shipped` is the row of chips under it. */
-  | { type: "steps"; items: ProcessStep[]; shipped?: CopyList };
+  /** A process with one tab per step. */
+  | { type: "steps"; items: ProcessStep[] };
 
 export type ProjectSection = {
   /** Short name: the "02 · <kicker>" tag and its entry in the nav. */
@@ -259,7 +259,7 @@ const ALL_PROJECTS: Project[] = [
     featured: true,
     title: { en: "2.5D Navigation Meshes", es: "Mallas de Navegación 2.5D" },
     kindLabel: { en: "Game AI Research", es: "Investigación en IA de Videojuegos" },
-    // url: "https://github.com/dgkim16/ResearchProject-AI-in-Games", // uncomment if the repo is public
+    // url: "https://github.com/dgkim16/ResearchProject-AI-in-Games",
     years: "2026",
     startYear: 2026,
     demoUrl: "/demos/navmesh/index.html",
@@ -272,20 +272,20 @@ const ALL_PROJECTS: Project[] = [
     },
     story: {
       question: {
-        en: "Could flat-grid navmeshes handle hills without going full 3D?",
-        es: "¿Podían las navmeshes de una cuadrícula plana manejar colinas sin pasar a 3D completo?",
+        en: "Can we introduce randomness to dynamic navmesh navigation?",
+        es: "¿Podemos introducir aleatoriedad en la navegación de mallas dinámicas?",
       },
       context: {
-        en: "Navigation meshes let game agents path across a few big regions instead of thousands of grid cells, but ours were built from a flat 2D grid.",
-        es: "Las mallas de navegación permiten que los agentes de un juego busquen rutas entre unas cuantas regiones grandes en lugar de miles de celdas, pero las nuestras se construían a partir de una cuadrícula 2D plana.",
+        en: "Navigation works well on flat 2D grids, we looked  into applying navigation meshes to a height map.",
+        es: "La navegación funciona bien en cuadrículas 2D planas, investigamos aplicar mallas de navegación a un mapa de altura.",
       },
       built: {
-        en: "Three mesh builders, two A* graphs, a funnel that pulls paths tight, and a Perlin height map that only changes what a move costs. I built the triangulation and the funnel.",
-        es: "Tres constructores de mallas, dos grafos para A*, un embudo que tensa las rutas y un mapa de alturas con ruido Perlin que solo cambia el costo de moverse. Yo construí la triangulación y el embudo.",
+        en: "Introduced NavMesh into our class' game engine. Built three mesh builders (Triangulation, Rectangular, Wavefront), fast A* navegation, a funnel that pulls paths tight, and a Perlin height map. I built the triangulation and the funnel.",
+        es: "Introdujimos NavMesh en el motor de juego de nuestra clase. Construimos tres constructores de mallas (Triangulación, Rectangular, Wavefront), una navegación A* rápida, un embudo que tensa las rutas y un mapa de alturas con ruido Perlin. Yo construí la triangulación y el embudo.",
       },
       answer: {
-        en: "Height works on all three meshes without touching the meshes or graphs. We presented it in December 2026, we're waiting on our scores, and we're writing it up as a research paper.",
-        es: "La altura funciona en las tres mallas sin tocar las mallas ni los grafos. Lo presentamos en diciembre de 2026, estamos esperando la calificación y lo estamos escribiendo como artículo de investigación.",
+        en: "Height works on all three meshes without touching the meshes or graphs. We presented it and wrote a research paper on the topic.",
+        es: "La altura funciona en las tres mallas sin tocar las mallas ni los grafos. Lo presentamos y escribimos un artículo de investigación sobre el tema.",
       },
       answerLabel: { en: "The answer: yes", es: "La respuesta: sí" },
     },
@@ -318,22 +318,22 @@ const ALL_PROJECTS: Project[] = [
           url: "https://www.linkedin.com/in/anambakam/",
           initial: "A",
           role: {
-            en: "rectangle builder · led the slides and video",
-            es: "constructor de rectángulos · lideró las diapositivas y el video",
+            en: "rectangular builder, presentation, research paper",
+            es: "",
           },
         },
         {
           name: "Donghwan Kim",
           url: "https://www.linkedin.com/in/donghwan-kim-a11447199/",
           initial: "D",
-          role: { en: "wavefront builder · Perlin height map", es: "constructor wavefront · mapa de alturas con Perlin" },
+          role: { en: "wavefront builder, perlin height map, A* pathfinding", es: "constructor wavefront · mapa de alturas con Perlin" },
         },
         {
           name: "Marco",
           initial: "M",
           isMe: true,
           role: {
-            en: "I built the **triangulation** builder (tracing the outline, bridging holes, ear clipping and Delaunay flips), the **funnel** that straightens every path, the mesh drawing in the simulator, and the funnel benchmark. I also presented the triangulation, A* and funnel sections, and ran the live demo.",
+            en: "I built the **triangulation** builder (tracing the outline, bridging holes, ear clipping and Delaunay flips), the **funnel** that straightens every path, the mesh drawing in the simulator, and the funnel benchmark. I also presented the triangulation, A* and funnel sections, and ran a live demo.",
             es: "Construí el constructor de **triangulación** (trazar el contorno, unir los huecos, ear clipping y flips de Delaunay), el **embudo** que endereza cada ruta, el dibujo de las mallas en el simulador y el benchmark del embudo. También presenté las secciones de triangulación, A* y embudo, e hice la demo en vivo.",
           },
         },
@@ -350,8 +350,8 @@ const ALL_PROJECTS: Project[] = [
     sections: [
       {
         id: "needs",
-        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
-        title: { en: "Navmeshes on Maps With Hills", es: "Navmeshes en Mapas con Colinas" },
+        kicker: { en: "Initial Context", es: "Contexto Inicial" },
+        title: { en: "Navmeshes on HeightMaps", es: "Navmeshes en Mapas de Altura" },
         body: {
           en: "This was the final research project for the **AI for Games** course in my Master's at DigiPen, taught by Steve Rabin. It grew out of the A* pathfinding project from the same course.\nOn a grid, A* has to search cell by cell. A **navigation mesh** (navmesh) cuts the walkable floor into a few big convex regions instead, so an agent can walk straight across any of them and A* only searches the doorways between them. It's how games like StarCraft II move their units.\nThe catch: our maps are 2D grids, so our navmeshes treated the world as perfectly flat. We wanted to know if a navmesh could path over hills without rebuilding everything in 3D.",
           es: "Este fue el proyecto final de investigación del curso de **IA para Videojuegos** en mi maestría en DigiPen, impartido por Steve Rabin. Nació del proyecto de búsqueda de rutas con A* del mismo curso.\nEn una cuadrícula, A* tiene que buscar celda por celda. Una **malla de navegación** (navmesh) divide el piso caminable en unas cuantas regiones convexas grandes, así que un agente puede cruzar cualquiera en línea recta y A* solo busca entre las puertas que las conectan. Así es como juegos como StarCraft II mueven a sus unidades.\nEl detalle: nuestros mapas son cuadrículas 2D, así que nuestras navmeshes trataban el mundo como si fuera completamente plano. Queríamos saber si una navmesh podía encontrar rutas sobre colinas sin reconstruir todo en 3D.",
@@ -399,8 +399,8 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         id: "idea",
-        kicker: { en: "Idea", es: "Idea" },
-        title: { en: "Height Only Changes the Cost of a Move", es: "La Altura Solo Cambia el Costo de Moverse" },
+        kicker: { en: "The Idea", es: "La Idea" },
+        title: { en: "Adding Perlin Noise for Height", es: "La Altura Solo Cambia el Costo de Moverse" },
         // The line that starts with "> " is the quote card.
         body: {
           en: "Our whole idea fits in one line:\n> A navmesh can path over hills when height enters only through the cost of a move.\nWe give every point of the map a height with Perlin noise, the same smooth randomness games use for terrain. The meshes, the graphs and the funnel never look at it. Only the cost of a move does: we walk along the line in quarter-cell steps and add up the real distance, climbs and drops included.\nThat's why we call it 2.5D: one height per point, no voxels.",
@@ -421,11 +421,10 @@ const ALL_PROJECTS: Project[] = [
       {
         id: "team",
         kicker: { en: "Team", es: "Equipo" },
-        title: { en: "3 MSCS Students", es: "3 Estudiantes de MSCS" },
-        // Who did what is in `team.members` above; the cards read it from there.
+        title: { en: "Project Participants", es: "Participantes del Proyecto" },
         body: {
-          en: "Early on we agreed on one shared mesh format, so each of us could build a mesh our own way and everything after it (both A* graphs, the funnel and the height costs) would work on all three.",
-          es: "Desde el principio acordamos un formato de malla compartido, para que cada quien construyera su malla a su manera y todo lo que venía después (los dos grafos de A*, el embudo y los costos de altura) funcionara con las tres.",
+          en: "The team for this project consisted of three MSCS students. Early on we agreed on one shared mesh format, so each of us could build a mesh our own way and everything after it (both A* graphs, the funnel and the height costs) would work on all three.",
+          es: "El equipo para este proyecto consistía en tres estudiantes de MSCS. Desde el principio acordamos un formato de malla compartido, para que cada quien construyera su malla a su manera y todo lo que venía después (los dos grafos de A*, el embudo y los costos de altura) funcionara con las tres.",
         },
         aside: { type: "people" },
       },
@@ -434,7 +433,7 @@ const ALL_PROJECTS: Project[] = [
         kicker: { en: "Demo", es: "Demo" },
         title: { en: "Try It in Your Browser", es: "Pruébalo en tu Navegador" },
         body: {
-          en: "This is a JavaScript port of my C++ triangulation and funnel, with Donghwan's height map. On the course test maps it builds the same number of triangles and portals as the engine.\nUse the buttons above the map to see each step, or press **Play the build** to run them in order. You can also move the start and goal, draw walls and turn on the hills. **Walk the path** sends one agent along the portal midpoints and another along the funnel path, at the same speed.",
+          en: "This is a JavaScript port the project. On the course test maps it builds the same number of triangles and portals as the engine.\nUse the buttons above the map to see each step, or press **Play the build** to run them in order. You can also move the start and goal, draw walls and turn on the hills. **Walk the path** sends one agent along the portal midpoints and another along the funnel path, at the same speed.",
           es: "Este es un port a JavaScript de mi triangulación y mi embudo en C++, con el mapa de alturas de Donghwan. En los mapas de prueba del curso construye la misma cantidad de triángulos y portales que el motor.\nUsa los botones arriba del mapa para ver cada paso, o presiona **Ver la construcción** para verlos en orden. También puedes mover el inicio y la meta, dibujar muros y activar las colinas. **Recorrer la ruta** manda a un agente por los puntos medios de los portales y a otro por la ruta del embudo, a la misma velocidad.",
         },
         // Labels, step texts and map names: src/lib/data/navmesh-demo.ts
@@ -447,7 +446,7 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         id: "process",
-        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        kicker: { en: "Process", es: "Proceso (Cómo)" },
         title: { en: "Building It Step by Step", es: "Construyéndolo Paso a Paso" },
         aside: {
           type: "steps",
@@ -641,11 +640,11 @@ const ALL_PROJECTS: Project[] = [
               title: { en: "4. Height Map & Benchmarks", es: "4. Mapa de Alturas y Benchmarks" },
               bullets: {
                 en: [
-                  "Donghwan's Perlin height map plugged into the move cost, and I checked that the funnel still worked on top of it.",
+                  "Plugged the height map into the move cost, and I checked that the funnel still worked on top of it.",
                   "Every number in our reports comes from a saved benchmark run and an analysis script, so the results in the paper can be reproduced.",
                 ],
                 es: [
-                  "El mapa de alturas con Perlin de Donghwan se conectó al costo de moverse, y yo verifiqué que el embudo siguiera funcionando encima.",
+                  "",
                   "Cada número en nuestros reportes sale de una corrida de benchmark guardada y un script de análisis, para que los resultados del artículo se puedan reproducir.",
                 ],
               },
@@ -683,10 +682,6 @@ const ALL_PROJECTS: Project[] = [
               ],
             },
           ],
-          shipped: {
-            en: ["Mesh builders", "Shared mesh format", "A* graphs", "Funnel", "Height map", "Benchmarks", "Presentation", "Paper"],
-            es: ["Constructores de mallas", "Formato compartido", "Grafos de A*", "Embudo", "Mapa de alturas", "Benchmarks", "Presentación", "Artículo"],
-          },
         },
       },
       {
@@ -814,7 +809,7 @@ const ALL_PROJECTS: Project[] = [
     status: { text: { en: "shipped, iterating", es: "lanzado, en iteración" }, live: true },
     sections: [
       {
-        kicker: { en: "Needs (Why)", es: "Necesidad (Por qué)" },
+        kicker: { en: "Background", es: "" },
         title: { en: "Building a Personal Hub", es: "Construyendo un Hub Personal" },
         blocks: [
           {
@@ -845,8 +840,8 @@ const ALL_PROJECTS: Project[] = [
             type: "figure",
             src: "/work/web-portfolio-2020-cv.png",
             caption: {
-              en: "The actual 2020 version, dug up years later: one static page, basically a résumé with a photo.",
-              es: "La versión real de 2020, rescatada años después: una sola página estática, básicamente un currículum con foto.",
+              en: "The 2020 version.",
+              es: "La versión de 2020.",
             },
           },
         ],
@@ -865,16 +860,16 @@ const ALL_PROJECTS: Project[] = [
           {
             type: "callout",
             tone: "note",
-            title: { en: "Why no scrolling?", es: "¿Por qué sin scroll?" },
+            title: { en: "Fun Fact", es: "" },
             text: {
-              en: "Fun fact: the fixed, single-viewport layout wasn't purely a design choice — my mouse's scroll wheel was acting up around the time I started this redesign, so a layout that didn't depend on scrolling also solved a very real, very annoying problem. It stuck as a deliberate constraint even after I got a new mouse.",
+              en: "You might've noticed that most of this site's pages have a scrolless fixed layout style. This was because when I was first desigining macdmrk, my mouse's scroll wheel wasn't working!!! Mocking up large pages was... not ideal. I still like the fixed layout style, so I kept it :)",
               es: "Dato curioso: el diseño de una sola pantalla fija no fue solo una decisión estética — en esa época la rueda de mi mouse estaba fallando, así que un diseño que no dependiera de hacer scroll también resolvió un problema muy real (y muy molesto). Se quedó como una restricción deliberada incluso después de comprar un mouse nuevo.",
             },
           },
         ],
       },
       {
-        kicker: { en: "Process (How)", es: "Proceso (Cómo)" },
+        kicker: { en: "Process", es: "Proceso (Cómo)" },
         title: { en: "Execution & Timeline", es: "Ejecución y Cronología" },
         blocks: [
           {
@@ -895,30 +890,30 @@ const ALL_PROJECTS: Project[] = [
             type: "figure",
             src: "/work/pic5.png",
             caption: {
-              en: "The mood board: color swatches, a feature checklist, and early visual references I pulled together before designing anything.",
-              es: "El mood board: paletas de color, una lista de funciones, y referencias visuales que junté antes de diseñar nada.",
+              en: "Moodboard, featuring color palettes and visual references.",
+              es: "Moodboard, con paletas de color y referencias visuales.",
             },
           },
           {
             type: "figure",
             src: "/work/pic1.png",
             caption: {
-              en: "Testing the hub mockup against 15 different color palettes before settling on the dark terminal-green look.",
-              es: "Probando el mockup del hub con 15 paletas de color distintas antes de quedarme con el look oscuro estilo terminal verde.",
+              en: "Testing against 15 different color palettes.",
+              es: "Probando 15 combinaciones de colores diferentes.",
             },
           },
                     {
             type: "figure",
             src: "/work/pic2.png",
             caption: {
-              en: "The very first implementation: the hub laid out as a grid of cards, before it grew into what's live today.",
+              en: "The very first implementation.",
               es: "La primera implementación: el hub organizado en una cuadrícula de tarjetas, antes de convertirse en lo que está en línea hoy.",
             },
           },
           {
             type: "text",
             text: {
-              en: "**2. Wireframes, Mock-ups & Task Tracking**\n - Because the visual identity leaned heavily into my background as a hobbyist digital artist, I managed the core aesthetic myself. I went for a modern, terminal-like, glass panel look with dark-green colors. I used Claude Design to brainstorm component/button variations, spacing, and sizing. \n - Once I picked the correct palette and layout, I listed the tasks on a JIRA board (ToDo, InProgress, Done) to keep scope moving.",
+              en: "**2. Wireframes, Mock-ups & Task Tracking**\n - Because the visual identity leaned heavily into my background as a hobbyist digital artist, I managed the core aesthetic myself. I went for a modern, terminal-like, glass panel look with dark-green colors. Brainstormed component/button variations, spacing, and sizing. \n - Once I picked the correct palette and layout, I listed the tasks on a JIRA board (ToDo, InProgress, Done) to keep scope moving.",
               es: "**2. Wireframes, Mock-ups y Seguimiento de Tareas**\n - Como la identidad visual se apoyaba mucho en mi trayectoria como artista digital aficionado, yo mismo manejé la estética central. Opté por un look moderno, tipo terminal, con paneles de cristal y tonos verde oscuro. Usé Claude Design para explorar variaciones de componentes/botones, espaciado y tamaños. \n - Una vez que elegí la paleta y el layout correctos, anoté las tareas en un tablero de JIRA (Por Hacer, En Progreso, Hecho) para mantener el alcance avanzando.",
             }
           },
@@ -926,16 +921,16 @@ const ALL_PROJECTS: Project[] = [
             type: "figure",
             src: "/work/pic4.png",
             caption: {
-              en: "Keeping scope honest with a Kanban board: known issues, a backlog of \"what do I want from the site\" ideas, and a To Do / Doing / Done split.",
-              es: "Manteniendo el alcance bajo control con un tablero Kanban: problemas conocidos, un backlog de ideas de \"qué quiero del sitio\", y una división de Por Hacer / En Progreso / Hecho.",
+              en: "Tracking progress.",
+              es: "Siguiendo el progreso.",
             },
           },
                     {
             type: "figure",
             src: "/work/pic3.png",
             caption: {
-              en: "Figma explorations for every section — home, hub layouts, the QR presentation card, the eyes easter egg, about, and contact — before any of it was final.",
-              es: "Exploraciones en Figma de cada sección — home, layouts del hub, la tarjeta de presentación QR, el easter egg de los ojos, about y contacto — antes de que nada fuera definitivo.",
+              en: "Mocking up all sections.",
+              es: "Creando mockups de todas las secciones.",
             },
           },
           {
@@ -956,7 +951,7 @@ const ALL_PROJECTS: Project[] = [
       },
       {
         kicker: { en: "AI Assistant", es: "Asistente de IA" },
-        title: { en: "Adding Pingu, the AI Assistant", es: "Agregando a Pingu, el Asistente de IA" },
+        title: { en: "Adding an AI Assistant 'Pingu'", es: "Agregando a Pingu, el Asistente de IA" },
         blocks: [
           {
             type: "text",
@@ -970,30 +965,20 @@ const ALL_PROJECTS: Project[] = [
             src: "/work/pingu-chat.png",
             size: "medium",
             caption: {
-              en: "Pingu answering a question about one of my projects, with a link to its page.",
-              es: "Pingu respondiendo una pregunta sobre uno de mis proyectos, con un enlace a su página.",
+              en: "Final result.",
             },
           },
           {
             type: "text",
             text: {
-              en: "**How it works**\n - An AI model (Gemini, on its free plan) reads each typed question, picks one of 15 intents and writes a short answer from a list of facts about me.\n - Off-topic questions and attempts to change its instructions get a fixed reply.\n - If the model is busy or the free limit runs out, Pingu says so and the suggested questions still work.\n - I can switch to another model by changing one setting.",
-              es: "**Cómo funciona**\n - Un modelo de IA (Gemini, en su plan gratuito) lee cada pregunta, elige uno de 15 intents y escribe una respuesta corta a partir de una lista de datos sobre mí.\n - Las preguntas fuera de tema y los intentos de cambiar sus instrucciones reciben una respuesta fija.\n - Si el modelo está saturado o se acaba el límite gratuito, Pingu lo avisa y las preguntas sugeridas siguen funcionando.\n - Puedo cambiar a otro modelo modificando un solo ajuste.",
-            },
-          },
-          {
-            type: "callout",
-            tone: "note",
-            title: { en: "How I used AI to build it", es: "Cómo usé IA para construirlo" },
-            text: {
-              en: "Claude Code wrote most of Pingu's code. I decided how it should work and what it's allowed to answer, then tested it with a list of questions and had the wrong answers fixed. I'm also learning from it as I go, so I don't leave my critical thinking out of the process.",
-              es: "Claude Code escribió la mayor parte del código de Pingu. Yo decidí cómo debía funcionar y qué puede responder, y luego lo probé con una lista de preguntas para que se corrigieran las respuestas equivocadas. También voy aprendiendo en el proceso, para no dejar de lado mi pensamiento crítico.",
+              en: "**How it works**\n - An AI model (Claude Haiku) reads each typed question, picks one of 15 intents and writes a short answer from a list of facts about me.\n - Off-topic questions and attempts to change its instructions get a fixed reply.\n - If the model is busy or the free limit runs out, Pingu says so and the suggested questions still work.",
+              es: "**Cómo funciona**\n - Un modelo de IA (Claude Haiku) lee cada pregunta escrita, elige uno de 15 intents y escribe una respuesta corta a partir de una lista de datos sobre mí.\n - Las preguntas fuera de tema y los intentos de cambiar sus instrucciones reciben una respuesta fija.\n - Si el modelo está saturado o se acaba el límite gratuito, Pingu lo avisa y las preguntas sugeridas siguen funcionando.",
             },
           },
         ],
       },
       {
-        kicker: { en: "outcome", es: "resultado" },
+        kicker: { en: "Outcome", es: "resultado" },
         title: {
           en: "A multifunctional personal hub!",
           es: "¡Un hub personal multifuncional!",
@@ -1187,6 +1172,7 @@ const ALL_PROJECTS: Project[] = [
       },
     ],
   }, // MMA PREDICT
+
   {
     slug: "raven-ufc-predictions",
     category: "personal",

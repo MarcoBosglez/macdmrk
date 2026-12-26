@@ -119,7 +119,6 @@ export const es: Dictionary = {
     myRoleLabel: "mi rol",
     teamOfLabel: "equipo de {n}",
     meHint: "{initial} = yo",
-    shippedLabel: "lo que entregamos",
     stepsLabel: "Pasos del proceso",
     figureSwitchLabel: "Figura",
     milestoneDone: "hecho",

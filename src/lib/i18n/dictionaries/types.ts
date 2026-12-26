@@ -147,7 +147,6 @@ export type Dictionary = {
     myRoleLabel: string;
     teamOfLabel: string;
     meHint: string;
-    shippedLabel: string;
     stepsLabel: string;
     figureSwitchLabel: string;
     milestoneDone: string;

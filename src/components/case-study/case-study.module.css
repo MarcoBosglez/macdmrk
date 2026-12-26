@@ -946,38 +946,6 @@
   color: var(--cs-faint);
 }
 
-.shipped {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.shipped .k {
-  margin-right: 6px;
-}
-.shipped ol {
-  display: contents;
-}
-.shipped li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--cs-soft);
-  font: 500 12.5px var(--font-label);
-}
-.shipped i {
-  color: var(--amber);
-  font-style: normal;
-  font-weight: 700;
-}
-
 /* ── mixed content (projects that use `blocks`) ───────────────────── */
 
 .rows {
@@ -1144,21 +1112,6 @@
 }
 
 /* ── narrow: one column ───────────────────────────────────────────── */
-
-/* Smaller chips under their label keep "what we shipped" on one row. */
-@container case (max-width: 1250px) {
-  .shipped {
-    gap: 8px 6px;
-  }
-  .shipped .k {
-    width: 100%;
-  }
-  .shipped li {
-    gap: 6px;
-    padding: 0 10px;
-    font-size: 12px;
-  }
-}
 
 /* The timeline needs about 680px for its labels, so the team goes under
    it before everything else stacks. */

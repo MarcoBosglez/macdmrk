@@ -1,8 +1,7 @@
 "use client";
 
 // The process slide: one tab per step, with its bullets on the left and
-// its figure (or problem → fix rows) on the right, and a row of chips
-// with everything that shipped under them.
+// its figure (or problem → fix rows) on the right.
 
 import { useState } from "react";
 import Image from "next/image";
@@ -124,7 +123,6 @@ export function ProcessSlide({
 }) {
   const [at, setAt] = useState(0);
   const step = block.items[at];
-  const shipped = pickList(block.shipped, locale);
 
   return (
     <>
@@ -151,19 +149,6 @@ export function ProcessSlide({
         {step.figures ? <FigureCard key={at} figures={step.figures} locale={locale} t={t} /> : null}
         {step.fixes ? <FixRows items={step.fixes} locale={locale} t={t} /> : null}
       </div>
-      {shipped.length ? (
-        <div className={s.shipped}>
-          <span className={s.k}>{t.work.shippedLabel}</span>
-          <ol>
-            {shipped.map((x, i) => (
-              <li key={x}>
-                <i>{String(i + 1).padStart(2, "0")}</i>
-                <InlineText text={x} />
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : null}
     </>
   );
 }
